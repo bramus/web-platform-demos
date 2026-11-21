@@ -21,8 +21,8 @@ All demos live inside `src/`. Use clear, descriptive `kebab-case` names for all 
   ├── index.html      # or Pen entry files (e.g. index.pen.html)
   ├── styles.css      # optional
   ├── scripts.js      # optional
-  ├── .cdpn.json      # CodePen sync metadata (when synced via CodePen Commander)
-  └── .codepen/       # optional CodePen 2.0 config (e.g. pen.config.json)
+  ├── .cdpn.json      # optional; CodePen sync metadata, or info-only when not synced
+  └── .codepen/       # CodePen 2.0 config (pen.config.json)
   ```
 - **Grouped or nested demos** (related demos sharing topic folders inside `src/`):
   ```text
@@ -31,11 +31,15 @@ All demos live inside `src/`. Use clear, descriptive `kebab-case` names for all 
   │   ├── index.html
   │   ├── styles.css  # optional
   │   ├── scripts.js  # optional
-  │   └── .cdpn.json  # when synced
+  │   ├── .cdpn.json  # optional (sync metadata, or info-only when not synced)
+  │   └── .codepen/
+  │       └── pen.config.json
   └── <subgroup-name>/
       └── <demo-two>/
           ├── index.html
-          └── styles.css
+          ├── styles.css
+          └── .codepen/
+              └── pen.config.json
   ```
 
 - Reuse an existing `src/<group-name>/` directory whenever a new demo clearly belongs to that topic.
@@ -66,12 +70,34 @@ This repository uses `codepen-demokit` (powered by CodePen Commander / `cdpn` un
 - Cloning or scaffolding a Pen into `src/`:
   - `npm run cdpn:clone -- [options] <url> [folder]` — passes arguments through to `cdpn clone` inside `src/` using `codepen.user` from `config.json` (e.g., `npm run cdpn:clone -- https://codepen.io/user/pen/slug group/my-demo`).
   - `npm run cdpn:new -- [options] [folder]` — passes arguments through to `cdpn new` inside `src/` using `codepen.user` from `config.json` (e.g., `npm run cdpn:new -- group/my-demo`).
+- Creating a new local (unsynced) demo:
+  - Whenever creating a new demo in `src/` that has not been synced with CodePen yet (i.e. not yet linked to a remote Pen via `pen_id`/`url` in `.cdpn.json` and not cloned/scaffolded via `cdpn`), automatically create a `.codepen/pen.config.json` file inside the demo folder containing the required `fingerprint-1` and `validate-1` blocks (using the current UTC ISO 8601 timestamp for `createdAt`):
+    ```json
+    {
+      "blocks": {
+        "fingerprint-1": {
+          "createdAt": "<ISO-8601-UTC-timestamp>",
+          "disabled": false,
+          "name": "fingerprint-1",
+          "version": "latest"
+        },
+        "validate-1": {
+          "createdAt": "<ISO-8601-UTC-timestamp>",
+          "disabled": false,
+          "name": "validate-1",
+          "version": "latest"
+        }
+      }
+    }
+    ```
+  - Do not overwrite an existing `.codepen/pen.config.json` (e.g. in demos cloned, forked, or scaffolded via `cdpn`, or demos that already declare additional blocks such as `classic-1` or `packages-1`).
 - Other single-Pen commands via `npx cdpn`:
   - Pass `--json` and explicit flags when running non-interactively (e.g., `-t "<title>"`, `--access <Public|Private|Protected|Collaborators>`, `-m "<label>"`, `--yes`).
 - Sync metadata files:
-  - Commit `.cdpn.json` (contains no secrets) and `.codepen/` inside each synced demo folder so sync state persists across machines.
+  - `.cdpn.json` can exist both when a demo is synced with CodePen (full sync metadata including `url`, `pen_id`, `files`, and `info`) and when it is not synced yet (containing only the `info` field—e.g. `title`, `description`, `tags`, `access`, `template`—such as after `cdpn delete --keep-info` or when pre-configuring Pen metadata before the first push).
+  - Commit `.codepen/` and any `.cdpn.json` (contains no secrets) inside each demo folder so Pen configuration, metadata, and sync state persist across machines.
   - Never commit API keys or `.cdpn` files.
-  - Do not manually edit `.cdpn.json`; let `cdpn` manage it.
+  - Do not manually edit sync fields (`url`, `pen_id`, `last_synced_version_id`, `last_synced_info_hash`, `files`, etc.) in `.cdpn.json`; let `cdpn` manage them (only the `info` field may be edited manually).
 
 ## 5. Keeping the Demo Index Up to Date
 
