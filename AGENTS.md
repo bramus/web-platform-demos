@@ -2,7 +2,15 @@
 
 This repository is a collection of self-contained web demos powered by [`codepen-demokit`](https://www.npmjs.com/package/codepen-demokit) and synced with CodePen 2.0 via [CodePen Commander](https://www.npmjs.com/package/codepen-commander). Every agent working in this repository MUST follow the rules below.
 
-## 1. Folder Structure & Naming
+## 1. Required Agent Skill: Modern Web Guidance
+
+Every agent working on demos (HTML, CSS, or client-side JavaScript) in this repository MUST have and use the [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) (`modern-web-guidance`) skill ([GitHub](https://github.com/GoogleChrome/modern-web-guidance)).
+
+- **Mandatory usage**: Consult the `modern-web-guidance` skill first whenever creating, updating, or reviewing HTML, CSS, or client-side JavaScript in any demo, and follow its workflow and recommendations.
+- **Agent requirement, not an npm dependency**: `modern-web-guidance` MUST be provided by the agent environment—never install it via npm (`npm install modern-web-guidance`), never add it to `package.json` (`dependencies` or `devDependencies`) at the repository root or inside any demo folder, and do not commit skill files into this repository. Invoking the skill's CLI on demand via `npx`/`pnpx` as part of its workflow is expected.
+- **If the skill is unavailable**: Do not silently skip it or install it into the project. Inform the user that the `modern-web-guidance` skill is a prerequisite for their coding agent (see the [installation guide](https://github.com/GoogleChrome/modern-web-guidance)) before proceeding with demo code changes.
+
+## 2. Folder Structure & Naming
 
 All demos live inside `src/`. Use clear, descriptive `kebab-case` names for all demo and group folders.
 
@@ -33,7 +41,7 @@ All demos live inside `src/`. Use clear, descriptive `kebab-case` names for all 
 - Reuse an existing `src/<group-name>/` directory whenever a new demo clearly belongs to that topic.
 - Create a new `src/<group-name>/` directory when building a series of related demos around the same feature or topic.
 
-## 2. Self-Contained Demo Rules
+## 3. Self-Contained Demo Rules
 
 Every demo folder MUST be self-contained and portable so it can be opened, served, or copied independently without breaking—and so it syncs cleanly as a standalone CodePen 2.0 Pen:
 
@@ -45,7 +53,7 @@ Every demo folder MUST be self-contained and portable so it can be opened, serve
 3. **No cross-demo coupling**:
    - Never import or reference files from `src/` root, the repository root, or sibling demos (e.g., `../other-demo/...`).
 
-## 3. CodePen Sync (`cdpn:*` & CodePen Commander)
+## 4. CodePen Sync (`cdpn:*` & CodePen Commander)
 
 This repository uses `codepen-demokit` (powered by CodePen Commander / `cdpn` under the hood) to keep demos in `src/` synced with CodePen 2.0:
 
@@ -65,12 +73,12 @@ This repository uses `codepen-demokit` (powered by CodePen Commander / `cdpn` un
   - Never commit API keys or `.cdpn` files.
   - Do not manually edit `.cdpn.json`; let `cdpn` manage it.
 
-## 4. Keeping the Demo Index Up to Date
+## 5. Keeping the Demo Index Up to Date
 
 - The web index page and `dist/demos.json` are **automatically built** by `codepen-demokit` from `src/` subfolders containing a `.cdpn.json` or `index.html` file (reading each demo's title/description from `index.html` and/or `.cdpn.json`, plus any `.cdpn.json` URL). Never manually edit `dist/`.
 - Whenever you add, clone, fork, scaffold, push to CodePen for the first time, rename, move, or remove a demo, update the `## Demos` section in `README.md`.
 
-## 5. Local Verification
+## 6. Local Verification
 
 - Give each demo's `index.html` a descriptive `<title>` and an optional `<meta name="description" content="...">` (or set `info.title` / `info.description` in `.cdpn.json`) so it displays cleanly on the index card.
 - Preview locally with `npm start` (serves at `http://127.0.0.1:3000`), or `npm start "group/demo"` to serve a single demo directly as the root.
