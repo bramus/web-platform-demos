@@ -1,0 +1,10 @@
+{
+  "site": {
+    "title": "Web Platform Demos",
+    "subtitle": "A collection of self-contained web demos."
+  },
+  "codepen": {
+    "user": "bramus",
+    "defaultVisibility": "Private"
+  }
+}

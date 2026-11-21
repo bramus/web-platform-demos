@@ -1,0 +1,27 @@
+{
+  "name": "web-platform-demos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-contained web demos synced with CodePen.",
+  "type": "module",
+  "scripts": {
+    "start": "codepen-demokit start",
+    "dev": "codepen-demokit start",
+    "build": "codepen-demokit build",
+    "build:watch": "codepen-demokit build --watch",
+    "cdpn:sync": "codepen-demokit cdpn sync",
+    "cdpn:pull": "codepen-demokit cdpn pull",
+    "cdpn:push": "codepen-demokit cdpn push",
+    "cdpn:delete": "codepen-demokit cdpn delete",
+    "cdpn:clone": "codepen-demokit cdpn clone",
+    "cdpn:new": "codepen-demokit cdpn new",
+    "cdpn": "cdpn"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "codepen-commander": "^1.3.0",
+    "codepen-demokit": "^1.1.0"
+  }
+}
