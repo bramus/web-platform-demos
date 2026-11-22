@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Scroll-Triggered Animations: DevTools Test Pages</title>
+	<meta name="description" content="Five scroll-triggered animations test pages for DevTools inspection, based on the Trigger Ranges Visualizer.">
+	<link rel="stylesheet" href="./shared.css">
+	<link rel="stylesheet" href="./index.css">
+</head>
+<body class="index-page">
+	<main class="index-shell">
+		<header class="index-header">
+			<h1>Scroll-Triggered Animations: DevTools Test Pages</h1>
+			<p>Five standalone test pages based on the Trigger Ranges Visualizer for inspecting and debugging CSS Scroll-Triggered Animations in DevTools.</p>
+		</header>
+
+		<nav aria-label="Scroll-triggered animation test pages">
+			<ul class="demo-list">
+				<li>
+					<a class="demo-card" href="./1-single-trigger.html">
+						<span class="demo-card-number">Test Page 01</span>
+						<h2>1 Subject + 1 Triggered Animation</h2>
+						<p>A single subject with one timeline trigger (<code>--t</code>) controlling one reveal animation—matching the Trigger Ranges Visualizer baseline.</p>
+						<div class="demo-card-meta">
+							<code>1 subject</code>
+							<code>--t</code>
+							<code>1 triggered animation</code>
+						</div>
+					</a>
+				</li>
+
+				<li>
+					<a class="demo-card" href="./2-two-triggers.html">
+						<span class="demo-card-number">Test Page 02</span>
+						<h2>1 Subject + 2 Triggered Animations</h2>
+						<p>A single subject defining two timeline triggers (<code>--t1</code> and <code>--t2</code>) with different activation and active ranges, driving two separate animations.</p>
+						<div class="demo-card-meta">
+							<code>1 subject</code>
+							<code>--t1, --t2</code>
+							<code>2 different ranges</code>
+						</div>
+					</a>
+				</li>
+
+				<li>
+					<a class="demo-card" href="./3-triggered-and-time-based.html">
+						<span class="demo-card-number">Test Page 03</span>
+						<h2>1 Subject + 1 Triggered + 1 Infinite Time-Based Animation</h2>
+						<p>A single subject combining one scroll-triggered animation (<code>--t</code>) with one regular, infinitely repeating time-based animation (<code>animation-trigger: none</code>).</p>
+						<div class="demo-card-meta">
+							<code>1 subject</code>
+							<code>--t, none</code>
+							<code>triggered + infinite</code>
+						</div>
+					</a>
+				</li>
+
+				<li>
+					<a class="demo-card" href="./4-two-subjects-one-trigger.html">
+						<span class="demo-card-number">Test Page 04</span>
+						<h2>2 Subjects + 1 Shared Trigger</h2>
+						<p>One shared timeline trigger (<code>--t</code>) controlling two separate animated elements that both reference the same trigger.</p>
+						<div class="demo-card-meta">
+							<code>2 animated subjects</code>
+							<code>1 shared --t</code>
+						</div>
+					</a>
+				</li>
+
+				<li>
+					<a class="demo-card" href="./5-multiple-scoped-triggers.html">
+						<span class="demo-card-number">Test Page 05</span>
+						<h2>5 Images + Same Scoped Trigger</h2>
+						<p>Five stacked images each declaring the same trigger (<code>--t</code>) isolated with <code>trigger-scope: --t</code> so they animate in and out independently at different scroll positions.</p>
+						<div class="demo-card-meta">
+							<code>5 stacked subjects</code>
+							<code>--t</code>
+							<code>trigger-scope: --t</code>
+						</div>
+					</a>
+				</li>
+			</ul>
+		</nav>
+	</main>
+
+	<div class="warnings">
+		<div class="warning" data-reason="scroll-triggered-animations">
+			<p>Your browser does not yet support scroll-triggered animations. Try Chrome 145+.</p>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>4. Two Subjects + One Trigger — Scroll-Triggered Animations DevTools Test</title>
+	<meta name="description" content="2 animated subjects sharing 1 timeline trigger based on the Trigger Ranges Visualizer.">
+	<link rel="stylesheet" href="./shared.css">
+	<link rel="stylesheet" href="./4-two-subjects-one-trigger.css">
+	<script type="module" src="./shared.js"></script>
+</head>
+<body class="demo-page" data-demo="two-subjects-one-trigger">
+	<div class="controls">
+		<nav class="controls-nav" aria-label="Test pages navigation">
+			<a class="back-link" href="./index.html">&larr; All Test Pages</a>
+			<span class="demo-title">4 / 5: 2 Subjects + 1 Shared Trigger</span>
+		</nav>
+
+		<div class="range-print">
+			<span>Shared Trigger <code>--t</code> Ranges:</span>
+			<code><span class="activation-range">contain 25% contain 75%</span> / <span class="active-range">entry 105% exit -5%</span></code>
+		</div>
+
+		<div class="trigger-status">
+			<span>Trigger <code>--t</code> Status:</span>
+			<div class="status-badge-wrapper">
+				<div class="status-badge active">
+					<span class="status-dot"></span>
+					<span class="status-text">Active</span>
+				</div>
+				<div class="status-badge inactive">
+					<span class="status-dot"></span>
+					<span class="status-text">Inactive</span>
+				</div>
+			</div>
+		</div>
+
+		<div>
+			<label><input type="checkbox" id="show-debug" checked> Show Debug Lines</label>
+		</div>
+	</div>
+
+	<div class="img-wrapper">
+		<figure class="subject subject-1">
+			<img src="https://bram.us/avatar" alt="Bramus — Subject 1" width="200" height="200">
+			<figcaption>Subject 1 (<code>--reveal</code>)</figcaption>
+		</figure>
+		<figure class="subject subject-2">
+			<img src="https://bram.us/avatar" alt="Bramus — Subject 2" width="200" height="200">
+			<figcaption>Subject 2 (<code>--reveal-tilt</code>)</figcaption>
+		</figure>
+	</div>
+
+	<div class="warnings">
+		<div class="warning" data-reason="scroll-triggered-animations">
+			<p>Your browser does not yet support scroll-triggered animations. Try Chrome 145+.</p>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+@layer layout {
+	body.demo-page {
+		height: auto;
+		min-height: 100%;
+		padding: 125vh 0;
+		display: grid;
+		place-content: start center;
+	}
+
+	.img-stack {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: clamp(6rem, 25vh, 14rem);
+	}
+
+	.img-item {
+		position: relative;
+		width: fit-content;
+	}
+
+	.item-status {
+		position: absolute;
+		inset-inline-start: calc(100% + 1rem);
+		inset-block-start: 50%;
+		translate: 0 -50%;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		white-space: nowrap;
+	}
+
+	.item-label {
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		font-size: 0.875rem;
+		font-weight: 700;
+		color: var(--text-muted);
+	}
+}
+
+@layer animations {
+	@supports (timeline-trigger-name: --t) {
+		.img-item {
+			trigger-scope: --t;
+		}
+
+		.img-wrapper {
+			width: fit-content;
+			timeline-trigger: --t view() contain 25% contain 75% / entry 105% exit -5%;
+			animation: --flip-border-colors linear both;
+			animation-timeline: view();
+			animation-range: cover calc(50% - 1px) cover calc(50% + 1px);
+
+			img {
+				display: block;
+				animation: --reveal 0.35s ease both;
+				animation-trigger: --t play-forwards play-backwards;
+			}
+		}
+
+		/* Each item's status badge tracks its own scoped --t trigger */
+		.status-badge {
+			animation: --update-status 0.15s ease both;
+			animation-trigger: --t play-forwards play-backwards;
+
+			&.inactive {
+				animation-direction: reverse;
+			}
+		}
+
+		/* Keep debug range lines steadily visible while scrolling through all 5 items */
+		.debug-line {
+			opacity: 0.75;
+		}
+	}
+}

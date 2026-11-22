@@ -1,0 +1,112 @@
+{
+  "url": "https://codepen.io/editor/bramus/pen/01a20584-86a9-7dfe-ab1e-62fc613c62ce/b2767d208d646adad229aa45f6309c94",
+  "pen_id": "01a20584-86a9-7dfe-ab1e-62fc613c62ce",
+  "profile": "bramus",
+  "last_synced_version_id": "01a20584-86a9-7dff-ba64-6ca32993cd80",
+  "last_synced_info_hash": "af94fdfdbcb09730898be7e5cc2fbe9d59627ee9b22435d4b9f503c9785663f9",
+  "editor": "V2",
+  "info": {
+    "title": "Scroll-Triggered Animations: DevTools Test Pages",
+    "description": "Five scroll-triggered animations test pages for DevTools inspection, based on the Trigger Ranges Visualizer.",
+    "tags": [
+      "css",
+      "animations",
+      "devtools",
+      "scroll-triggered-animations"
+    ],
+    "access": "Private",
+    "template": false
+  },
+  "files": {
+    "/.codepen/pen.config.json": {
+      "id": "01a20584-86a9-7dee-9ec6-9cab1601b2a5",
+      "content_hash": "0f73999349b1c0c58f956cfca65a1ebb09ad9fbdd8353f87780e3be865e2f91c",
+      "local_sha256": "0f73999349b1c0c58f956cfca65a1ebb09ad9fbdd8353f87780e3be865e2f91c",
+      "is_binary": false
+    },
+    "/1-single-trigger.css": {
+      "id": "01a20584-86a9-7def-ac29-2d6893907a95",
+      "content_hash": "27b5808e71a7ec90001386cb17a160ca25086edc370bb0b949dbc3a2871e4175",
+      "local_sha256": "27b5808e71a7ec90001386cb17a160ca25086edc370bb0b949dbc3a2871e4175",
+      "is_binary": false
+    },
+    "/1-single-trigger.html": {
+      "id": "01a20584-86a9-7df0-86dc-42bd3bee8d20",
+      "content_hash": "09ec804af99d1406c4938225bd93bc5fa11e3e0f33f53fbfc1ee68833137ee1b",
+      "local_sha256": "09ec804af99d1406c4938225bd93bc5fa11e3e0f33f53fbfc1ee68833137ee1b",
+      "is_binary": false
+    },
+    "/2-two-triggers.css": {
+      "id": "01a20584-86a9-7df1-8728-0b63cadaac1a",
+      "content_hash": "2f701aef15974336ab3d180dbc2841c898a2fca8d688d257f27aa4db5cc5dd06",
+      "local_sha256": "2f701aef15974336ab3d180dbc2841c898a2fca8d688d257f27aa4db5cc5dd06",
+      "is_binary": false
+    },
+    "/2-two-triggers.html": {
+      "id": "01a20584-86a9-7df2-a5cc-77a4ae39492f",
+      "content_hash": "fbcd7102765a06157c93beac30a2be320b10f17bfa2f8388e1a029ae7a703f9f",
+      "local_sha256": "fbcd7102765a06157c93beac30a2be320b10f17bfa2f8388e1a029ae7a703f9f",
+      "is_binary": false
+    },
+    "/3-triggered-and-time-based.css": {
+      "id": "01a20584-86a9-7df3-943c-a571c5219b41",
+      "content_hash": "71f7920899741170c625c47b8d5dc44a7b37b65bc770a8e199d274591f9bb18c",
+      "local_sha256": "71f7920899741170c625c47b8d5dc44a7b37b65bc770a8e199d274591f9bb18c",
+      "is_binary": false
+    },
+    "/3-triggered-and-time-based.html": {
+      "id": "01a20584-86a9-7df4-ab09-3e07922c5992",
+      "content_hash": "79176dcf4eadb2d116236eefad2ea932e1f7a67de93da94e44a466dfe8004103",
+      "local_sha256": "79176dcf4eadb2d116236eefad2ea932e1f7a67de93da94e44a466dfe8004103",
+      "is_binary": false
+    },
+    "/4-two-subjects-one-trigger.css": {
+      "id": "01a20584-86a9-7df5-ba7c-cb85d5c86cc9",
+      "content_hash": "25310f6949d0ab2bf40d3dcf18fc170667460244f33f1e975329fa1c5eb086a7",
+      "local_sha256": "25310f6949d0ab2bf40d3dcf18fc170667460244f33f1e975329fa1c5eb086a7",
+      "is_binary": false
+    },
+    "/4-two-subjects-one-trigger.html": {
+      "id": "01a20584-86a9-7df6-aa60-905f1baeb07a",
+      "content_hash": "e90bba39e4755e9edc59d0d094448be1e057a3a5b4f456590f38304570945190",
+      "local_sha256": "e90bba39e4755e9edc59d0d094448be1e057a3a5b4f456590f38304570945190",
+      "is_binary": false
+    },
+    "/5-multiple-scoped-triggers.css": {
+      "id": "01a20584-86a9-7df7-87eb-3e1eb5565d4f",
+      "content_hash": "8535d9874c74fc308989ed175ec43e7a4321d9afb96f5a83921ece3a6c156899",
+      "local_sha256": "8535d9874c74fc308989ed175ec43e7a4321d9afb96f5a83921ece3a6c156899",
+      "is_binary": false
+    },
+    "/5-multiple-scoped-triggers.html": {
+      "id": "01a20584-86a9-7df8-9ee7-2d1f354dc47b",
+      "content_hash": "8186453a20d5f3f926761b07ada60f9a3a8693c05ae9d6b65eb2d71854a4a582",
+      "local_sha256": "8186453a20d5f3f926761b07ada60f9a3a8693c05ae9d6b65eb2d71854a4a582",
+      "is_binary": false
+    },
+    "/index.css": {
+      "id": "01a20584-86a9-7df9-9cb6-81f30293ebb3",
+      "content_hash": "6976d9acf2af88a4adfccc77e3e42617abffb7d4ef9b1280fac5190a185ae3a9",
+      "local_sha256": "6976d9acf2af88a4adfccc77e3e42617abffb7d4ef9b1280fac5190a185ae3a9",
+      "is_binary": false
+    },
+    "/index.html": {
+      "id": "01a20584-86a9-7dfa-b38e-e3c863c9f09c",
+      "content_hash": "fd1cbcded6548be5afae1aa8c524c686f876357df0576b04e4e4000909742d66",
+      "local_sha256": "fd1cbcded6548be5afae1aa8c524c686f876357df0576b04e4e4000909742d66",
+      "is_binary": false
+    },
+    "/shared.css": {
+      "id": "01a20584-86a9-7dfb-a0a2-44f49a7d639e",
+      "content_hash": "08fb92a87a031215025465aae91469c03f60fddae21e568ec3d8f7ce694d904d",
+      "local_sha256": "08fb92a87a031215025465aae91469c03f60fddae21e568ec3d8f7ce694d904d",
+      "is_binary": false
+    },
+    "/shared.js": {
+      "id": "01a20584-86a9-7dfc-8b78-23c26ab21010",
+      "content_hash": "734c0a8e799e1575f49e8f27e816d86db4d2f4aebcab90177fdd49a79b39cdc6",
+      "local_sha256": "734c0a8e799e1575f49e8f27e816d86db4d2f4aebcab90177fdd49a79b39cdc6",
+      "is_binary": false
+    }
+  }
+}

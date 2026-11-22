@@ -1,0 +1,72 @@
+@layer animations {
+	@keyframes --spin {
+		to {
+			rotate: 1turn;
+		}
+	}
+
+	.img-wrapper img {
+		display: block;
+		animation: --spin 6s linear infinite;
+
+		@media (prefers-reduced-motion: reduce) {
+			animation-duration: 30s;
+		}
+	}
+
+	@supports (timeline-trigger-name: --t) {
+		.img-wrapper {
+			width: fit-content;
+			timeline-trigger: --t view() contain 25% contain 75% / entry 105% exit -5%;
+			animation: --flip-border-colors linear both;
+			animation-timeline: view();
+			animation-range: cover calc(50% - 1px) cover calc(50% + 1px);
+
+			img {
+				animation:
+					--reveal 0.35s ease both,
+					--spin 6s linear infinite;
+				animation-trigger:
+					--t play-forwards play-backwards,
+					none;
+
+				@media (prefers-reduced-motion: reduce) {
+					animation-duration: 0.35s, 30s;
+				}
+			}
+		}
+
+		/* Update status badges as you scroll */
+		.status-badge {
+			animation: --update-status 0.15s ease both;
+			animation-trigger: --t play-forwards play-backwards;
+
+			&.inactive {
+				animation-direction: reverse;
+			}
+		}
+
+		/* Update viz of range value debug lines as you scroll */
+		.debug-line {
+			animation: --reveal 0.15s ease both;
+			animation-trigger: --t play-forwards play-backwards;
+
+			&.trigger-activation-range-start,
+			&.trigger-activation-range-end {
+				animation-direction: reverse;
+			}
+		}
+	}
+}
+
+@layer overrides {
+	html[data-regular-paused="true"] .img-wrapper img {
+		animation-play-state: paused;
+	}
+
+	@supports (timeline-trigger-name: --t) {
+		html[data-regular-paused="true"] .img-wrapper img {
+			animation-play-state: running, paused;
+		}
+	}
+}

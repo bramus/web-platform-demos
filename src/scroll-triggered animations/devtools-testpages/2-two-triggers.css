@@ -1,0 +1,70 @@
+@layer animations {
+	@supports (timeline-trigger-name: --t) {
+		@keyframes --highlight {
+			to {
+				scale: 1.15;
+				rotate: 6deg;
+			}
+		}
+
+		.img-wrapper {
+			width: fit-content;
+			timeline-trigger:
+				--t1 view() contain 20% contain 80% / entry 105% exit -5%,
+				--t2 view() contain 40% contain 60% / contain 10% contain 90%;
+			animation: --flip-border-colors linear both;
+			animation-timeline: view();
+			animation-range: cover calc(50% - 1px) cover calc(50% + 1px);
+
+			img {
+				display: block;
+				animation:
+					--reveal 0.35s ease both,
+					--highlight 0.35s ease both;
+				animation-trigger:
+					--t1 play-forwards play-backwards,
+					--t2 play-forwards play-backwards;
+			}
+		}
+
+		/* Update status badges as you scroll */
+		.status-badge[data-trigger="--t1"] {
+			animation: --update-status 0.15s ease both;
+			animation-trigger: --t1 play-forwards play-backwards;
+
+			&.inactive {
+				animation-direction: reverse;
+			}
+		}
+
+		.status-badge[data-trigger="--t2"] {
+			animation: --update-status 0.15s ease both;
+			animation-trigger: --t2 play-forwards play-backwards;
+
+			&.inactive {
+				animation-direction: reverse;
+			}
+		}
+
+		/* Update viz of range value debug lines as you scroll */
+		.debug-line[data-trigger="--t1"] {
+			animation: --reveal 0.15s ease both;
+			animation-trigger: --t1 play-forwards play-backwards;
+
+			&.trigger-activation-range-start,
+			&.trigger-activation-range-end {
+				animation-direction: reverse;
+			}
+		}
+
+		.debug-line[data-trigger="--t2"] {
+			animation: --reveal 0.15s ease both;
+			animation-trigger: --t2 play-forwards play-backwards;
+
+			&.trigger-activation-range-start,
+			&.trigger-activation-range-end {
+				animation-direction: reverse;
+			}
+		}
+	}
+}

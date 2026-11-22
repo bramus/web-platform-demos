@@ -1,0 +1,413 @@
+@layer reset, base, components, animations, overrides;
+
+@layer overrides {
+	@layer disable-debug {
+		html:has(#show-debug:not(:checked)) {
+			.debug-line {
+				display: none;
+			}
+			.img-wrapper {
+				animation: none !important;
+			}
+		}
+	}
+}
+
+@layer animations {
+	@supports (timeline-trigger-name: --t) {
+		@keyframes --reveal {
+			from { opacity: 0.1; }
+		}
+		@keyframes --flip-border-colors {
+			0% {
+				border-bottom: 3px solid hotpink;
+			}
+			100% {
+				border-top: 3px solid hotpink;
+			}
+		}
+		.img-wrapper {
+			width: fit-content;
+			timeline-trigger: --t view() contain 25% contain 75% / entry 105% exit -5%;
+			animation: --flip-border-colors linear both;
+			animation-timeline: view();
+			animation-range: cover calc(50% - 1px) cover calc(50% + 1px);
+
+			img {
+				display: block;
+				animation: --reveal 0.35s ease both;
+				animation-trigger: --t play-forwards play-backwards;
+			}
+		}
+
+		/* Update status badges as you scroll */
+		@keyframes --update-status {
+			from { opacity: 0; }
+		}
+		.status-badge {
+			animation: --update-status 0.15s ease both;
+			animation-trigger: --t play-forwards play-backwards;
+
+			&.inactive {
+				animation-direction: reverse;
+			}
+		}
+
+		/* Update viz of range value debug lines as you scroll */
+		.debug-line {
+			animation: --reveal 0.15s ease both;
+			animation-trigger: --t play-forwards play-backwards;
+
+			&.trigger-activation-range-start,
+			&.trigger-activation-range-end {
+				animation-direction: reverse;
+			}
+		}
+	}
+
+	@supports not (timeline-trigger-name: --t) {
+		.status-badge.active {
+			display: none;
+		}
+		.warning[data-reason="scroll-triggered-animations"] {
+			display: block;
+		}
+	}
+}
+
+@layer layout {
+	.controls {
+		position: fixed;
+		left: 1em;
+		top: 1em;
+		z-index: 2;
+		
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: 1rem;
+		
+		opacity: 0.6;
+		
+		&:hover {
+			opacity: 1;
+		}
+		
+		> * {
+			align-content: center;
+			height: 3em;
+			background: white;
+			padding: 0 1em;
+			border-radius: var(--radius-lg);
+			box-shadow: var(--shadow-md);
+		}
+	}
+	
+	.activation-range {
+		color: blue;
+	}
+	.active-range {
+		color: green;
+	}
+	
+	.status-badge-wrapper {
+		display: grid inline;
+		
+		> * {
+			grid-area: 1/1;
+		}
+	}
+	
+	body {
+		padding: 125vh 0;
+		display: grid;
+		place-content: center;
+	}
+}
+
+@layer components {
+	@layer status-badge {
+		.status-badge {
+			display: inline-flex;
+			align-items: center;
+			padding: 0.5em 1em;
+			border-radius: var(--radius-md);
+			background-color: #f8f9fa;
+			border: 1px solid #e9ecef;
+			font-size: 0.9rem;
+			font-weight: 500;
+			transition: all 0.3s ease;
+			width: fit-content;
+			
+			[data-showwhen] {
+				display: none;
+			}
+			
+			&.active [data-showwhen=active] {
+				display: block;
+			}
+			&.inactive [data-showwhen=inactive] {
+				display: block;
+			}
+			&:not(.active, .inactive) [data-showwhen=indeterminate] {
+				display: block;
+			}
+		}
+
+		/* The little light */
+		.status-dot {
+			height: 10px;
+			width: 10px;
+			border-radius: 50%;
+			margin-right: 10px;
+			transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+			position: relative;
+		}
+
+		/* Glow effect using pseudo-element for smoother rendering */
+		.status-dot::after {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			border-radius: 50%;
+			opacity: 0.6;
+			filter: blur(4px);
+			z-index: -1;
+			transition: background-color 0.3s ease;
+		}
+
+		/* Active State (Green) */
+		.status-badge.active {
+			border-color: rgba(34, 197, 94, 0.2);
+			background-color: rgba(34, 197, 94, 0.05);
+			color: #15803d;
+		
+			&.active .status-dot {
+				background-color: #22c55e;
+				box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+			}
+
+			& .status-dot::after {
+				background-color: #22c55e;
+				transform: scale(1.5);
+			}
+		}
+
+		/* Inactive State (Red/Gray) */
+		.status-badge.inactive {
+			border-color: rgba(239, 68, 68, 0.2);
+			background-color: rgba(239, 68, 68, 0.05);
+			color: #b91c1c;
+
+			& .status-dot {
+				background-color: #ef4444;
+				box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+			}
+
+			& .status-dot::after {
+				background-color: #ef4444;
+				transform: scale(1.5);
+			}
+		}
+		
+		/* Indeterminate State (Grey-ish) */
+		.status-badge:not(.active, .inactive) {
+			border-color: rgba(100, 116, 139, 0.2);
+			background-color: rgba(100, 116, 139, 0.05);
+			color: #475569;
+
+			& .status-dot {
+				background-color: #64748b;
+				box-shadow: 0 0 0 2px rgba(100, 116, 139, 0.2);
+			}
+
+			& .status-dot::after {
+				background-color: #64748b;
+				transform: scale(1.5);
+			}
+	}
+}
+
+	@layer debug {
+		.debug-line {
+			position: fixed;
+			left: 0;
+			right: 0;
+			margin: auto;
+			--label: attr(data-label, "???");
+			--color: attr(data-color type(<color>), blue);
+			--width: attr(data-width type(<length>), 10px);
+			--height: attr(data-height type(<length>), 10px);
+			height: 0px;
+			border-top: 1px dashed var(--color);
+			border-bottom: 1px dashed var(--color);
+			
+			--shaded-size: 2px;
+			--shaded-color: rgba(0 0 0 / 0.12);
+			--shaded-angle: -45deg;
+			
+			&.trigger-activation-range-start,
+			&.trigger-activation-range-end {
+				--shaded-angle: 45deg;
+				--shaded-color: rgba(0 0 255 / 0.2);
+			}
+			
+			&.trigger-active-range-start,
+			&.trigger-active-range-end {
+				--shaded-angle: -45deg;
+				--shaded-color: rgba(0 126 0 / 0.4);
+			}
+			
+			/* boxes */
+			&::before {
+				content: '';
+				position: absolute;
+				left: 50%;
+				translate: -50% 0;
+				display: block;
+				width: var(--width);
+				height: var(--height);
+				background: repeating-linear-gradient(var(--shaded-angle), var(--shaded-color), var(--shaded-color) var(--shaded-size), transparent var(--shaded-size), transparent calc(var(--shaded-size) * 5));
+			}
+
+			&.trigger-activation-range-start::before,
+			&.trigger-active-range-start::before {
+				bottom: -1px;
+			}
+			&.trigger-activation-range-end::before,
+			&.trigger-active-range-end::before {
+				top: -1px;
+			}
+
+			/* Labels */
+			&::after {
+				content: var(--label);
+				position: absolute;
+				background: var(--color);
+				padding: 2px 4px;
+				color: white;
+				font-weight: bold;
+				right: 0;
+			}
+
+			&.trigger-activation-range-start::after,
+			&.trigger-active-range-start::after {
+				bottom: -1px;
+			}
+			&.trigger-activation-range-end::after,
+			&.trigger-active-range-end::after {
+				top: -1px;
+			}
+		}
+	}
+
+	@layer warnings {
+		@layer layout {
+			.warnings {
+				position: fixed;
+				bottom: 0;
+				left: 1em;
+				right: 1em;
+				z-index: 2;
+			}
+
+			.warning {
+				box-sizing: border-box;
+				padding: 1em;
+				border: 1px solid #ccc;
+				background: rgba(255 255 205 / 0.8);
+				display: none;
+				text-align: center;
+				text-wrap: balance;
+				width: fit-content;
+				margin: 1em auto;
+
+				&.warning--info {
+					border: 1px solid #123456;
+					background: rgb(205 230 255 / 0.8);
+				}
+			}
+
+			.warning > :first-child {
+				margin-top: 0 !important;
+			}
+
+			.warning > :last-child {
+				margin-bottom: 0 !important;
+			}
+
+			.warning a {
+				color: blue;
+			}
+
+			.warning p::before {
+				content: '⚠️ ';
+			}
+			.warning--info p::before {
+				content: 'ℹ️ ';
+			}
+		}
+	}
+}
+
+@layer base {
+	:root {
+		--primary-color: light-dark(#4F46E5, #6366f1);
+		--primary-hover: light-dark(#4338ca, #818cf8);
+		--bg-color: light-dark(#f9fafb, #111827);
+		--card-bg: light-dark(#ffffff, #1f2937);
+		--input-bg: light-dark(#ffffff, #111827);
+		--text-main: light-dark(#1f2937, #f9fafb);
+		--text-muted: light-dark(#6b7280, #9ca3af);
+		--border-color: light-dark(#d1d5db, #374151);
+		--border-focus: light-dark(#4F46E5, #6366f1);
+
+		--shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+		--shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+		--radius-sm: 0.5rem;
+		--radius-md: 1rem;
+		--radius-lg: 2rem;
+	}
+	
+	html {
+		font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-main);
+		background: var(--bg-color);
+	}
+	
+	p {
+		text-align: center;
+	}
+
+	label {
+		cursor: pointer;
+	}
+}
+
+@layer reset {
+	* {
+		 box-sizing: border-box;
+	}
+	
+	html, body, ul[class] {
+		margin: 0;
+		padding: 0;
+	}
+	
+	html, body {
+		height: 100%;
+	}
+
+	html {
+		background: white;
+		scroll-behavior: smooth;
+		color-scheme: light dark;
+	}
+	
+	ul[class] {
+		list-style: none;
+	}
+}

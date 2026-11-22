@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>2. Two Triggers — Scroll-Triggered Animations DevTools Test</title>
+	<meta name="description" content="1 subject with 2 scroll-triggered animations using two different trigger ranges.">
+	<link rel="stylesheet" href="./shared.css">
+	<link rel="stylesheet" href="./2-two-triggers.css">
+	<script type="module" src="./shared.js"></script>
+</head>
+<body class="demo-page" data-demo="two-triggers">
+	<div class="controls">
+		<nav class="controls-nav" aria-label="Test pages navigation">
+			<a class="back-link" href="./index.html">&larr; All Test Pages</a>
+			<span class="demo-title">2 / 5: 1 Subject + 2 Triggered Animations</span>
+		</nav>
+
+		<div class="range-print">
+			<span><code>--t1</code> (<code>--reveal</code>):</span>
+			<code><span class="activation-range">contain 20% contain 80%</span> / <span class="active-range">entry 105% exit -5%</span></code>
+			<div class="status-badge-wrapper">
+				<div class="status-badge active" data-trigger="--t1">
+					<span class="status-dot"></span>
+					<span class="status-text">Active</span>
+				</div>
+				<div class="status-badge inactive" data-trigger="--t1">
+					<span class="status-dot"></span>
+					<span class="status-text">Inactive</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="range-print">
+			<span><code>--t2</code> (<code>--highlight</code>):</span>
+			<code><span class="activation-range activation-range--secondary">contain 40% contain 60%</span> / <span class="active-range active-range--secondary">contain 10% contain 90%</span></code>
+			<div class="status-badge-wrapper">
+				<div class="status-badge active" data-trigger="--t2">
+					<span class="status-dot"></span>
+					<span class="status-text">Active</span>
+				</div>
+				<div class="status-badge inactive" data-trigger="--t2">
+					<span class="status-dot"></span>
+					<span class="status-text">Inactive</span>
+				</div>
+			</div>
+		</div>
+
+		<div>
+			<label><input type="checkbox" id="show-debug" checked> Show Debug Lines</label>
+		</div>
+	</div>
+
+	<div class="img-wrapper">
+		<img src="https://bram.us/avatar" alt="Bramus" width="200" height="200">
+	</div>
+
+	<div class="warnings">
+		<div class="warning" data-reason="scroll-triggered-animations">
+			<p>Your browser does not yet support scroll-triggered animations. Try Chrome 145+.</p>
+		</div>
+	</div>
+</body>
+</html>
