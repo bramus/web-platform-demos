@@ -2,6 +2,8 @@
 
 A collection of self-contained web demos powered by and synced with CodePen 2.0 via [CodePen Commander](https://www.npmjs.com/package/codepen-commander) (`cdpn`).
 
+Published URL: https://bramus.github.io/web-platform-demos
+
 ## Quick Start
 
 Install dependencies (requires Node.js 20+) and start the local dev server:
@@ -69,9 +71,3 @@ Other individual Pen commands (`open`, `deploy`, `undeploy`, `domains`, `info`, 
 ```sh
 npm update codepen-commander
 ```
-
-## Demos
-
-<!-- Add your demos below as you create them inside src/ -->
-
-_No demos yet._
