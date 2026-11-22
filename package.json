@@ -5,23 +5,16 @@
   "description": "Self-contained web demos synced with CodePen.",
   "type": "module",
   "scripts": {
-    "start": "codepen-demokit start",
-    "dev": "codepen-demokit start",
-    "build": "codepen-demokit build",
-    "build:watch": "codepen-demokit build --watch",
-    "cdpn:sync": "codepen-demokit cdpn sync",
-    "cdpn:pull": "codepen-demokit cdpn pull",
-    "cdpn:push": "codepen-demokit cdpn push",
-    "cdpn:delete": "codepen-demokit cdpn delete",
-    "cdpn:clone": "codepen-demokit cdpn clone",
-    "cdpn:new": "codepen-demokit cdpn new",
+    "start": "cdpn serve src --title \"Web Platform Demos\" --subtitle \"A collection of self-contained web demos.\"",
+    "dev": "cdpn serve src --title \"Web Platform Demos\" --subtitle \"A collection of self-contained web demos.\"",
+    "build": "cdpn build src --out ../dist --yes --title \"Web Platform Demos\" --subtitle \"A collection of self-contained web demos.\"",
+    "build:watch": "cdpn build src --out ../dist --yes --watch --title \"Web Platform Demos\" --subtitle \"A collection of self-contained web demos.\"",
     "cdpn": "cdpn"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
-    "codepen-commander": "^1.3.0",
-    "codepen-demokit": "^1.1.0"
+    "codepen-commander": "^1.4.0"
   }
 }
