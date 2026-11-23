@@ -7,14 +7,14 @@
   "scripts": {
     "start": "cdpn serve src --title \"Web Platform Demos\" --subtitle \"A collection of self-contained web demos.\"",
     "dev": "cdpn serve src --title \"Web Platform Demos\" --subtitle \"A collection of self-contained web demos.\"",
-    "build": "cdpn build src --out ../dist --yes --title \"Web Platform Demos\" --subtitle \"A collection of self-contained web demos.\"",
-    "build:watch": "cdpn build src --out ../dist --yes --watch --title \"Web Platform Demos\" --subtitle \"A collection of self-contained web demos.\"",
+    "build": "cdpn build src --out dist --yes --title \"Web Platform Demos\" --subtitle \"A collection of self-contained web demos.\"",
+    "build:watch": "cdpn build src --out dist --yes --watch --title \"Web Platform Demos\" --subtitle \"A collection of self-contained web demos.\"",
     "cdpn": "cdpn"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
-    "codepen-commander": "^1.4.0"
+    "codepen-commander": "^1.4.1"
   }
 }
