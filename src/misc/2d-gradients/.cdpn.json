@@ -1,0 +1,41 @@
+{
+  "url": "https://codepen.io/editor/bramus/pen/019ef3eb-c04f-702d-a3a2-8f3bf7a95d10",
+  "pen_id": "019ef3eb-c04f-702d-a3a2-8f3bf7a95d10",
+  "profile": "bramus",
+  "last_synced_version_id": "01a21d2d-d916-7518-a47b-550738f1071e",
+  "last_synced_info_hash": "c236efcaaaecb1924172db0ca9b5e3951db8c66a59cf2e121a2adda3fbeb6eae",
+  "editor": "V2",
+  "info": {
+    "title": "2D Gradient Editor",
+    "description": "",
+    "tags": [],
+    "access": "Public",
+    "template": false
+  },
+  "files": {
+    "/.codepen/pen.config.json": {
+      "id": "019ef3eb-c04f-7031-a72c-69aa178de19b",
+      "content_hash": "1366dc28e4a0e200a8326c69e4581ccd21cfe05b79b781345e6952ab8684eaad",
+      "local_sha256": "1366dc28e4a0e200a8326c69e4581ccd21cfe05b79b781345e6952ab8684eaad",
+      "is_binary": false
+    },
+    "/assets/index-Bpj5Fc4x.js": {
+      "id": "01a21d2d-d915-7517-8106-805433bcd5d5",
+      "content_hash": "90ce30420baa3eb072e9e0113594222e4c741ca16f23247e83ab8d2bbb3b6697",
+      "local_sha256": "90ce30420baa3eb072e9e0113594222e4c741ca16f23247e83ab8d2bbb3b6697",
+      "is_binary": false
+    },
+    "/assets/index-yqiHZaFG.css": {
+      "id": "01a21d2d-d916-7517-90d1-23dd05dbf1ac",
+      "content_hash": "ace3beb6b0bb2be71d692cefb7ea35268ab888039d07480a496975fe5c2bf012",
+      "local_sha256": "ace3beb6b0bb2be71d692cefb7ea35268ab888039d07480a496975fe5c2bf012",
+      "is_binary": false
+    },
+    "/index.html": {
+      "id": "019ffc4f-3377-719c-a55b-bbb4481090fe",
+      "content_hash": "c25d6bd7ad2e99b42b41c9bf6672034f0b3808ed536f30f09e5a69db0c807ca2",
+      "local_sha256": "c25d6bd7ad2e99b42b41c9bf6672034f0b3808ed536f30f09e5a69db0c807ca2",
+      "is_binary": false
+    }
+  }
+}
