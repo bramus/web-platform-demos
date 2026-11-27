@@ -1,0 +1,9 @@
+{
+  "info": {
+    "title": "Internet Explorer 6 Frame",
+    "description": "A vanilla Internet Explorer 6 (Windows XP) browser shell with an editable address bar, live iframe viewport, and classic 800×600 and 1024×768 browser window size presets.",
+    "tags": ["ie6", "retro", "iframe", "viewport", "windows-xp"],
+    "access": "Private",
+    "template": false
+  }
+}

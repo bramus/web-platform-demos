@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>MSN.com — Internet Explorer 6 Start Page</title>
+	<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+	<link rel="stylesheet" href="./start.css">
+	<script type="module" src="./start.js"></script>
+</head>
+<body>
+	<header class="portal-header">
+		<div class="portal-brand">
+			<svg class="portal-butterfly" viewBox="0 0 36 32" width="36" height="32" aria-hidden="true">
+				<path d="M18 16 C12 4, 2 4, 3 13 C4 20, 12 20, 18 16 Z" fill="#F25022" />
+				<path d="M18 16 C24 4, 34 4, 33 13 C32 20, 24 20, 18 16 Z" fill="#7FBA00" />
+				<path d="M18 16 C12 20, 5 22, 7 28 C9 32, 16 28, 18 16 Z" fill="#00A4EF" />
+				<path d="M18 16 C24 20, 31 22, 29 28 C27 32, 20 28, 18 16 Z" fill="#FFB900" />
+			</svg>
+			<div>
+				<h1>Welcome to Microsoft Internet Explorer 6</h1>
+				<p class="portal-tagline">Your retro viewport sandbox — enter any embeddable URL in the Address bar above.</p>
+			</div>
+		</div>
+		<div class="viewport-badge" aria-live="polite">
+			<span class="badge-label">Page Viewport</span>
+			<strong id="live-dimensions" class="badge-value">790 × 452</strong>
+		</div>
+	</header>
+
+	<main class="portal-layout">
+		<section class="portal-card">
+			<h2>Quick-Launch Bookmarks</h2>
+			<p class="card-intro">Click any site below to load it inside IE6 (or type your own URL above):</p>
+			<ul class="bookmark-list">
+				<li>
+					<a href="https://example.com/" data-ie-link>
+						<span class="link-title">Example Domain</span>
+						<span class="link-url">https://example.com/</span>
+					</a>
+				</li>
+				<li>
+					<a href="https://info.cern.ch/" data-ie-link>
+						<span class="link-title">The World Wide Web (CERN, 1991)</span>
+						<span class="link-url">https://info.cern.ch/</span>
+					</a>
+				</li>
+				<li>
+					<a href="https://www.csszengarden.com/" data-ie-link>
+						<span class="link-title">CSS Zen Garden (2003)</span>
+						<span class="link-url">https://www.csszengarden.com/</span>
+					</a>
+				</li>
+				<li>
+					<a href="https://en.wikipedia.org/wiki/Internet_Explorer_6" data-ie-link>
+						<span class="link-title">Wikipedia: Internet Explorer 6</span>
+						<span class="link-url">https://en.wikipedia.org/wiki/Internet_Explorer_6</span>
+					</a>
+				</li>
+				<li>
+					<a href="https://www.acidtests.org/" data-ie-link>
+						<span class="link-title">The Acid Tests (Web Standards)</span>
+						<span class="link-url">https://www.acidtests.org/</span>
+					</a>
+				</li>
+			</ul>
+		</section>
+
+		<aside class="portal-sidebar">
+			<section class="portal-card">
+				<h2>Classic Browser Sizes</h2>
+				<p class="card-intro">Use the taskbar controls below or <strong>View</strong> to resize the IE6 window:</p>
+				<dl class="spec-list">
+					<div>
+						<dt>800 × 600</dt>
+						<dd>SVGA — 2001 default</dd>
+					</div>
+					<div>
+						<dt>1024 × 768</dt>
+						<dd>XGA — Power user</dd>
+					</div>
+					<div>
+						<dt>Fit</dt>
+						<dd>Fluid modern window</dd>
+					</div>
+				</dl>
+				<div class="retro-sticker" id="best-viewed-sticker">
+					<span class="sticker-top">BEST VIEWED IN</span>
+					<span class="sticker-main">800 × 600 · IE 6.0</span>
+				</div>
+			</section>
+
+			<section class="portal-card portal-note">
+				<h2>About Framed Sites</h2>
+				<p>
+					Sites that send <code>X-Frame-Options</code> or CSP <code>frame-ancestors</code> headers refuse to load inside an <code>&lt;iframe&gt;</code>. If a site appears blank or blocked, use <strong>Open Tab</strong> in the toolbar to open it directly.
+				</p>
+			</section>
+		</aside>
+	</main>
+
+	<footer class="portal-footer">
+		<p>Simulated Internet Explorer 6.0 · Windows XP Luna Edition · Vanilla HTML, CSS &amp; JavaScript</p>
+	</footer>
+</body>
+</html>
