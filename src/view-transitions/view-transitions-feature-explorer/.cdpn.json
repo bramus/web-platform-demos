@@ -2,11 +2,11 @@
   "url": "https://codepen.io/editor/web-dot-dev/pen/0199ed71-817d-7b30-b713-ef0c61dc7680",
   "pen_id": "0199ed71-817d-7b30-b713-ef0c61dc7680",
   "profile": "web-dot-dev",
-  "last_synced_version_id": "01a25675-29e4-75c8-8692-8416581e9a96",
-  "last_synced_info_hash": "8d05f06568ea95dd69d8962443a3932daf4d78e7e77bc7bef47d20b543ad9e31",
+  "last_synced_version_id": "01a25678-9104-7dd1-bef1-b1f79616ae55",
+  "last_synced_info_hash": "1922c31c563ce35c3de27a7f8716a22c05f6c71567c73400619c53d7042611de",
   "editor": "V2",
   "info": {
-    "title": "View Transitions Feature Explorer",
+    "title": "Can I View Transition?",
     "description": "",
     "tags": [],
     "access": "Public",
@@ -27,8 +27,8 @@
     },
     "/index.pen.html": {
       "id": "01a255f2-8228-7e3c-a674-e75ac4de6ca6",
-      "content_hash": "d78518f079255dba9f4f1bfbaec99bbefcba981113a7326085afb89a4c84228d",
-      "local_sha256": "d78518f079255dba9f4f1bfbaec99bbefcba981113a7326085afb89a4c84228d",
+      "content_hash": "b038b6c7b8e03961c8bd425213e80146e2b7b3ac21cf5571d365b75be1c6ab9e",
+      "local_sha256": "b038b6c7b8e03961c8bd425213e80146e2b7b3ac21cf5571d365b75be1c6ab9e",
       "is_binary": false
     },
     "/script.js": {
