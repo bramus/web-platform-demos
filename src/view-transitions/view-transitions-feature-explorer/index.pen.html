@@ -1,7 +1,7 @@
 <main data-view="table">
 	<header>
 		<hgroup>
-			<h1>Can I View Transition?</h1>
+			<h1>View Transitions Feature Explorer</h1>
 			<p class="subtitle">Which version of what browser supports which feature of View Transitions?</p>
 		</hgroup>
 
@@ -29,41 +29,41 @@
 		<p class="controls-heading" id="feature-list-label">Choose a feature:</p>
 
 		<ul class="controls" aria-labelledby="feature-list-label">
-			<li>
+			<li data-webstatus-id="view-transitions">
 				<label><input type="radio" name="feature" value="same-doc" checked> <span class="feature-name">Same-Document View Transitions</span></label>
-				<span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition" target="_top">MDN</a><a class="pill" href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document" target="_top">DCC</a></span>
+				<span class="feature-meta"><span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition" target="_top">MDN</a><a class="pill" href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document" target="_top">DCC</a></span></span>
 			</li>
-			<li>
+			<li data-webstatus-id="cross-document-view-transitions">
 				<label><input type="radio" name="feature" value="cross-doc"> <span class="feature-name">Cross-Document View Transitions</span></label>
-				<span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@view-transition" target="_top">MDN</a><a class="pill" href="https://developer.chrome.com/docs/web-platform/view-transitions/cross-document" target="_top">DCC</a></span>
+				<span class="feature-meta"><span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@view-transition" target="_top">MDN</a><a class="pill" href="https://developer.chrome.com/docs/web-platform/view-transitions/cross-document" target="_top">DCC</a></span></span>
 			</li>
-			<li>
+			<li data-webstatus-id="view-transition-class">
 				<label><input type="radio" name="feature" value="v-t-class"> <span class="feature-name"><code>view-transition-class</code></span></label>
-				<span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/CSS/view-transition-class" target="_top">MDN</a><a class="pill" href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document#view-transition-class" target="_top">DCC</a></span>
+				<span class="feature-meta"><span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/CSS/view-transition-class" target="_top">MDN</a><a class="pill" href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document#view-transition-class" target="_top">DCC</a></span></span>
 			</li>
-			<li>
+			<li data-webstatus-id="view-transitions">
 				<label><input type="radio" name="feature" value="match-element"> <span class="feature-name"><code>view-transition-name: match-element</code></span></label>
-				<span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/CSS/view-transition-name#match-element" target="_top">MDN</a><a class="pill" href="https://developer.chrome.com/blog/view-transitions-in-2025#auto-name_elements_with_view-transition-name_match-element" target="_top">DCC</a></span>
+				<span class="feature-meta"><span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/CSS/view-transition-name#match-element" target="_top">MDN</a><a class="pill" href="https://developer.chrome.com/blog/view-transitions-in-2025#auto-name_elements_with_view-transition-name_match-element" target="_top">DCC</a></span></span>
 			</li>
-			<li>
+			<li data-webstatus-id="active-view-transition">
 				<label><input type="radio" name="feature" value="types"> <span class="feature-name">View Transition Types</span></label>
-				<span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using_types" target="_top">MDN</a><a class="pill" href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document#view-transition-types" target="_top">DCC</a></span>
+				<span class="feature-meta"><span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using_types" target="_top">MDN</a><a class="pill" href="https://developer.chrome.com/docs/web-platform/view-transitions/same-document#view-transition-types" target="_top">DCC</a></span></span>
 			</li>
-			<li>
+			<li data-webstatus-id="active-view-transition">
 				<label><input type="radio" name="feature" value="active-view-transition"> <span class="feature-name">CSS <code>:active-view-transition</code></span></label>
-				<span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:active-view-transition" target="_top">MDN</a></span>
+				<span class="feature-meta"><span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:active-view-transition" target="_top">MDN</a></span></span>
 			</li>
-			<li>
+			<li data-baseline-fallback="newly" data-baseline-date="2026-01-13">
 				<label><input type="radio" name="feature" value="doc-active-view-transition"> <span class="feature-name">JS <code>document.<wbr>activeViewTransition</code></span></label>
-				<span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/API/Document/activeViewTransition" target="_top">MDN</a></span>
+				<span class="feature-meta"><span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/API/Document/activeViewTransition" target="_top">MDN</a></span></span>
 			</li>
-			<li>
+			<li data-baseline-fallback="limited">
 				<label><input type="radio" name="feature" value="nested-groups"> <span class="feature-name">Nested View Transition Groups</span></label>
-				<span class="doc-links"><a class="pill" href="https://developer.chrome.com/docs/css-ui/view-transitions/nested-view-transition-groups" target="_top">DCC</a></span>
+				<span class="feature-meta"><span class="doc-links"><a class="pill" href="https://developer.chrome.com/docs/css-ui/view-transitions/nested-view-transition-groups" target="_top">DCC</a></span></span>
 			</li>
-			<li>
+			<li data-webstatus-id="view-transitions-element-scoped">
 				<label><input type="radio" name="feature" value="scoped"> <span class="feature-name">Element-Scoped View Transitions</span></label>
-				<span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using_element-scoped" target="_top">MDN</a><a class="pill" href="https://developer.chrome.com/blog/scoped-view-transitions-feedback" target="_top">DCC</a></span>
+				<span class="feature-meta"><span class="doc-links"><a class="pill" href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using_element-scoped" target="_top">MDN</a><a class="pill" href="https://developer.chrome.com/blog/scoped-view-transitions-feedback" target="_top">DCC</a></span></span>
 			</li>
 		</ul>
 
@@ -86,7 +86,7 @@
 	</section>
 
 	<footer>
-		<p>Built by <a href="https://www.bram.us/" target="_top">Bramus</a>, Chrome DevRel at Google.</p>
+		<p>Powered by View Transitions. Built by <a href="https://www.bram.us/" target="_top">Bramus</a>, Chrome DevRel at Google.</p>
 		<p>Last update: 2026.12.08</p>
 	</footer>
 </main>

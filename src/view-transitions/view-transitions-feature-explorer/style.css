@@ -71,6 +71,32 @@
 	--unsupported-cell-text-dark: #8c8c8c;
 	--unsupported-cell-text: light-dark(var(--unsupported-cell-text-light), var(--unsupported-cell-text-dark));
 
+	/* Official Baseline icon colors (from web-platform-dx/baseline-status) */
+	--baseline-icon-limited-front: light-dark(#f09409, #f09409);
+	--baseline-icon-limited-back: light-dark(#c6c6c6, #565656);
+	--baseline-icon-widely-front: light-dark(#1ea446, #1ea446);
+	--baseline-icon-widely-back: light-dark(#c4eed0, #125225);
+	--baseline-icon-newly-front: light-dark(#1b6ef3, #4185ff);
+	--baseline-icon-newly-back: light-dark(#a8c7fa, #2d509e);
+	--baseline-icon-no_data: light-dark(#b0b0b0, #555555);
+
+	/* Tooltip surface (monochrome high-contrast inverted) */
+	--tooltip-bg-light: #181818;
+	--tooltip-bg-dark: #f0f0f0;
+	--tooltip-bg: light-dark(var(--tooltip-bg-light), var(--tooltip-bg-dark));
+
+	--tooltip-text-light: #ffffff;
+	--tooltip-text-dark: #111111;
+	--tooltip-text: light-dark(var(--tooltip-text-light), var(--tooltip-text-dark));
+
+	--tooltip-muted-light: #c4c4c4;
+	--tooltip-muted-dark: #525252;
+	--tooltip-muted: light-dark(var(--tooltip-muted-light), var(--tooltip-muted-dark));
+
+	--tooltip-border-light: #2e2e2e;
+	--tooltip-border-dark: #d4d4d4;
+	--tooltip-border: light-dark(var(--tooltip-border-light), var(--tooltip-border-dark));
+
 	accent-color: var(--accent);
 
 	/* Don't capture the VT root */
@@ -260,12 +286,112 @@ header {
 	}
 }
 
-/* Doc Link Pills (shared between List and Table views) */
+/* Doc Link Pills & Baseline Badges (shared between List and Table views) */
+.feature-meta {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	flex-shrink: 0;
+}
+
 .doc-links {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.3rem;
 	flex-shrink: 0;
+}
+
+.baseline-trigger {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 34px;
+	block-size: 24px;
+	flex: 0 0 34px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 5px;
+	background: transparent;
+	cursor: pointer;
+	transition: background-color 120ms ease, border-color 120ms ease;
+
+	&:hover {
+		background: var(--surface-strong);
+		border-color: var(--border);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+
+	&[interestfor] {
+		--interest-delay-start: 0.12s;
+		interest-delay-start: var(--interest-delay-start);
+		--interest-delay-end: 0.12s;
+		interest-delay-end: var(--interest-delay-end);
+	}
+
+	svg {
+		width: 26px;
+		height: 15px;
+		display: block;
+		flex-shrink: 0;
+		transition: opacity 220ms ease;
+	}
+
+	&[data-status="loading"] svg {
+		opacity: 0.55;
+	}
+}
+
+main:has(.baseline-trigger[interestfor]:is(:interest-source, .interest-source))
+	.baseline-trigger[interestfor] {
+	--interest-delay-start: 0s;
+}
+
+.baseline-tooltip[popover] {
+	background: var(--tooltip-bg);
+	color: var(--tooltip-text);
+	border: 1px solid var(--tooltip-border);
+	border-radius: 6px;
+	padding: 0.4rem 0.65rem;
+	font-family: inherit;
+	font-size: 0.78rem;
+	line-height: 1.35;
+	font-weight: 500;
+	text-align: left;
+	white-space: nowrap;
+	box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+
+	.tooltip-primary {
+		display: block;
+		font-weight: 600;
+	}
+
+	.tooltip-secondary {
+		display: block;
+		font-size: 0.72rem;
+		color: var(--tooltip-muted);
+	}
+}
+
+@supports (position-area: block-start) {
+	.baseline-tooltip[popover] {
+		inset: auto;
+		margin: 0;
+		margin-block: 6px;
+		position-area: block-start;
+		position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+	}
+}
+
+@supports not (position-area: block-start) {
+	.baseline-tooltip[popover] {
+		position: fixed;
+		inset: auto;
+		margin: 0;
+	}
 }
 
 .pill {
@@ -440,7 +566,7 @@ ul.browsers {
 	}
 
 	thead .browser-col {
-		width: 5.5rem;
+		width: 5rem;
 		text-align: center;
 
 		.browser-header {
@@ -571,6 +697,10 @@ ul.browsers {
 		font-size: 0.68rem;
 		padding: 0.26rem 0.46rem;
 	}
+
+	.feature-meta {
+		gap: 0.35rem;
+	}
 }
 
 /* Utilities */
@@ -594,7 +724,8 @@ ul.browsers {
 	.compat-table tbody tr td,
 	.compat-table tbody tr th[scope="row"],
 	.view-toggle button[aria-pressed="true"],
-	.pill {
+	.pill,
+	.baseline-tooltip[popover] {
 		border: 1px solid CanvasText;
 	}
 }
@@ -617,7 +748,7 @@ ul.browsers {
 	}
 
 	main {
-		width: min(92%, 78ch);
+		width: min(92%, 84ch);
 		display: flex;
 		flex-direction: column;
 		gap: 1.5rem;
