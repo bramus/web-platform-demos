@@ -1,0 +1,47 @@
+{
+  "url": "https://codepen.io/editor/web-dot-dev/pen/0199ed71-817d-7b30-b713-ef0c61dc7680",
+  "pen_id": "0199ed71-817d-7b30-b713-ef0c61dc7680",
+  "profile": "web-dot-dev",
+  "last_synced_version_id": "01a255f2-81fe-7e39-9bd1-11389c78a1c2",
+  "last_synced_info_hash": "8d05f06568ea95dd69d8962443a3932daf4d78e7e77bc7bef47d20b543ad9e31",
+  "editor": "V2",
+  "info": {
+    "title": "View Transitions Feature Explorer",
+    "description": "",
+    "tags": [],
+    "access": "Public",
+    "template": false
+  },
+  "files": {
+    "/.codepen/classic.config.json": {
+      "id": "01a255f2-8228-7e3a-a9ab-759b008784d9",
+      "content_hash": "a0e5de3b7b4fc8ee90c3f5587419f0767b8b855fd99805f8389176e5e9e4a7a9",
+      "local_sha256": "a0e5de3b7b4fc8ee90c3f5587419f0767b8b855fd99805f8389176e5e9e4a7a9",
+      "is_binary": false
+    },
+    "/.codepen/pen.config.json": {
+      "id": "01a255f2-8228-7e3b-93b3-5194ce43535b",
+      "content_hash": "9b6995d6c7beeeb45a3150dd217c6024d2c3570258b5d7b7d405d8978798962b",
+      "local_sha256": "9b6995d6c7beeeb45a3150dd217c6024d2c3570258b5d7b7d405d8978798962b",
+      "is_binary": false
+    },
+    "/index.pen.html": {
+      "id": "01a255f2-8228-7e3c-a674-e75ac4de6ca6",
+      "content_hash": "d951c33a51b9ac685c5a434ef2eba6dec813bf29ac8170a7ebb99441b01b5e15",
+      "local_sha256": "d951c33a51b9ac685c5a434ef2eba6dec813bf29ac8170a7ebb99441b01b5e15",
+      "is_binary": false
+    },
+    "/script.js": {
+      "id": "01a255f2-8228-7e3d-8969-4f47e65dad3c",
+      "content_hash": "d0d5c14a8bbd4e163313af6a57cc49904631192fef2d7be7e335d8f6f9377142",
+      "local_sha256": "d0d5c14a8bbd4e163313af6a57cc49904631192fef2d7be7e335d8f6f9377142",
+      "is_binary": false
+    },
+    "/style.css": {
+      "id": "01a255f2-8228-7e3e-8bfc-9795eda4f112",
+      "content_hash": "16855364dffa435eceb82602733082c1f9f17e858f712dd0a047da850375215e",
+      "local_sha256": "16855364dffa435eceb82602733082c1f9f17e858f712dd0a047da850375215e",
+      "is_binary": false
+    }
+  }
+}

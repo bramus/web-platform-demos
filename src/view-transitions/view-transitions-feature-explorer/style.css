@@ -1,0 +1,175 @@
+/* Don’t capture the VT root */
+:root {
+	view-transition-name: none;
+}
+
+/* Capture all browser logos */
+.browsers > * {
+	view-transition-name: match-element;
+	
+  /* … but capture the version numbers individually */
+	&::after {
+		view-transition-name: match-element;
+		view-transition-class: version;
+	}
+}
+
+/* Handle aspect-ratio changes on the version boxes */
+::view-transition-new(.version),
+::view-transition-old(.version) {
+	height: 100%;
+	width: 100%;
+}
+
+/* Fade out browsers that don’t support the set filter */
+[data-filter="same-doc"] > :not([data-same-doc]),
+[data-filter="cross-doc"] > :not([data-cross-doc]),
+[data-filter="v-t-class"] > :not([data-v-t-class]) ,
+[data-filter="match-element"] > :not([data-match-element]) ,
+[data-filter="types"] > :not([data-types]) ,
+[data-filter="active-view-transition"] > :not([data-active-view-transition]) ,
+[data-filter="doc-active-view-transition"] > :not([data-doc-active-view-transition]) ,
+[data-filter="nested-groups"] > :not([data-nested-groups]) ,
+[data-filter="scoped"] > :not([data-scoped])  {
+	
+	img {
+		opacity: 0.5;
+	}
+	
+	&:after {
+		content: "N/A";
+		background-color: #ccc;
+		color: #333;
+	}
+}
+
+/* Inject the version numbers for the set filter */
+[data-filter="same-doc"] > [data-same-doc]::after {
+	content: attr(data-same-doc);
+}
+[data-filter="cross-doc"] > [data-cross-doc]::after {
+	content: attr(data-cross-doc);
+}
+[data-filter="v-t-class"] > [data-v-t-class]::after {
+	content: attr(data-v-t-class);
+}
+[data-filter="match-element"] > [data-match-element]::after {
+	content: attr(data-match-element);
+}
+[data-filter="types"] > [data-types]::after {
+	content: attr(data-types);
+}
+[data-filter="active-view-transition"] > [data-active-view-transition]::after {
+	content: attr(data-active-view-transition);
+}
+[data-filter="doc-active-view-transition"] > [data-doc-active-view-transition]::after {
+	content: attr(data-doc-active-view-transition);
+}
+[data-filter="nested-groups"] > [data-nested-groups]::after {
+	content: attr(data-nested-groups);
+}
+[data-filter="scoped"] > [data-scoped]::after {
+	content: attr(data-scoped);
+	/* background: orange; Forced to orange, because browsers with support only do so in canary */
+}
+
+label {
+	cursor: pointer;
+	
+	&:hover,
+	&:has(input:focus) {
+		text-decoration: underline;	
+	}
+}
+
+ul.browsers {
+	display: flex;
+	gap: 2.5em;
+	flex-wrap: wrap;
+	justify-content: space-around;
+	
+	li {
+		margin-bottom: 0;
+	}
+}
+
+ul.browsers li {
+	position: relative;
+	
+	img {
+		width: 100%;
+		max-width: 10em;
+		height: auto;
+		display: block;
+		aspect-ratio: 1;
+	}
+	
+	&::after {
+		position: absolute;
+		bottom: 0;
+		right: 0;
+		font-size: 2em;
+		background: green;
+		padding: 0.3em 0.5em;
+		border-radius: 0.5em;
+		color: white;
+	}
+}
+
+ul.controls {
+	li {
+		margin-bottom: 0.125em;
+	}
+	em {
+		opacity: 0.7;
+		font-size: small;
+	}
+}
+
+@layer base {
+	* {
+		margin: 0;
+		padding: 0;
+	}
+	
+	html {
+		background: white;
+	  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+		height: 100%;
+	}
+		
+	main {
+		width: 90%;
+		max-width: 84ch;
+		display: flex;
+		flex-direction: column;
+		gap: 3em;
+		margin: 4em auto 4em;
+	}
+
+	ul[class] {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	
+	hgroup {
+		text-align: center;
+		h1 {
+			font-size: 3em;
+		}
+		small {
+			font-style: italic;
+		}
+	}
+	
+	footer {
+		margin-top: 2em;
+		text-align: center;
+		font-style: italic;
+	}
+	
+	:is(p, ul, li):has(+ *) {
+		margin-bottom: 0.5em;
+	}
+}
