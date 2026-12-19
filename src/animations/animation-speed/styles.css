@@ -1,0 +1,1586 @@
+@layer reset, base, layout, components, demos, overrides;
+
+/* ==========================================================================
+   Registered Custom Properties
+   - --_clip-w / --_distance resolve 100cqi into computed px (essential across
+     nested containers in Demo 5, and for live pure-CSS counter readouts)
+   - Integer & time helpers expose live computed values to CSS counters
+   ========================================================================== */
+
+@property --_distance {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+
+@property --_clip-w {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+
+@property --_text-w {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+
+@property --_duration {
+	syntax: "<time>";
+	inherits: true;
+	initial-value: 0s;
+}
+
+@property --_distance-px {
+	syntax: "<integer>";
+	inherits: true;
+	initial-value: 0;
+}
+
+@property --_duration-cs {
+	syntax: "<integer>";
+	inherits: true;
+	initial-value: 0;
+}
+
+@property --_duration-s-int {
+	syntax: "<integer>";
+	inherits: true;
+	initial-value: 0;
+}
+
+@property --_duration-s-frac {
+	syntax: "<integer>";
+	inherits: true;
+	initial-value: 0;
+}
+
+@property --_speed-px {
+	syntax: "<integer>";
+	inherits: true;
+	initial-value: 0;
+}
+
+@property --_angle {
+	syntax: "<angle>";
+	inherits: true;
+	initial-value: 0deg;
+}
+
+@property --_speed-deg {
+	syntax: "<integer>";
+	inherits: true;
+	initial-value: 0;
+}
+
+@layer reset {
+	html,
+	body,
+	header,
+	main,
+	footer,
+	section,
+	article,
+	div,
+	dl,
+	dt,
+	dd,
+	ul,
+	li,
+	pre,
+	fieldset,
+	legend,
+	label,
+	select,
+	span,
+	p,
+	h1,
+	h2,
+	h3,
+	h4 {
+		box-sizing: border-box;
+	}
+
+	html,
+	body {
+		margin: 0;
+		padding: 0;
+	}
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	fieldset {
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+}
+
+@layer base {
+	:root {
+		color-scheme: light dark;
+
+		/* Tier 1: Light & dark literal palette */
+		--bg-light: #f8fafc;
+		--bg-dark: #0f172a;
+		--surface-light: #ffffff;
+		--surface-dark: #1e293b;
+		--surface-subtle-light: #f1f5f9;
+		--surface-subtle-dark: #0b1220;
+		--text-main-light: #0f172a;
+		--text-main-dark: #f8fafc;
+		--text-muted-light: #475569;
+		--text-muted-dark: #94a3b8;
+		--border-light: #cbd5e1;
+		--border-dark: #334155;
+
+		--accent-light: #4338ca;
+		--accent-dark: #818cf8;
+		--accent-soft-light: #eef2ff;
+		--accent-soft-dark: #1e1b4b;
+		--accent-on-soft-light: #3730a3;
+		--accent-on-soft-dark: #e0e7ff;
+
+		--good-light: #15803d;
+		--good-dark: #4ade80;
+		--good-bg-light: #f0fdf4;
+		--good-bg-dark: #052e16;
+		--good-border-light: #86efac;
+		--good-border-dark: #166534;
+
+		--bad-light: #b91c1c;
+		--bad-dark: #f87171;
+		--bad-bg-light: #fef2f2;
+		--bad-bg-dark: #450a0a;
+		--bad-border-light: #fca5a5;
+		--bad-border-dark: #991b1b;
+
+		/* Syntax highlighting tokens (GitHub Primer light/dark) */
+		--syntax-comment-light: #6e7781;
+		--syntax-comment-dark: #8b949e;
+		--syntax-keyword-light: #cf222e;
+		--syntax-keyword-dark: #ff7b72;
+		--syntax-operator-light: #24292f;
+		--syntax-operator-dark: #c9d1d9;
+		--syntax-string-light: #0a3069;
+		--syntax-string-dark: #a5d6ff;
+		--syntax-constant-light: #0550ae;
+		--syntax-constant-dark: #79c0ff;
+		--syntax-function-light: #8250df;
+		--syntax-function-dark: #d2a8ff;
+		--syntax-type-light: #8250df;
+		--syntax-type-dark: #d2a8ff;
+		--syntax-variable-light: #953800;
+		--syntax-variable-dark: #ffa657;
+		--syntax-property-light: #0550ae;
+		--syntax-property-dark: #79c0ff;
+		--syntax-tag-light: #116329;
+		--syntax-tag-dark: #7ee787;
+		--syntax-selector-light: #8250df;
+		--syntax-selector-dark: #d2a8ff;
+
+		/* Tier 2: Semantic tokens with prefers-color-scheme fallback */
+		--bg-color: var(--bg-light);
+		--surface-color: var(--surface-light);
+		--surface-subtle: var(--surface-subtle-light);
+		--text-main: var(--text-main-light);
+		--text-muted: var(--text-muted-light);
+		--border-color: var(--border-light);
+		--accent-color: var(--accent-light);
+		--accent-soft: var(--accent-soft-light);
+		--accent-on-soft: var(--accent-on-soft-light);
+
+		--good-color: var(--good-light);
+		--good-bg: var(--good-bg-light);
+		--good-border: var(--good-border-light);
+
+		--bad-color: var(--bad-light);
+		--bad-bg: var(--bad-bg-light);
+		--bad-border: var(--bad-border-light);
+
+		--syntax-comment: var(--syntax-comment-light);
+		--syntax-keyword: var(--syntax-keyword-light);
+		--syntax-operator: var(--syntax-operator-light);
+		--syntax-string: var(--syntax-string-light);
+		--syntax-constant: var(--syntax-constant-light);
+		--syntax-function: var(--syntax-function-light);
+		--syntax-type: var(--syntax-type-light);
+		--syntax-variable: var(--syntax-variable-light);
+		--syntax-property: var(--syntax-property-light);
+		--syntax-tag: var(--syntax-tag-light);
+		--syntax-selector: var(--syntax-selector-light);
+
+		@media (prefers-color-scheme: dark) {
+			--bg-color: var(--bg-dark);
+			--surface-color: var(--surface-dark);
+			--surface-subtle: var(--surface-subtle-dark);
+			--text-main: var(--text-main-dark);
+			--text-muted: var(--text-muted-dark);
+			--border-color: var(--border-dark);
+			--accent-color: var(--accent-dark);
+			--accent-soft: var(--accent-soft-dark);
+			--accent-on-soft: var(--accent-on-soft-dark);
+
+			--good-color: var(--good-dark);
+			--good-bg: var(--good-bg-dark);
+			--good-border: var(--good-border-dark);
+
+			--bad-color: var(--bad-dark);
+			--bad-bg: var(--bad-bg-dark);
+			--bad-border: var(--bad-border-dark);
+
+			--syntax-comment: var(--syntax-comment-dark);
+			--syntax-keyword: var(--syntax-keyword-dark);
+			--syntax-operator: var(--syntax-operator-dark);
+			--syntax-string: var(--syntax-string-dark);
+			--syntax-constant: var(--syntax-constant-dark);
+			--syntax-function: var(--syntax-function-dark);
+			--syntax-type: var(--syntax-type-dark);
+			--syntax-variable: var(--syntax-variable-dark);
+			--syntax-property: var(--syntax-property-dark);
+			--syntax-tag: var(--syntax-tag-dark);
+			--syntax-selector: var(--syntax-selector-dark);
+		}
+
+		@supports (color: light-dark(white, black)) {
+			--bg-color: light-dark(var(--bg-light), var(--bg-dark));
+			--surface-color: light-dark(var(--surface-light), var(--surface-dark));
+			--surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+			--text-main: light-dark(var(--text-main-light), var(--text-main-dark));
+			--text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+			--border-color: light-dark(var(--border-light), var(--border-dark));
+			--accent-color: light-dark(var(--accent-light), var(--accent-dark));
+			--accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+			--accent-on-soft: light-dark(var(--accent-on-soft-light), var(--accent-on-soft-dark));
+
+			--good-color: light-dark(var(--good-light), var(--good-dark));
+			--good-bg: light-dark(var(--good-bg-light), var(--good-bg-dark));
+			--good-border: light-dark(var(--good-border-light), var(--good-border-dark));
+
+			--bad-color: light-dark(var(--bad-light), var(--bad-dark));
+			--bad-bg: light-dark(var(--bad-bg-light), var(--bad-bg-dark));
+			--bad-border: light-dark(var(--bad-border-light), var(--bad-border-dark));
+
+			--syntax-comment: light-dark(var(--syntax-comment-light), var(--syntax-comment-dark));
+			--syntax-keyword: light-dark(var(--syntax-keyword-light), var(--syntax-keyword-dark));
+			--syntax-operator: light-dark(var(--syntax-operator-light), var(--syntax-operator-dark));
+			--syntax-string: light-dark(var(--syntax-string-light), var(--syntax-string-dark));
+			--syntax-constant: light-dark(var(--syntax-constant-light), var(--syntax-constant-dark));
+			--syntax-function: light-dark(var(--syntax-function-light), var(--syntax-function-dark));
+			--syntax-type: light-dark(var(--syntax-type-light), var(--syntax-type-dark));
+			--syntax-variable: light-dark(var(--syntax-variable-light), var(--syntax-variable-dark));
+			--syntax-property: light-dark(var(--syntax-property-light), var(--syntax-property-dark));
+			--syntax-tag: light-dark(var(--syntax-tag-light), var(--syntax-tag-dark));
+			--syntax-selector: light-dark(var(--syntax-selector-light), var(--syntax-selector-dark));
+		}
+
+		/* Default constant animation speed */
+		--animation-speed: 150px / 1s;
+
+		--font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+		--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+		--radius-sm: 0.5rem;
+		--radius-md: 0.875rem;
+		--radius-lg: 1.25rem;
+		--shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+		--shadow-md: 0 6px 20px -4px rgb(0 0 0 / 0.12);
+	}
+
+	html {
+		font-family: var(--font-sans);
+		line-height: 1.55;
+		color: var(--text-main);
+		background-color: var(--bg-color);
+		accent-color: var(--accent-color);
+	}
+
+	body {
+		min-block-size: 100svh;
+		display: flex;
+		flex-direction: column;
+	}
+
+	a {
+		color: var(--accent-color);
+		text-underline-offset: 0.18em;
+
+		&:focus-visible {
+			outline: 2px solid var(--accent-color);
+			outline-offset: 2px;
+			border-radius: 0.25rem;
+		}
+	}
+
+	code {
+		font-family: var(--font-mono);
+		font-size: 0.88em;
+		padding: 0.1em 0.35em;
+		border-radius: 0.3rem;
+		background-color: var(--surface-subtle);
+		border: 1px solid color-mix(in oklab, var(--border-color) 65%, transparent);
+	}
+
+	pre code {
+		padding: 0;
+		border: 0;
+		background: transparent;
+		font-size: 0.875rem;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4 {
+		line-height: 1.2;
+		letter-spacing: -0.015em;
+	}
+
+	label {
+		cursor: pointer;
+	}
+}
+
+@layer layout {
+	.page-header {
+		border-block-end: 1px solid var(--border-color);
+		background-color: var(--surface-color);
+		padding-block: 2.25rem 2rem;
+	}
+
+	.header-inner,
+	main,
+	.page-footer {
+		inline-size: min(74rem, 100%);
+		margin-inline: auto;
+		padding-inline: 1.25rem;
+	}
+
+	.page-header h1 {
+		margin: 0 0 0.25rem;
+		font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+	}
+
+	.header-meta {
+		margin: 0 0 1.4rem;
+		font-size: 0.85rem;
+		color: var(--text-muted);
+	}
+
+	.intro-list {
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+		gap: 1.25rem 2rem;
+	}
+
+	.intro-item {
+		dt {
+			margin: 0 0 0.3rem;
+			font-size: 0.95rem;
+			font-weight: 700;
+			color: var(--text-main);
+		}
+
+		dd {
+			margin: 0;
+			color: var(--text-muted);
+			font-size: 0.96rem;
+
+			p {
+				margin: 0;
+
+				& + p {
+					margin-block-start: 0.6rem;
+				}
+			}
+		}
+	}
+
+	main {
+		flex: 1;
+		padding-block: 2.5rem 4.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.75rem;
+	}
+
+	.examples-heading {
+		margin: 0;
+		font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+		padding-block-end: 0.65rem;
+		border-block-end: 1px solid var(--border-color);
+	}
+
+	.examples-list {
+		display: flex;
+		flex-direction: column;
+		gap: 4.5rem;
+	}
+
+	.demo-section {
+		display: flex;
+		flex-direction: column;
+		gap: 1.15rem;
+	}
+
+	.section-header h3 {
+		margin: 0 0 0.4rem;
+		font-size: clamp(1.2rem, 2vw, 1.45rem);
+	}
+
+	.section-header p {
+		margin: 0;
+		max-inline-size: 70ch;
+		color: var(--text-muted);
+		font-size: 0.94rem;
+	}
+
+	.demo-view {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.code-view {
+		display: none;
+	}
+
+	.comparison-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+		gap: 1.25rem;
+		align-items: start;
+	}
+
+	.page-footer {
+		padding-block: 1.5rem 2.25rem;
+		border-block-start: 1px solid var(--border-color);
+		color: var(--text-muted);
+		font-size: 0.875rem;
+
+		p {
+			margin: 0;
+		}
+	}
+}
+
+@layer components {
+	/* Segmented Live demo / CSS view switch */
+	.view-switch {
+		flex-shrink: 0;
+		margin-inline-start: auto;
+		display: inline-flex;
+		padding: 0.2rem;
+		border-radius: var(--radius-md);
+		background-color: var(--surface-subtle);
+		border: 1px solid var(--border-color);
+		gap: 0.2rem;
+	}
+
+	.view-tab {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		padding: 0.32rem 0.75rem;
+		border-radius: calc(var(--radius-md) - 0.2rem);
+		font-size: 0.82rem;
+		font-weight: 500;
+		color: var(--text-muted);
+		user-select: none;
+		transition: background-color 0.15s ease, color 0.15s ease;
+
+		input {
+			position: absolute;
+			opacity: 0;
+			inline-size: 1px;
+			block-size: 1px;
+			margin: 0;
+			pointer-events: none;
+		}
+
+		&:hover {
+			color: var(--text-main);
+		}
+
+		&:has(:checked) {
+			background-color: var(--surface-color);
+			color: var(--accent-on-soft);
+			font-weight: 600;
+			box-shadow: var(--shadow-sm);
+		}
+
+		&:has(:focus-visible) {
+			outline: 2px solid var(--accent-color);
+			outline-offset: 2px;
+		}
+	}
+
+	.toggle-control,
+	.action-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.4rem 0.85rem;
+		border-radius: var(--radius-md);
+		border: 1px solid var(--border-color);
+		background-color: var(--surface-color);
+		font-size: 0.875rem;
+		font-weight: 500;
+		user-select: none;
+		transition: border-color 0.15s ease, background-color 0.15s ease;
+
+		input {
+			margin: 0;
+			inline-size: 1rem;
+			block-size: 1rem;
+		}
+
+		&:hover {
+			border-color: var(--accent-color);
+		}
+
+		&:has(:checked) {
+			border-color: var(--accent-color);
+			background-color: var(--accent-soft);
+			color: var(--accent-on-soft);
+		}
+
+		&:has(:focus-visible) {
+			outline: 2px solid var(--accent-color);
+			outline-offset: 2px;
+		}
+	}
+
+	.section-controls {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		min-block-size: 2.35rem;
+		gap: 0.75rem 1.25rem;
+	}
+
+	.compare-card {
+		background-color: var(--surface-color);
+		border: 1px solid var(--border-color);
+		border-radius: var(--radius-lg);
+		corner-shape: squircle;
+		padding: 1.25rem;
+		box-shadow: var(--shadow-sm);
+		display: flex;
+		flex-direction: column;
+		gap: 1.15rem;
+		min-inline-size: 0;
+	}
+
+	/* Shared pure-CSS speed selector binding via :has(option:checked) */
+	.compare-card--speed {
+		&:has(.speed-select option[value="75px/1s"]:checked) {
+			--animation-speed: 75px / 1s;
+		}
+		&:has(.speed-select option[value="150px/1s"]:checked) {
+			--animation-speed: 150px / 1s;
+		}
+		&:has(.speed-select option[value="250px/1s"]:checked) {
+			--animation-speed: 250px / 1s;
+		}
+		&:has(.speed-select option[value="300px/1s"]:checked) {
+			--animation-speed: 300px / 1s;
+		}
+		&:has(.speed-select option[value="500px/1s"]:checked) {
+			--animation-speed: 500px / 1s;
+		}
+		&:has(.speed-select option[value="10rem/1s"]:checked) {
+			--animation-speed: 10rem / 1s;
+		}
+		&:has(.speed-select option[value="45deg/1s"]:checked) {
+			--animation-speed: 45deg / 1s;
+		}
+		&:has(.speed-select option[value="90deg/1s"]:checked) {
+			--animation-speed: 90deg / 1s;
+		}
+		&:has(.speed-select option[value="180deg/1s"]:checked) {
+			--animation-speed: 180deg / 1s;
+		}
+		&:has(.speed-select option[value="0.75turn/1s"]:checked) {
+			--animation-speed: 0.75turn / 1s;
+		}
+	}
+
+	.card-header {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding-block-end: 0.85rem;
+		border-block-end: 1px solid color-mix(in oklab, var(--border-color) 65%, transparent);
+
+		h4 {
+			margin: 0;
+			font-size: 1.05rem;
+		}
+	}
+
+	.card-subtitle {
+		margin: 0.25rem 0 0;
+		font-size: 0.82rem;
+		color: var(--text-muted);
+		min-block-size: 1.85rem;
+		display: flex;
+		align-items: center;
+	}
+
+	/* Inline code chip hosting --animation-speed: <select> */
+	.speed-code-chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		font-family: var(--font-mono);
+		font-size: 0.88em;
+		line-height: 1.4;
+		padding: 0.1em 0.35em;
+		border-radius: 0.3rem;
+		background-color: var(--surface-subtle);
+		border: 1px solid color-mix(in oklab, var(--border-color) 65%, transparent);
+		color: var(--text-muted);
+		transition: border-color 0.15s ease;
+
+		label {
+			cursor: pointer;
+		}
+
+		&:has(.speed-select:is(:hover, :open)) {
+			border-color: var(--border-color);
+		}
+	}
+
+	/* Customizable select blending seamlessly into the inline code chip */
+	.speed-select,
+	.speed-select::picker(select) {
+		appearance: base-select;
+	}
+
+	.speed-select {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		font: inherit;
+		color: var(--text-main);
+		background-color: transparent;
+		border: 0;
+		border-radius: 0.2rem;
+		padding: 0 0.15rem;
+		cursor: pointer;
+		transition: background-color 0.15s ease;
+
+		&:hover {
+			background-color: color-mix(in oklab, var(--border-color) 30%, transparent);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--accent-color);
+			outline-offset: 1px;
+		}
+	}
+
+	.speed-select::picker-icon {
+		color: var(--text-muted);
+		font-size: 0.72em;
+		rotate: 0deg;
+		@media (prefers-reduced-motion: no-preference) {
+			transition: rotate 0.15s ease;
+		}
+	}
+
+	.speed-select:open::picker-icon {
+		rotate: 180deg;
+	}
+
+	.speed-select::picker(select) {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		background-color: var(--surface-color);
+		color: var(--text-main);
+		border: 1px solid var(--border-color);
+		border-radius: var(--radius-sm);
+		padding: 0.25rem;
+		margin-block-start: 0.25rem;
+		box-shadow: var(--shadow-md);
+	}
+
+	.speed-select option {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.35rem 0.55rem;
+		border-radius: 0.3rem;
+		color: var(--text-main);
+		cursor: pointer;
+
+		&:hover {
+			background-color: var(--surface-subtle);
+		}
+
+		&:checked {
+			background-color: var(--accent-soft);
+			color: var(--accent-on-soft);
+			font-weight: 600;
+		}
+	}
+
+	.speed-select option::checkmark {
+		color: var(--good-color);
+	}
+
+	.verdict {
+		flex-shrink: 0;
+		inline-size: 2rem;
+		block-size: 2rem;
+		display: grid;
+		place-items: center;
+		border-radius: 50%;
+		font-size: 1rem;
+		font-weight: 700;
+	}
+
+	.verdict--bad {
+		color: var(--bad-color);
+		background-color: var(--bad-bg);
+		border: 1px solid var(--bad-border);
+	}
+
+	.verdict--good {
+		color: var(--good-color);
+		background-color: var(--good-bg);
+		border: 1px solid var(--good-border);
+	}
+
+	.code-block {
+		margin: 0;
+		padding: 1.25rem;
+		overflow-x: auto;
+		line-height: 1.6;
+		background-color: var(--surface-color);
+		border: 1px solid var(--border-color);
+		border-radius: var(--radius-lg);
+		corner-shape: squircle;
+		box-shadow: var(--shadow-sm);
+
+		&:focus-visible {
+			outline: 2px solid var(--accent-color);
+			outline-offset: -2px;
+		}
+	}
+
+	/* MicroLighter CSS Custom Highlight API theme mappings */
+	::highlight(comment),
+	::highlight(quote) {
+		color: var(--syntax-comment);
+	}
+
+	::highlight(keyword),
+	::highlight(storage),
+	::highlight(at-rule),
+	::highlight(doctype),
+	::highlight(important),
+	::highlight(section) {
+		color: var(--syntax-keyword);
+	}
+
+	::highlight(operator),
+	::highlight(punctuation) {
+		color: var(--syntax-operator);
+	}
+
+	::highlight(string),
+	::highlight(regexp),
+	::highlight(attribute-value),
+	::highlight(link),
+	::highlight(raw) {
+		color: var(--syntax-string);
+	}
+
+	::highlight(numeric),
+	::highlight(boolean),
+	::highlight(constant),
+	::highlight(symbol),
+	::highlight(character-entity),
+	::highlight(anchor),
+	::highlight(entity) {
+		color: var(--syntax-constant);
+	}
+
+	::highlight(function),
+	::highlight(decorator),
+	::highlight(animation) {
+		color: var(--syntax-function);
+	}
+
+	::highlight(type),
+	::highlight(support) {
+		color: var(--syntax-type);
+	}
+
+	::highlight(variable),
+	::highlight(interpolation) {
+		color: var(--syntax-variable);
+	}
+
+	::highlight(property),
+	::highlight(key),
+	::highlight(attribute-name) {
+		color: var(--syntax-property);
+	}
+
+	::highlight(tag) {
+		color: var(--syntax-tag);
+	}
+
+	::highlight(selector) {
+		color: var(--syntax-selector);
+	}
+
+	.support-note {
+		display: none;
+		padding: 0.75rem 1rem;
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--border-color);
+		background-color: var(--surface-subtle);
+		color: var(--text-muted);
+		font-size: 0.875rem;
+
+		p {
+			margin: 0;
+		}
+	}
+
+	.warnings {
+		position: fixed;
+		inset-block-end: 0;
+		inset-inline: 1rem;
+		z-index: 20;
+		pointer-events: none;
+	}
+
+	.warning {
+		display: none;
+		pointer-events: auto;
+		inline-size: fit-content;
+		max-inline-size: min(44rem, 100%);
+		margin: 1rem auto;
+		padding: 0.85rem 1.15rem;
+		border-radius: var(--radius-sm);
+		border: 1px solid #d4b84a;
+		background-color: rgb(255 253 224 / 0.96);
+		color: #1f2937;
+		font-size: 0.9rem;
+		box-shadow: var(--shadow-md);
+
+		p {
+			margin: 0;
+
+			&::before {
+				content: "⚠️ ";
+			}
+		}
+	}
+}
+
+@layer demos {
+	/* ======================================================================
+	   SHARED TRACK PRIMITIVES (Demos 1 & 3)
+	   ====================================================================== */
+
+	.track-list {
+		--slider-size: 40px;
+		--rail-inset: 4px;
+		--fixed-duration: 2s;
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.track-list--fixed {
+		overflow-x: auto;
+	}
+
+	.track-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.25rem 0.6rem;
+	}
+
+	.track-label {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--text-main);
+	}
+
+	.hint {
+		font-weight: 400;
+		color: var(--text-muted);
+	}
+
+	.readout {
+		font-family: var(--font-mono);
+		color: var(--text-muted);
+		font-variant-numeric: tabular-nums;
+
+		&::after {
+			font-size: 0.74rem;
+		}
+	}
+
+	.track-rail {
+		inline-size: 100%;
+		padding: var(--rail-inset);
+		border-radius: 999px;
+		background-color: var(--surface-subtle);
+		box-shadow: inset 0 0 0 1px var(--border-color);
+	}
+
+	.slider {
+		inline-size: var(--slider-size);
+		block-size: 1.75rem;
+		border-radius: 999px;
+		/* Base identity transform avoids stacking context shifts */
+		translate: 0 0;
+	}
+
+	/* ======================================================================
+	   DEMO 1: Fixed distances (NO container queries — direct typed arithmetic)
+	   ====================================================================== */
+
+	.fixed-track {
+		inline-size: calc(var(--distance) + var(--slider-size) + 2 * var(--rail-inset));
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+
+	.readout--fixed-duration {
+		--_distance-px: round(nearest, calc(var(--distance) / 1px), 1);
+		--_speed-px: round(
+			nearest,
+			calc((var(--distance) / 1px) / (var(--fixed-duration) / 1s)),
+			1
+		);
+		counter-reset:
+			f-dist var(--_distance-px)
+			f-speed var(--_speed-px);
+
+		&::after {
+			content: "2.00s · " counter(f-speed) "px/s";
+		}
+	}
+
+	.readout--fixed-speed {
+		--_duration: calc(var(--distance) / (var(--animation-speed)));
+		--_duration-cs: round(nearest, calc(var(--_duration) / 10ms), 1);
+		--_duration-s-int: round(down, calc(var(--_duration-cs) / 100), 1);
+		--_duration-s-frac: mod(var(--_duration-cs), 100);
+		--_speed-px: round(nearest, calc((var(--animation-speed)) / (1px / 1s)), 1);
+		counter-reset:
+			f-dur-int var(--_duration-s-int)
+			f-dur-frac var(--_duration-s-frac)
+			f-speed var(--_speed-px);
+
+		&::after {
+			content:
+				counter(f-dur-int) "." counter(f-dur-frac, decimal-leading-zero) "s · "
+				counter(f-speed) "px/s";
+		}
+	}
+
+	.slider--fixed-duration {
+		background: linear-gradient(135deg, var(--bad-color), color-mix(in oklab, var(--bad-color) 70%, #fb923c));
+		@media (prefers-reduced-motion: no-preference) {
+			animation: slide-fixed var(--fixed-duration) linear infinite alternate;
+		}
+	}
+
+	.slider--fixed-speed {
+		background: linear-gradient(135deg, var(--good-color), color-mix(in oklab, var(--good-color) 65%, #14b8a6));
+		@media (prefers-reduced-motion: no-preference) {
+			animation: slide-fixed calc(var(--distance) / (var(--animation-speed))) linear infinite alternate;
+		}
+	}
+
+	@keyframes slide-fixed {
+		from {
+			translate: 0 0;
+		}
+		to {
+			translate: var(--distance) 0;
+		}
+	}
+
+	/* ======================================================================
+	   DEMO 2: Fixed angles (<angle> / (<angle> / <time>))
+	   ====================================================================== */
+
+	.demo-section--rotate {
+		--animation-speed: 90deg / 1s;
+		--rotate-fixed-duration: 1.5s;
+	}
+
+	.dial-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.75rem;
+	}
+
+	.dial-card {
+		--_duration: calc(var(--_angle) / (var(--animation-speed)));
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.9rem 0.5rem;
+		border-radius: var(--radius-md);
+		background-color: var(--surface-subtle);
+		border: 1px solid color-mix(in oklab, var(--border-color) 75%, transparent);
+		text-align: center;
+		transition: border-color 0.15s ease;
+
+		&:hover,
+		&:focus-visible {
+			border-color: var(--accent-color);
+			outline: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--accent-color);
+			outline-offset: 2px;
+		}
+	}
+
+	.dial-grid--fixed .dial-card {
+		--dial-accent: var(--bad-color);
+		--dial-sector: color-mix(in oklab, var(--bad-color) 20%, transparent);
+	}
+
+	.dial-grid--speed .dial-card {
+		--dial-accent: var(--good-color);
+		--dial-sector: color-mix(in oklab, var(--good-color) 20%, transparent);
+	}
+
+	.dial-face {
+		position: relative;
+		inline-size: min(100%, 6rem);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background:
+			conic-gradient(
+				from 0deg,
+				var(--dial-sector) 0 var(--_angle),
+				transparent var(--_angle) 360deg
+			),
+			var(--surface-color);
+		box-shadow: inset 0 0 0 1px var(--border-color);
+	}
+
+	.dial-tick {
+		position: absolute;
+		inset-block-start: 3%;
+		inset-inline-start: calc(50% - 1px);
+		inline-size: 2px;
+		block-size: 47%;
+		transform-origin: 50% 100%;
+		pointer-events: none;
+	}
+
+	.dial-tick--start {
+		background: linear-gradient(to bottom, var(--text-muted) 0 7px, transparent 7px);
+		rotate: 0deg;
+	}
+
+	.dial-tick--end {
+		background: linear-gradient(to bottom, var(--dial-accent) 0 9px, transparent 9px);
+		rotate: var(--_angle);
+	}
+
+	.dial-needle {
+		position: absolute;
+		inset-block-start: 10%;
+		inset-inline-start: calc(50% - 2px);
+		inline-size: 4px;
+		block-size: 40%;
+		border-radius: 999px;
+		background-color: var(--dial-accent);
+		transform-origin: 50% 100%;
+		/* Base identity transform avoids stacking context shifts */
+		rotate: 0deg;
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset-block-start: -3px;
+			inset-inline-start: 50%;
+			translate: -50% 0;
+			inline-size: 8px;
+			block-size: 8px;
+			border-radius: 50%;
+			background-color: var(--dial-accent);
+		}
+	}
+
+	.dial-pivot {
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 50%;
+		translate: -50% -50%;
+		inline-size: 10px;
+		block-size: 10px;
+		border-radius: 50%;
+		background-color: var(--surface-color);
+		border: 2px solid var(--dial-accent);
+	}
+
+	.dial-grid--fixed .dial-needle {
+		@media (prefers-reduced-motion: no-preference) {
+			transition: rotate var(--rotate-fixed-duration) linear;
+		}
+	}
+
+	.dial-grid--speed .dial-needle {
+		@media (prefers-reduced-motion: no-preference) {
+			transition: rotate var(--_duration) linear;
+		}
+	}
+
+	.dial-card:is(:hover, :focus-visible) .dial-needle,
+	.demo-section--rotate:has(#toggle-rotate:checked) .dial-needle {
+		rotate: var(--_angle);
+	}
+
+	.dial-title {
+		font-weight: 700;
+		font-size: 0.95rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.dial-readout {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		line-height: 1.45;
+		color: var(--text-muted);
+		font-variant-numeric: tabular-nums;
+		white-space: pre-line;
+	}
+
+	.dial-readout--duration {
+		--_speed-deg: round(
+			nearest,
+			calc((var(--_angle) / 1deg) / (var(--rotate-fixed-duration) / 1s)),
+			1
+		);
+		counter-reset: r-speed var(--_speed-deg);
+
+		&::after {
+			content: "1.50s\A" counter(r-speed) "°/s";
+		}
+	}
+
+	.dial-readout--speed {
+		--_duration-cs: round(nearest, calc(var(--_duration) / 10ms), 1);
+		--_duration-s-int: round(down, calc(var(--_duration-cs) / 100), 1);
+		--_duration-s-frac: mod(var(--_duration-cs), 100);
+		--_speed-deg: round(nearest, calc((var(--animation-speed)) / (1deg / 1s)), 1);
+		counter-reset:
+			r-dur-int var(--_duration-s-int)
+			r-dur-frac var(--_duration-s-frac)
+			r-speed var(--_speed-deg);
+
+		&::after {
+			content:
+				counter(r-dur-int) "." counter(r-dur-frac, decimal-leading-zero) "s\A"
+				counter(r-speed) "°/s";
+		}
+	}
+
+	/* ======================================================================
+	   DEMO 3: Fluid & resizable tracks (container-type: inline-size + 100cqi)
+	   ====================================================================== */
+
+	.track-container {
+		container-type: inline-size;
+		inline-size: min(var(--track-size, 100%), 100%);
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+	}
+
+	.track-container--resizable {
+		resize: horizontal;
+		overflow: hidden;
+		min-inline-size: 160px;
+		max-inline-size: 100%;
+		padding-block-end: 0.85rem;
+		border-block-end: 1px dashed color-mix(in oklab, var(--border-color) 75%, transparent);
+	}
+
+	/* Compute distance, duration, and effective speed purely from 100cqi */
+	.track-container .track-meta,
+	.track-container .track-rail {
+		--_distance: max(0px, 100cqi - var(--slider-size) - 2 * var(--rail-inset));
+		--_distance-px: round(nearest, calc(var(--_distance) / 1px), 1);
+	}
+
+	.readout--duration {
+		--_speed-px: round(
+			nearest,
+			calc((var(--_distance) / 1px) / (var(--fixed-duration) / 1s)),
+			1
+		);
+		counter-reset:
+			dist var(--_distance-px)
+			speed var(--_speed-px);
+
+		&::after {
+			content: counter(dist) "px · 2.00s · " counter(speed) "px/s";
+		}
+	}
+
+	.readout--speed {
+		--_duration: calc(var(--_distance) / (var(--animation-speed)));
+		--_duration-cs: round(nearest, calc(var(--_duration) / 10ms), 1);
+		--_duration-s-int: round(down, calc(var(--_duration-cs) / 100), 1);
+		--_duration-s-frac: mod(var(--_duration-cs), 100);
+		--_speed-px: round(nearest, calc((var(--animation-speed)) / (1px / 1s)), 1);
+		counter-reset:
+			dist var(--_distance-px)
+			dur-int var(--_duration-s-int)
+			dur-frac var(--_duration-s-frac)
+			speed var(--_speed-px);
+
+		&::after {
+			content:
+				counter(dist) "px · "
+				counter(dur-int) "." counter(dur-frac, decimal-leading-zero) "s · "
+				counter(speed) "px/s";
+		}
+	}
+
+	.slider--fixed {
+		background: linear-gradient(135deg, var(--bad-color), color-mix(in oklab, var(--bad-color) 70%, #fb923c));
+		@media (prefers-reduced-motion: no-preference) {
+			animation: slide-track var(--fixed-duration) linear infinite alternate;
+		}
+	}
+
+	.slider--speed {
+		--_duration: calc(var(--_distance) / (var(--animation-speed)));
+		background: linear-gradient(135deg, var(--good-color), color-mix(in oklab, var(--good-color) 65%, #14b8a6));
+		@media (prefers-reduced-motion: no-preference) {
+			animation: slide-track var(--_duration) linear infinite alternate;
+		}
+	}
+
+	@keyframes slide-track {
+		from {
+			translate: 0 0;
+		}
+		to {
+			translate: var(--_distance) 0;
+		}
+	}
+
+	/* ======================================================================
+	   DEMO 4: Variable-size slide-in panels (100cqi)
+	   ====================================================================== */
+
+	.panel-stage {
+		--panel-fixed-duration: 1.5s;
+		display: flex;
+		flex-direction: column;
+		gap: 0.85rem;
+		padding: 0.85rem;
+		border-radius: var(--radius-md);
+		background-color: var(--surface-subtle);
+		border-inline-start: 3px solid var(--border-color);
+	}
+
+	.panel-slot {
+		inline-size: clamp(11.5rem, var(--panel-size, 100%), 100%);
+		overflow: hidden;
+		container-type: inline-size;
+		border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+	}
+
+	.slide-panel {
+		/* Travel distance is the panel's full own width = 100cqi */
+		--_distance: 100cqi;
+		--_distance-px: round(nearest, calc(var(--_distance) / 1px), 1);
+		--_duration: calc(var(--_distance) / (var(--animation-speed)));
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		align-content: center;
+		justify-content: space-between;
+		gap: 0.2rem 0.6rem;
+		min-block-size: 3.45rem;
+		padding: 0.55rem 0.85rem;
+		border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+		color: #ffffff;
+		font-size: 0.85rem;
+		/* Starts tucked off the left edge; base translate kept on element */
+		translate: -100% 0;
+	}
+
+	.panel-stage--fixed .slide-panel {
+		background: linear-gradient(135deg, #b91c1c, #dc2626);
+		@media (prefers-reduced-motion: no-preference) {
+			transition: translate var(--panel-fixed-duration) linear;
+		}
+	}
+
+	.panel-stage--speed .slide-panel {
+		background: linear-gradient(135deg, #15803d, #0f766e);
+		@media (prefers-reduced-motion: no-preference) {
+			transition: translate var(--_duration) linear;
+		}
+	}
+
+	.demo-section--panels:has(#toggle-panels:checked) .slide-panel {
+		translate: 0 0;
+	}
+
+	.panel-name {
+		font-weight: 600;
+	}
+
+	.panel-readout {
+		font-family: var(--font-mono);
+		font-size: 0.74rem;
+		opacity: 0.92;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.panel-readout--duration {
+		--_speed-px: round(
+			nearest,
+			calc((var(--_distance) / 1px) / (var(--panel-fixed-duration) / 1s)),
+			1
+		);
+		counter-reset:
+			p-dist var(--_distance-px)
+			p-speed var(--_speed-px);
+
+		&::after {
+			content: counter(p-dist) "px · 1.50s · " counter(p-speed) "px/s";
+		}
+	}
+
+	.panel-readout--speed {
+		--_duration-cs: round(nearest, calc(var(--_duration) / 10ms), 1);
+		--_duration-s-int: round(down, calc(var(--_duration-cs) / 100), 1);
+		--_duration-s-frac: mod(var(--_duration-cs), 100);
+		--_speed-px: round(nearest, calc((var(--animation-speed)) / (1px / 1s)), 1);
+		counter-reset:
+			p-dist var(--_distance-px)
+			p-dur-int var(--_duration-s-int)
+			p-dur-frac var(--_duration-s-frac)
+			p-speed var(--_speed-px);
+
+		&::after {
+			content:
+				counter(p-dist) "px · "
+				counter(p-dur-int) "." counter(p-dur-frac, decimal-leading-zero) "s · "
+				counter(p-speed) "px/s";
+		}
+	}
+
+	/* ======================================================================
+	   DEMO 5: Intrinsic overflowing text (anchor-size + nested 100cqi + @property)
+	   ====================================================================== */
+
+	.demo-section--marquee {
+		--animation-speed: 75px / 1s;
+	}
+
+	.playlist {
+		--marquee-fixed-duration: 3s;
+		inline-size: min(100%, 22rem);
+		margin-inline: auto;
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.song-row {
+		display: flex;
+		align-items: center;
+		gap: 0.85rem;
+		padding: 0.75rem 0.9rem;
+		border-radius: var(--radius-md);
+		background-color: var(--surface-subtle);
+		border: 1px solid color-mix(in oklab, var(--border-color) 75%, transparent);
+		transition: border-color 0.15s ease;
+
+		&:hover,
+		&:focus-visible {
+			border-color: var(--accent-color);
+			outline: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--accent-color);
+			outline-offset: 2px;
+		}
+	}
+
+	.song-cover {
+		flex-shrink: 0;
+		inline-size: 2.75rem;
+		block-size: 2.75rem;
+		border-radius: var(--radius-sm);
+		display: grid;
+		place-items: center;
+		font-size: 1.2rem;
+		color: #ffffff;
+	}
+
+	.song-cover--a {
+		background: linear-gradient(135deg, #4338ca, #db2777);
+	}
+
+	.song-cover--b {
+		background: linear-gradient(135deg, #0f766e, #2563eb);
+	}
+
+	.song-lines {
+		flex: 1;
+		min-inline-size: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+	}
+
+	.marquee {
+		position: relative;
+		overflow: hidden;
+		white-space: nowrap;
+		container-type: inline-size;
+		anchor-scope: --marquee-text;
+		padding-block: 0.14rem;
+	}
+
+	.marquee--title {
+		font-weight: 600;
+		font-size: 0.95rem;
+		color: var(--text-main);
+	}
+
+	.marquee--artist {
+		font-size: 0.84rem;
+		color: var(--text-muted);
+	}
+
+	.marquee-measure {
+		display: inline-block;
+		anchor-name: --marquee-text;
+		visibility: hidden;
+		pointer-events: none;
+		user-select: none;
+	}
+
+	.marquee-track {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 0;
+		display: flex;
+		align-items: center;
+		inline-size: anchor-size(--marquee-text width);
+		/* Capture outer clip box inline-size in computed px before becoming a container */
+		--_clip-w: 100cqi;
+		container-type: inline-size;
+	}
+
+	.marquee-text {
+		position: relative;
+		display: inline-block;
+		/* Capture intrinsic text inline-size via nested container query */
+		--_text-w: 100cqi;
+		--_distance: max(0px, var(--_text-w) - var(--_clip-w));
+		--_duration: calc(var(--_distance) / (var(--animation-speed)));
+		/* Base identity transform */
+		translate: 0 0;
+	}
+
+	/* Vertical alignment guide: aligned at 70% of clip width at rest */
+	.marquee--guided .marquee-text::after {
+		content: "";
+		position: absolute;
+		inset-block: -0.25rem;
+		inset-inline-start: calc(var(--_clip-w) * 0.7);
+		inline-size: 2px;
+		pointer-events: none;
+		opacity: 0.9;
+	}
+
+	.playlist--fixed .marquee--guided .marquee-text::after {
+		background-color: var(--bad-color);
+	}
+
+	.playlist--speed .marquee--guided .marquee-text::after {
+		background-color: var(--good-color);
+	}
+
+	.playlist--fixed .marquee-text {
+		@media (prefers-reduced-motion: no-preference) {
+			transition: translate var(--marquee-fixed-duration) linear;
+		}
+	}
+
+	.playlist--speed .marquee-text {
+		@media (prefers-reduced-motion: no-preference) {
+			transition: translate var(--_duration) linear;
+		}
+	}
+
+	.song-row:is(:hover, :focus-within) .marquee-text,
+	.demo-section--marquee:has(#trigger-marquee:checked) .marquee-text {
+		translate: calc(-1 * var(--_distance)) 0;
+	}
+
+	/* ======================================================================
+	   Feature Detection Warnings
+	   ====================================================================== */
+
+	@supports not (animation-duration: calc(1px / (1px / 1s))) {
+		.warning[data-reason="typed-arithmetic"] {
+			display: block;
+		}
+	}
+
+	@supports not ((width: anchor-size(--a width)) and (anchor-scope: --a)) {
+		.support-note[data-reason="anchor-size"] {
+			display: block;
+		}
+	}
+}
+
+@layer overrides {
+	/* Pure-CSS per-section Live demo ↔ CSS toggle */
+	.demo-section:has(.view-switch input[id$="-code"]:checked) {
+		.action-toggle,
+		.demo-view {
+			display: none;
+		}
+
+		.code-view {
+			display: block;
+		}
+	}
+
+	.demo-section--fixed-tracks:has(#pause-fixed:checked) .slider,
+	.demo-section--fluid-tracks:has(#pause-fluid:checked) .slider {
+		animation-play-state: paused;
+	}
+}

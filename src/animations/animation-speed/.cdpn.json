@@ -1,0 +1,52 @@
+{
+  "url": "https://codepen.io/editor/bramus/pen/01a28ede-bff7-7b3e-bfc7-333500106ee3/45e8ae5bd4991039e847eb0989884870",
+  "pen_id": "01a28ede-bff7-7b3e-bfc7-333500106ee3",
+  "profile": "bramus",
+  "last_synced_version_id": "01a28f03-355f-7c0f-8b83-d749537df9e5",
+  "last_synced_info_hash": "d532ce635e7dee1ed951c4bc5dd049930626316d4a377aef107b9ebe5f0cd01e",
+  "editor": "V2",
+  "info": {
+    "title": "CSS animation-speed",
+    "description": "Simulate a CSS animation-speed property in pure CSS by deriving duration from distance and speed — from fixed distances and angles to responsive and content-sized layouts.",
+    "tags": [
+      "css",
+      "animations",
+      "container-queries",
+      "typed-arithmetic"
+    ],
+    "access": "Public",
+    "template": false
+  },
+  "files": {
+    "/.codepen/pen.config.json": {
+      "id": "01a28ede-bff6-7b39-b60b-56540e05ebf8",
+      "content_hash": "e487eb4e721e17fbb05b85ce7a9d555bc15219cc3673ee132ff2a293b506c5c1",
+      "local_sha256": "e487eb4e721e17fbb05b85ce7a9d555bc15219cc3673ee132ff2a293b506c5c1",
+      "is_binary": false
+    },
+    "/index.html": {
+      "id": "01a28ede-bff7-7b39-846d-e7a498a165d3",
+      "content_hash": "2b4d6746c9ab06e4c0b74d1d56dc8118ccca0ea77ef7296570a1f2b065f114c1",
+      "local_sha256": "2b4d6746c9ab06e4c0b74d1d56dc8118ccca0ea77ef7296570a1f2b065f114c1",
+      "is_binary": false
+    },
+    "/package.json": {
+      "id": "01a28ede-bff7-7b3a-9e64-5dc2c358f6c6",
+      "content_hash": "6a71b5957a30a2585270e32a468f44e24b07d1713651180f3754fb323f16c3a4",
+      "local_sha256": "6a71b5957a30a2585270e32a468f44e24b07d1713651180f3754fb323f16c3a4",
+      "is_binary": false
+    },
+    "/scripts.js": {
+      "id": "01a28ede-bff7-7b3b-bc6b-c25ed7cfdb64",
+      "content_hash": "029bdbd6a01f1aae278d33d0130b9f8df22b90025fa4b3b93145bdf47b7cddd7",
+      "local_sha256": "029bdbd6a01f1aae278d33d0130b9f8df22b90025fa4b3b93145bdf47b7cddd7",
+      "is_binary": false
+    },
+    "/styles.css": {
+      "id": "01a28ede-bff7-7b3c-9816-9ebfda825051",
+      "content_hash": "e62c6cbf1b6c0b70476a6dcacd5ad8344f6110c3c0a12a106851b5a88d1c8646",
+      "local_sha256": "e62c6cbf1b6c0b70476a6dcacd5ad8344f6110c3c0a12a106851b5a88d1c8646",
+      "is_binary": false
+    }
+  }
+}

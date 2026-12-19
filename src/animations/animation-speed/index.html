@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="color-scheme" content="light dark">
+	<title>CSS animation-speed</title>
+	<meta name="description" content="Simulate a CSS animation-speed property in pure CSS by deriving duration from distance and speed — from fixed distances and angles to responsive and content-sized layouts.">
+	<link rel="stylesheet" href="./styles.css">
+	<script type="module" src="./scripts.js"></script>
+</head>
+<body>
+	<header class="page-header">
+		<div class="header-inner">
+			<h1>CSS <code>animation-speed</code></h1>
+			<p class="header-meta"><em>Demo page for <a href="https://brm.us/animation-speed" target="_top">https://brm.us/animation-speed</a></em></p>
+			<dl class="intro-list">
+				<div class="intro-item">
+					<dt>The Problem</dt>
+					<dd>
+						<p>
+						CSS lets you set how <em>long</em> an animation takes (such as <code>2s</code>), not how
+						<em>fast</em> it moves. When elements share the same duration but have to travel different
+						distances, the ones covering more ground race ahead while shorter ones crawl.</p>
+					</dd>
+				</div>
+				<div class="intro-item">
+					<dt>The Solution</dt>
+					<dd>
+						<p>Ideally, CSS would offer a native <code>animation-speed</code> property to express speed
+						directly (such as <code>150px/1s</code>).</p>
+						
+						<p>There is an open
+						<a href="https://github.com/w3c/csswg-drafts/issues/5091#issuecomment-3214363876">CSSWG issue (#5091)</a>
+						proposing this.</p>
+					</dd>
+				</div>
+				<div class="intro-item">
+					<dt>The Workaround</dt>
+					<dd>
+						<p>Until a native property exists, you can build one yourself in pure CSS: define a custom
+						<code>--animation-speed</code> (like <code>150px / 1s</code>) and calculate each
+						element’s duration from its travel distance (<code>distance / speed</code>). The demos
+						below compare fixed duration against constant speed, building from fixed values up to
+						responsive and content-sized layouts.</p>
+					</dd>
+				</div>
+			</dl>
+		</div>
+	</header>
+
+	<main>
+		<h2 class="examples-heading">Examples</h2>
+
+		<div class="examples-list">
+		<!-- DEMO 1: Fixed-distance sliding tracks -->
+		<section class="demo-section demo-section--fixed-tracks" aria-labelledby="demo-fixed-heading">
+			<div class="section-header">
+				<h3 id="demo-fixed-heading">1. Sliding across a known distance</h3>
+				<p>
+					When you already know how far an element needs to move in CSS (here <code>100px</code>,
+					<code>200px</code>, or <code>300px</code>), CSS typed arithmetic is all you need. Storing
+					a speed like <code>150px / 1s</code> in an unregistered custom property lets
+					<code>calc(var(--distance) / (var(--animation-speed)))</code> cancel out the length units
+					and resolve straight to a duration — so shorter and longer tracks move at the exact same
+					speed without container queries or extra markup.
+				</p>
+			</div>
+
+			<div class="section-controls">
+				<label class="action-toggle">
+					<input type="checkbox" id="pause-fixed">
+					<span>Pause</span>
+				</label>
+
+				<fieldset class="view-switch" aria-label="Switch between live demo and CSS for example 1">
+					<label class="view-tab">
+						<input type="radio" name="view-1" id="view-1-demo" checked>
+						<span>Live demo</span>
+					</label>
+					<label class="view-tab">
+						<input type="radio" name="view-1" id="view-1-code">
+						<span>CSS</span>
+					</label>
+				</fieldset>
+			</div>
+
+			<div class="demo-view">
+
+				<div class="comparison-grid">
+					<article class="compare-card compare-card--duration">
+						<header class="card-header">
+							<span class="verdict verdict--bad" aria-hidden="true">✗</span>
+							<div>
+								<h4>Same duration</h4>
+								<p class="card-subtitle"><code>animation-duration: 2s</code></p>
+							</div>
+						</header>
+
+						<div class="track-list track-list--fixed">
+							<div class="fixed-track" style="--distance: 100px;">
+								<div class="track-meta">
+									<span class="track-label">100px travel</span>
+									<span class="readout readout--fixed-duration" aria-hidden="true"></span>
+								</div>
+								<div class="track-rail track-rail--fixed">
+									<div class="slider slider--fixed-duration"></div>
+								</div>
+							</div>
+
+							<div class="fixed-track" style="--distance: 200px;">
+								<div class="track-meta">
+									<span class="track-label">200px travel</span>
+									<span class="readout readout--fixed-duration" aria-hidden="true"></span>
+								</div>
+								<div class="track-rail track-rail--fixed">
+									<div class="slider slider--fixed-duration"></div>
+								</div>
+							</div>
+
+							<div class="fixed-track" style="--distance: 300px;">
+								<div class="track-meta">
+									<span class="track-label">300px travel</span>
+									<span class="readout readout--fixed-duration" aria-hidden="true"></span>
+								</div>
+								<div class="track-rail track-rail--fixed">
+									<div class="slider slider--fixed-duration"></div>
+								</div>
+							</div>
+						</div>
+					</article>
+
+					<article class="compare-card compare-card--speed">
+						<header class="card-header">
+							<span class="verdict verdict--good" aria-hidden="true">✓</span>
+							<div>
+								<h4>Same speed</h4>
+								<p class="card-subtitle">
+									<span class="speed-code-chip">
+										<label for="speed-fixed">--animation-speed:</label>
+										<select class="speed-select" id="speed-fixed" name="speed-fixed">
+											<option value="75px/1s">75px / 1s</option>
+											<option value="150px/1s" selected>150px / 1s</option>
+											<option value="300px/1s">300px / 1s</option>
+											<option value="500px/1s">500px / 1s</option>
+										</select>
+									</span>
+								</p>
+							</div>
+						</header>
+
+						<div class="track-list track-list--fixed">
+							<div class="fixed-track" style="--distance: 100px;">
+								<div class="track-meta">
+									<span class="track-label">100px travel</span>
+									<span class="readout readout--fixed-speed" aria-hidden="true"></span>
+								</div>
+								<div class="track-rail track-rail--fixed">
+									<div class="slider slider--fixed-speed"></div>
+								</div>
+							</div>
+
+							<div class="fixed-track" style="--distance: 200px;">
+								<div class="track-meta">
+									<span class="track-label">200px travel</span>
+									<span class="readout readout--fixed-speed" aria-hidden="true"></span>
+								</div>
+								<div class="track-rail track-rail--fixed">
+									<div class="slider slider--fixed-speed"></div>
+								</div>
+							</div>
+
+							<div class="fixed-track" style="--distance: 300px;">
+								<div class="track-meta">
+									<span class="track-label">300px travel</span>
+									<span class="readout readout--fixed-speed" aria-hidden="true"></span>
+								</div>
+								<div class="track-rail track-rail--fixed">
+									<div class="slider slider--fixed-speed"></div>
+								</div>
+							</div>
+						</div>
+					</article>
+				</div>
+			</div>
+
+			<div class="code-view">
+				<pre class="code-block" role="region" aria-label="CSS for example 1" tabindex="0"><code class="language-css">.slider {
+  --animation-speed: 150px / 1s;
+  --distance: 200px; /* or 100px, 300px */
+
+  /* &lt;length&gt; / (&lt;length&gt; / &lt;time&gt;) → &lt;time&gt; */
+  animation-name: slide;
+  animation-duration: calc(var(--distance) / (var(--animation-speed)));
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes slide {
+  from { translate: 0 0; }
+  to   { translate: var(--distance) 0; }
+}</code></pre>
+			</div>
+		</section>
+
+		<!-- DEMO 2: Fixed angles -->
+		<section class="demo-section demo-section--rotate" aria-labelledby="demo-rotate-heading">
+			<div class="section-header">
+				<h3 id="demo-rotate-heading">2. Rotating across a known angle</h3>
+				<p>
+					Constant speed isn’t limited to pixel distances — CSS typed arithmetic cancels any
+					matching dimension, including angles (echoing the
+					<a href="https://github.com/w3c/csswg-drafts/issues/5091#issuecomment-3214363876">CSSWG #5091 angular speed idea</a>).
+					Set <code>--animation-speed</code> to an angular rate like <code>90deg / 1s</code> — or
+					even <code>0.75turn / 1s</code>, since CSS converts compatible angle units automatically —
+					and <code>calc(var(--angle) / (var(--animation-speed)))</code> turns <code>30deg</code>,
+					<code>90deg</code>, and <code>180deg</code> into matching durations so all three needles
+					sweep together at the same rate.
+				</p>
+			</div>
+
+			<div class="section-controls">
+				<label class="action-toggle">
+					<input type="checkbox" id="toggle-rotate">
+					<span>Rotate to target</span>
+				</label>
+
+				<fieldset class="view-switch" aria-label="Switch between live demo and CSS for example 2">
+					<label class="view-tab">
+						<input type="radio" name="view-2" id="view-2-demo" checked>
+						<span>Live demo</span>
+					</label>
+					<label class="view-tab">
+						<input type="radio" name="view-2" id="view-2-code">
+						<span>CSS</span>
+					</label>
+				</fieldset>
+			</div>
+
+			<div class="demo-view">
+
+				<div class="comparison-grid">
+					<article class="compare-card compare-card--duration">
+						<header class="card-header">
+							<span class="verdict verdict--bad" aria-hidden="true">✗</span>
+							<div>
+								<h4>Same duration</h4>
+								<p class="card-subtitle"><code>transition-duration: 1.5s</code></p>
+							</div>
+						</header>
+
+						<div class="dial-grid dial-grid--fixed">
+							<div class="dial-card" style="--_angle: 30deg;" tabindex="0">
+								<div class="dial-face" aria-hidden="true">
+									<span class="dial-tick dial-tick--start"></span>
+									<span class="dial-tick dial-tick--end"></span>
+									<span class="dial-needle"></span>
+									<span class="dial-pivot"></span>
+								</div>
+								<span class="dial-title">30°</span>
+								<span class="dial-readout dial-readout--duration" aria-hidden="true"></span>
+							</div>
+
+							<div class="dial-card" style="--_angle: 90deg;" tabindex="0">
+								<div class="dial-face" aria-hidden="true">
+									<span class="dial-tick dial-tick--start"></span>
+									<span class="dial-tick dial-tick--end"></span>
+									<span class="dial-needle"></span>
+									<span class="dial-pivot"></span>
+								</div>
+								<span class="dial-title">90°</span>
+								<span class="dial-readout dial-readout--duration" aria-hidden="true"></span>
+							</div>
+
+							<div class="dial-card" style="--_angle: 180deg;" tabindex="0">
+								<div class="dial-face" aria-hidden="true">
+									<span class="dial-tick dial-tick--start"></span>
+									<span class="dial-tick dial-tick--end"></span>
+									<span class="dial-needle"></span>
+									<span class="dial-pivot"></span>
+								</div>
+								<span class="dial-title">180°</span>
+								<span class="dial-readout dial-readout--duration" aria-hidden="true"></span>
+							</div>
+						</div>
+					</article>
+
+					<article class="compare-card compare-card--speed">
+						<header class="card-header">
+							<span class="verdict verdict--good" aria-hidden="true">✓</span>
+							<div>
+								<h4>Same speed</h4>
+								<p class="card-subtitle">
+									<span class="speed-code-chip">
+										<label for="speed-rotate">--animation-speed:</label>
+										<select class="speed-select" id="speed-rotate" name="speed-rotate">
+											<option value="45deg/1s">45deg / 1s</option>
+											<option value="90deg/1s" selected>90deg / 1s</option>
+											<option value="180deg/1s">180deg / 1s</option>
+											<option value="0.75turn/1s">0.75turn / 1s</option>
+										</select>
+									</span>
+								</p>
+							</div>
+						</header>
+
+						<div class="dial-grid dial-grid--speed">
+							<div class="dial-card" style="--_angle: 30deg;" tabindex="0">
+								<div class="dial-face" aria-hidden="true">
+									<span class="dial-tick dial-tick--start"></span>
+									<span class="dial-tick dial-tick--end"></span>
+									<span class="dial-needle"></span>
+									<span class="dial-pivot"></span>
+								</div>
+								<span class="dial-title">30°</span>
+								<span class="dial-readout dial-readout--speed" aria-hidden="true"></span>
+							</div>
+
+							<div class="dial-card" style="--_angle: 90deg;" tabindex="0">
+								<div class="dial-face" aria-hidden="true">
+									<span class="dial-tick dial-tick--start"></span>
+									<span class="dial-tick dial-tick--end"></span>
+									<span class="dial-needle"></span>
+									<span class="dial-pivot"></span>
+								</div>
+								<span class="dial-title">90°</span>
+								<span class="dial-readout dial-readout--speed" aria-hidden="true"></span>
+							</div>
+
+							<div class="dial-card" style="--_angle: 180deg;" tabindex="0">
+								<div class="dial-face" aria-hidden="true">
+									<span class="dial-tick dial-tick--start"></span>
+									<span class="dial-tick dial-tick--end"></span>
+									<span class="dial-needle"></span>
+									<span class="dial-pivot"></span>
+								</div>
+								<span class="dial-title">180°</span>
+								<span class="dial-readout dial-readout--speed" aria-hidden="true"></span>
+							</div>
+						</div>
+					</article>
+				</div>
+			</div>
+
+			<div class="code-view">
+				<pre class="code-block" role="region" aria-label="CSS for example 2" tabindex="0"><code class="language-css">.dial {
+  --animation-speed: 90deg / 1s; /* or 0.75turn / 1s */
+  --angle: 180deg; /* or 30deg, 90deg */
+}
+
+.dial-needle {
+  rotate: 0deg;
+  transition-property: rotate;
+  transition-duration: calc(var(--angle) / (var(--animation-speed)));
+  transition-timing-function: linear;
+}
+
+.dial:hover .dial-needle {
+  rotate: var(--angle);
+}</code></pre>
+			</div>
+		</section>
+
+		<!-- DEMO 3: Fluid & resizable tracks -->
+		<section class="demo-section demo-section--fluid-tracks" aria-labelledby="demo-fluid-heading">
+			<div class="section-header">
+				<h3 id="demo-fluid-heading">3. Sliding across a fluid or resizable container</h3>
+				<p>
+					When an element’s width comes from layout — percentages (<code>50%</code>,
+					<code>75%</code>, <code>100%</code>), flex/grid tracks, or
+					<code>resize: horizontal</code> — you can’t plug <code>%</code> directly into
+					<code>animation-duration</code> because percentages don’t resolve to lengths on time
+					properties. Turning each track into an <code>inline-size</code> container exposes its
+					laid-out width to its children as <code>100cqi</code>, which <em>is</em> a real length
+					that <code>calc()</code> can divide by <code>--animation-speed</code>. Drag the resizable
+					track or resize your viewport to watch duration adapt while speed stays constant.
+				</p>
+			</div>
+
+			<div class="section-controls">
+				<label class="action-toggle">
+					<input type="checkbox" id="pause-fluid">
+					<span>Pause</span>
+				</label>
+
+				<fieldset class="view-switch" aria-label="Switch between live demo and CSS for example 3">
+					<label class="view-tab">
+						<input type="radio" name="view-3" id="view-3-demo" checked>
+						<span>Live demo</span>
+					</label>
+					<label class="view-tab">
+						<input type="radio" name="view-3" id="view-3-code">
+						<span>CSS</span>
+					</label>
+				</fieldset>
+			</div>
+
+			<div class="demo-view">
+
+				<div class="comparison-grid">
+					<article class="compare-card compare-card--duration">
+						<header class="card-header">
+							<span class="verdict verdict--bad" aria-hidden="true">✗</span>
+							<div>
+								<h4>Same duration</h4>
+								<p class="card-subtitle"><code>animation-duration: 2s</code></p>
+							</div>
+						</header>
+
+						<div class="track-list">
+							<div class="track-container" style="--track-size: 50%;">
+								<div class="track-meta">
+									<span class="track-label">50% width</span>
+									<span class="readout readout--duration" aria-hidden="true"></span>
+								</div>
+								<div class="track-rail">
+									<div class="slider slider--fixed"></div>
+								</div>
+							</div>
+
+							<div class="track-container" style="--track-size: 75%;">
+								<div class="track-meta">
+									<span class="track-label">75% width</span>
+									<span class="readout readout--duration" aria-hidden="true"></span>
+								</div>
+								<div class="track-rail">
+									<div class="slider slider--fixed"></div>
+								</div>
+							</div>
+
+							<div class="track-container" style="--track-size: 100%;">
+								<div class="track-meta">
+									<span class="track-label">100% width</span>
+									<span class="readout readout--duration" aria-hidden="true"></span>
+								</div>
+								<div class="track-rail">
+									<div class="slider slider--fixed"></div>
+								</div>
+							</div>
+
+							<div class="track-container track-container--resizable" style="--track-size: 65%;">
+								<div class="track-meta">
+									<span class="track-label">Resizable <span class="hint">↔ drag edge</span></span>
+									<span class="readout readout--duration" aria-hidden="true"></span>
+								</div>
+								<div class="track-rail">
+									<div class="slider slider--fixed"></div>
+								</div>
+							</div>
+						</div>
+					</article>
+
+					<article class="compare-card compare-card--speed">
+						<header class="card-header">
+							<span class="verdict verdict--good" aria-hidden="true">✓</span>
+							<div>
+								<h4>Same speed</h4>
+								<p class="card-subtitle">
+									<span class="speed-code-chip">
+										<label for="speed-fluid">--animation-speed:</label>
+										<select class="speed-select" id="speed-fluid" name="speed-fluid">
+											<option value="75px/1s">75px / 1s</option>
+											<option value="150px/1s" selected>150px / 1s</option>
+											<option value="300px/1s">300px / 1s</option>
+											<option value="10rem/1s">10rem / 1s</option>
+										</select>
+									</span>
+								</p>
+							</div>
+						</header>
+
+						<div class="track-list">
+							<div class="track-container" style="--track-size: 50%;">
+								<div class="track-meta">
+									<span class="track-label">50% width</span>
+									<span class="readout readout--speed" aria-hidden="true"></span>
+								</div>
+								<div class="track-rail">
+									<div class="slider slider--speed"></div>
+								</div>
+							</div>
+
+							<div class="track-container" style="--track-size: 75%;">
+								<div class="track-meta">
+									<span class="track-label">75% width</span>
+									<span class="readout readout--speed" aria-hidden="true"></span>
+								</div>
+								<div class="track-rail">
+									<div class="slider slider--speed"></div>
+								</div>
+							</div>
+
+							<div class="track-container" style="--track-size: 100%;">
+								<div class="track-meta">
+									<span class="track-label">100% width</span>
+									<span class="readout readout--speed" aria-hidden="true"></span>
+								</div>
+								<div class="track-rail">
+									<div class="slider slider--speed"></div>
+								</div>
+							</div>
+
+							<div class="track-container track-container--resizable" style="--track-size: 65%;">
+								<div class="track-meta">
+									<span class="track-label">Resizable <span class="hint">↔ drag edge</span></span>
+									<span class="readout readout--speed" aria-hidden="true"></span>
+								</div>
+								<div class="track-rail">
+									<div class="slider slider--speed"></div>
+								</div>
+							</div>
+						</div>
+					</article>
+				</div>
+			</div>
+
+			<div class="code-view">
+				<pre class="code-block" role="region" aria-label="CSS for example 3" tabindex="0"><code class="language-css">.track {
+  inline-size: 75%; /* or 50%, 100%, resize: horizontal */
+  container-type: inline-size;
+}
+
+.slider {
+  --animation-speed: 150px / 1s;
+  --slider-size: 40px;
+
+  /* 100cqi resolves against .track's laid-out width */
+  --_distance: calc(100cqi - var(--slider-size));
+
+  animation-name: slide;
+  animation-duration: calc(var(--_distance) / (var(--animation-speed)));
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+@keyframes slide {
+  from { translate: 0 0; }
+  to   { translate: var(--_distance) 0; }
+}</code></pre>
+			</div>
+		</section>
+
+		<!-- DEMO 4: Variable-Size Slide-In Panels (WickyNilliams's CSSWG comment) -->
+		<section class="demo-section demo-section--panels" aria-labelledby="demo-panels-heading">
+			<div class="section-header">
+				<h3 id="demo-panels-heading">4. Slide-in drawers of varying widths</h3>
+				<p>
+					Design systems often slide drawers or sheets in by their own full size
+					(<code>translate: -100% 0</code> → <code>0</code>), which makes wide panels fly in much
+					faster than narrow ones under a shared duration
+					(<a href="https://github.com/w3c/csswg-drafts/issues/5091#issuecomment-7865673676">Nick Williams’s CSSWG #5091 example</a>).
+					Wrapping each drawer in an <code>inline-size</code> container turns “its own full width”
+					into <code>100cqi</code>, so a single reusable
+					<code>transition-duration: calc(100cqi / (var(--animation-speed)))</code> rule works for
+					any width and keeps every drawer’s leading edge aligned as it enters.
+				</p>
+			</div>
+
+			<div class="section-controls">
+				<label class="action-toggle">
+					<input type="checkbox" id="toggle-panels" checked>
+					<span>Slide panels in</span>
+				</label>
+
+				<fieldset class="view-switch" aria-label="Switch between live demo and CSS for example 4">
+					<label class="view-tab">
+						<input type="radio" name="view-4" id="view-4-demo" checked>
+						<span>Live demo</span>
+					</label>
+					<label class="view-tab">
+						<input type="radio" name="view-4" id="view-4-code">
+						<span>CSS</span>
+					</label>
+				</fieldset>
+			</div>
+
+			<div class="demo-view">
+
+				<div class="comparison-grid">
+					<article class="compare-card compare-card--duration">
+						<header class="card-header">
+							<span class="verdict verdict--bad" aria-hidden="true">✗</span>
+							<div>
+								<h4>Same duration</h4>
+								<p class="card-subtitle"><code>transition-duration: 1.5s</code></p>
+							</div>
+						</header>
+
+						<div class="panel-stage panel-stage--fixed">
+							<div class="panel-slot" style="--panel-size: 45%;">
+								<div class="slide-panel">
+									<span class="panel-name">Compact (45%)</span>
+									<span class="panel-readout panel-readout--duration" aria-hidden="true"></span>
+								</div>
+							</div>
+							<div class="panel-slot" style="--panel-size: 72%;">
+								<div class="slide-panel">
+									<span class="panel-name">Standard (72%)</span>
+									<span class="panel-readout panel-readout--duration" aria-hidden="true"></span>
+								</div>
+							</div>
+							<div class="panel-slot" style="--panel-size: 100%;">
+								<div class="slide-panel">
+									<span class="panel-name">Wide (100%)</span>
+									<span class="panel-readout panel-readout--duration" aria-hidden="true"></span>
+								</div>
+							</div>
+						</div>
+					</article>
+
+					<article class="compare-card compare-card--speed">
+						<header class="card-header">
+							<span class="verdict verdict--good" aria-hidden="true">✓</span>
+							<div>
+								<h4>Same speed</h4>
+								<p class="card-subtitle">
+									<span class="speed-code-chip">
+										<label for="speed-panels">--animation-speed:</label>
+										<select class="speed-select" id="speed-panels" name="speed-panels">
+											<option value="150px/1s" selected>150px / 1s</option>
+											<option value="300px/1s">300px / 1s</option>
+											<option value="500px/1s">500px / 1s</option>
+										</select>
+									</span>
+								</p>
+							</div>
+						</header>
+
+						<div class="panel-stage panel-stage--speed">
+							<div class="panel-slot" style="--panel-size: 45%;">
+								<div class="slide-panel">
+									<span class="panel-name">Compact (45%)</span>
+									<span class="panel-readout panel-readout--speed" aria-hidden="true"></span>
+								</div>
+							</div>
+							<div class="panel-slot" style="--panel-size: 72%;">
+								<div class="slide-panel">
+									<span class="panel-name">Standard (72%)</span>
+									<span class="panel-readout panel-readout--speed" aria-hidden="true"></span>
+								</div>
+							</div>
+							<div class="panel-slot" style="--panel-size: 100%;">
+								<div class="slide-panel">
+									<span class="panel-name">Wide (100%)</span>
+									<span class="panel-readout panel-readout--speed" aria-hidden="true"></span>
+								</div>
+							</div>
+						</div>
+					</article>
+				</div>
+			</div>
+
+			<div class="code-view">
+				<pre class="code-block" role="region" aria-label="CSS for example 4" tabindex="0"><code class="language-css">.panel-slot {
+  inline-size: var(--panel-size); /* 45%, 72%, 100%, clamp(), … */
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.slide-panel {
+  --animation-speed: 150px / 1s;
+
+  translate: -100% 0;
+  transition-property: translate;
+  transition-duration: calc(100cqi / (var(--animation-speed)));
+  transition-timing-function: linear;
+}
+
+.panel-slot.is-open .slide-panel {
+  translate: 0 0;
+}</code></pre>
+			</div>
+		</section>
+
+		<!-- DEMO 5: Overflowing Playlist Text (Haz's Bluesky post) -->
+		<section class="demo-section demo-section--marquee" aria-labelledby="demo-marquee-heading">
+			<div class="section-header">
+				<h3 id="demo-marquee-heading">5. Scrolling overflowing text of unknown length</h3>
+				<p>
+					In a music playlist (<a href="https://bsky.app/profile/haz.dev/post/3n4yiijqz5k2e">Haz’s Bluesky example</a>),
+					<em>neither</em> the box width nor the text width is known up front, and each line should
+					only scroll its overflow (<code>text width − box width</code>). Putting
+					<code>container-type: inline-size</code> directly on text would collapse its intrinsic
+					width to <code>0</code>, so we measure the text with <code>anchor-name</code> and copy its
+					width onto a nested container via <code>anchor-size()</code>. Registering
+					<code>@property --_clip-w</code> as <code>&lt;length&gt;</code> forces the outer
+					<code>100cqi</code> to resolve to pixels <em>before</em> inheriting into that inner
+					container, letting the text subtract the two widths cleanly. Watch the vertical guide
+					line: under a fixed duration it breaks immediately; at constant speed both lines glide
+					together until the shorter artist name fits and stops.
+				</p>
+			</div>
+
+			<div class="section-controls">
+				<label class="action-toggle">
+					<input type="checkbox" id="trigger-marquee">
+					<span>Scroll both playlists together (or hover / focus a song)</span>
+				</label>
+
+				<fieldset class="view-switch" aria-label="Switch between live demo and CSS for example 5">
+					<label class="view-tab">
+						<input type="radio" name="view-5" id="view-5-demo" checked>
+						<span>Live demo</span>
+					</label>
+					<label class="view-tab">
+						<input type="radio" name="view-5" id="view-5-code">
+						<span>CSS</span>
+					</label>
+				</fieldset>
+			</div>
+
+			<div class="demo-view">
+
+				<div class="support-note" data-reason="anchor-size">
+					<p>
+						Intrinsic text measurement in this section additionally requires CSS Anchor Positioning
+						(<code>anchor-size()</code> and <code>anchor-scope</code>).
+					</p>
+				</div>
+
+				<div class="comparison-grid">
+					<article class="compare-card compare-card--duration">
+						<header class="card-header">
+							<span class="verdict verdict--bad" aria-hidden="true">✗</span>
+							<div>
+								<h4>Same duration</h4>
+								<p class="card-subtitle"><code>transition-duration: 3s</code></p>
+							</div>
+						</header>
+
+						<ul class="playlist playlist--fixed">
+							<li class="song-row" tabindex="0">
+								<span class="song-cover song-cover--a" aria-hidden="true">♪</span>
+								<div class="song-lines">
+									<div class="marquee marquee--title marquee--guided">
+										<span class="marquee-measure" aria-hidden="true">Bohemian Rhapsody (Remastered 2011 · Extended Live Concert Recording)</span>
+										<div class="marquee-track">
+											<span class="marquee-text">Bohemian Rhapsody (Remastered 2011 · Extended Live Concert Recording)</span>
+										</div>
+									</div>
+									<div class="marquee marquee--artist marquee--guided">
+										<span class="marquee-measure" aria-hidden="true">Queen, Freddie Mercury &amp; The Royal Philharmonic Orchestra</span>
+										<div class="marquee-track">
+											<span class="marquee-text">Queen, Freddie Mercury &amp; The Royal Philharmonic Orchestra</span>
+										</div>
+									</div>
+								</div>
+							</li>
+
+							<li class="song-row" tabindex="0">
+								<span class="song-cover song-cover--b" aria-hidden="true">♫</span>
+								<div class="song-lines">
+									<div class="marquee marquee--title">
+										<span class="marquee-measure" aria-hidden="true">Around the World / Harder, Better, Faster, Stronger (Alive 2007 Live)</span>
+										<div class="marquee-track">
+											<span class="marquee-text">Around the World / Harder, Better, Faster, Stronger (Alive 2007 Live)</span>
+										</div>
+									</div>
+									<div class="marquee marquee--artist">
+										<span class="marquee-measure" aria-hidden="true">Daft Punk</span>
+										<div class="marquee-track">
+											<span class="marquee-text">Daft Punk</span>
+										</div>
+									</div>
+								</div>
+							</li>
+						</ul>
+					</article>
+
+					<article class="compare-card compare-card--speed">
+						<header class="card-header">
+							<span class="verdict verdict--good" aria-hidden="true">✓</span>
+							<div>
+								<h4>Same speed</h4>
+								<p class="card-subtitle">
+									<span class="speed-code-chip">
+										<label for="speed-marquee">--animation-speed:</label>
+										<select class="speed-select" id="speed-marquee" name="speed-marquee">
+											<option value="75px/1s" selected>75px / 1s</option>
+											<option value="150px/1s">150px / 1s</option>
+											<option value="250px/1s">250px / 1s</option>
+										</select>
+									</span>
+								</p>
+							</div>
+						</header>
+
+						<ul class="playlist playlist--speed">
+							<li class="song-row" tabindex="0">
+								<span class="song-cover song-cover--a" aria-hidden="true">♪</span>
+								<div class="song-lines">
+									<div class="marquee marquee--title marquee--guided">
+										<span class="marquee-measure" aria-hidden="true">Bohemian Rhapsody (Remastered 2011 · Extended Live Concert Recording)</span>
+										<div class="marquee-track">
+											<span class="marquee-text">Bohemian Rhapsody (Remastered 2011 · Extended Live Concert Recording)</span>
+										</div>
+									</div>
+									<div class="marquee marquee--artist marquee--guided">
+										<span class="marquee-measure" aria-hidden="true">Queen, Freddie Mercury &amp; The Royal Philharmonic Orchestra</span>
+										<div class="marquee-track">
+											<span class="marquee-text">Queen, Freddie Mercury &amp; The Royal Philharmonic Orchestra</span>
+										</div>
+									</div>
+								</div>
+							</li>
+
+							<li class="song-row" tabindex="0">
+								<span class="song-cover song-cover--b" aria-hidden="true">♫</span>
+								<div class="song-lines">
+									<div class="marquee marquee--title">
+										<span class="marquee-measure" aria-hidden="true">Around the World / Harder, Better, Faster, Stronger (Alive 2007 Live)</span>
+										<div class="marquee-track">
+											<span class="marquee-text">Around the World / Harder, Better, Faster, Stronger (Alive 2007 Live)</span>
+										</div>
+									</div>
+									<div class="marquee marquee--artist">
+										<span class="marquee-measure" aria-hidden="true">Daft Punk</span>
+										<div class="marquee-track">
+											<span class="marquee-text">Daft Punk</span>
+										</div>
+									</div>
+								</div>
+							</li>
+						</ul>
+					</article>
+				</div>
+			</div>
+
+			<div class="code-view">
+				<pre class="code-block" role="region" aria-label="CSS for example 5" tabindex="0"><code class="language-css">/* Required so outer 100cqi resolves to px before inheriting */
+@property --_clip-w {
+  syntax: "&lt;length&gt;";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.marquee {
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  container-type: inline-size;   /* Outer container = clip box */
+  anchor-scope: --marquee-text;
+}
+
+.marquee-measure {
+  display: inline-block;         /* Uncontained: keeps intrinsic text width */
+  anchor-name: --marquee-text;
+  visibility: hidden;
+}
+
+.marquee-track {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: anchor-size(--marquee-text width);
+  --_clip-w: 100cqi;             /* Locks in outer clip width as computed px */
+  container-type: inline-size;   /* Inner container = intrinsic text width */
+}
+
+.marquee-text {
+  --_text-w: 100cqi;
+  --_distance: max(0px, var(--_text-w) - var(--_clip-w));
+
+  translate: 0 0;
+  transition: translate calc(var(--_distance) / (var(--animation-speed))) linear;
+}
+
+.song-row:hover .marquee-text {
+  translate: calc(-1 * var(--_distance)) 0;
+}</code></pre>
+			</div>
+		</section>
+		</div>
+	</main>
+
+	<footer class="page-footer">
+		<p>
+			Context:
+			<a href="https://brm.us/animation-speed" target="_top">Blog post on bram.us</a> ·
+			<a href="https://github.com/w3c/csswg-drafts/issues/5091#issuecomment-3214363876">CSSWG #5091 (animation-speed proposal)</a> ·
+			<a href="https://bsky.app/profile/haz.dev/post/3n4yiijqz5k2e">Haz on Bluesky</a> ·
+			<a href="https://github.com/w3c/csswg-drafts/issues/5091#issuecomment-7865673676">WickyNilliams on slide-in panels</a>
+		</p>
+	</footer>
+
+	<div class="warnings" role="status">
+		<div class="warning" data-reason="typed-arithmetic">
+			<p>
+				Your browser does not yet support CSS typed arithmetic with mixed-unit division
+				(<code>calc(1px / (1px / 1s))</code>). Try Chrome 140+, Edge 140+, Safari 26+, or Firefox 158+.
+			</p>
+		</div>
+	</div>
+</body>
+</html>
