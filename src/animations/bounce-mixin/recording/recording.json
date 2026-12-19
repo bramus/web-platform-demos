@@ -1,0 +1,197 @@
+{
+  "$schema": "https://democorder.app/schema/recording.schema.json",
+  "name": "bounce-mixin",
+  "url": "https://codepen.io/editor/bramus/pen/01a29037-7fd9-71a3-a3b1-d46bac1e19db",
+  "fps": 60,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "dpr": 1.5,
+  "cursor": {
+    "enabled": true,
+    "startX": 640,
+    "startY": 240,
+    "visible": true
+  },
+  "clickEffect": true,
+  "scrollbar": true,
+  "waitFor": "#curve-path[d^='M ']",
+  "waitBeforeStart": 800,
+  "chromeFlags": [
+    "--enable-experimental-web-platform-features"
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "duration": 500
+    },
+    {
+      "action": "scroll",
+      "target": "rootScroller",
+      "selector": "section[aria-labelledby='playground-heading']",
+      "block": "center",
+      "duration": 700,
+      "releaseDuration": 250
+    },
+    {
+      "action": "poster"
+    },
+    {
+      "action": "click",
+      "selector": "#trigger-playground",
+      "moveDuration": 450,
+      "duration": 900
+    },
+    {
+      "action": "click",
+      "selector": "button[data-preset='rubber']",
+      "moveDuration": 450,
+      "duration": 1450
+    },
+    {
+      "action": "click",
+      "selector": "button[data-preset='moon']",
+      "moveDuration": 400,
+      "duration": 1850
+    },
+    {
+      "action": "click",
+      "selector": "button[data-preset='bowling']",
+      "moveDuration": 400,
+      "duration": 850
+    },
+    {
+      "action": "click",
+      "selector": "button[data-preset='clay']",
+      "moveDuration": 350,
+      "duration": 800
+    },
+    {
+      "action": "changeInput",
+      "selector": "#input-bounciness",
+      "value": 0.72,
+      "animate": true,
+      "moveDuration": 450,
+      "duration": 750
+    },
+    {
+      "action": "changeInput",
+      "selector": "#input-height",
+      "value": 120,
+      "animate": true,
+      "moveDuration": 350,
+      "duration": 850
+    },
+    {
+      "action": "changeInput",
+      "selector": "#input-gravity",
+      "value": 4.5,
+      "animate": true,
+      "moveDuration": 350,
+      "duration": 700
+    },
+    {
+      "action": "click",
+      "selector": "#trigger-playground",
+      "moveDuration": 400,
+      "duration": 1350
+    },
+    {
+      "action": "click",
+      "selector": ".computed-output summary",
+      "scrollIntoView": false,
+      "moveDuration": 450,
+      "duration": 1200
+    },
+    {
+      "action": "click",
+      "selector": ".computed-output summary",
+      "scrollIntoView": false,
+      "moveDuration": 250,
+      "duration": 400
+    },
+    {
+      "action": "scroll",
+      "target": "rootScroller",
+      "selector": "section[aria-labelledby='examples-heading']",
+      "block": "center",
+      "duration": 1100,
+      "releaseDuration": 300
+    },
+    {
+      "action": "click",
+      "selector": ".bounce-switch",
+      "scrollIntoView": false,
+      "moveDuration": 450,
+      "duration": 850
+    },
+    {
+      "action": "click",
+      "selector": ".bounce-switch",
+      "scrollIntoView": false,
+      "moveDuration": 200,
+      "duration": 850
+    },
+    {
+      "action": "click",
+      "selector": "#replay-example-anim",
+      "scrollIntoView": false,
+      "moveDuration": 500,
+      "duration": 1050
+    },
+    {
+      "action": "click",
+      "selector": "#replay-example-anim",
+      "scrollIntoView": false,
+      "moveDuration": 200,
+      "duration": 1000
+    },
+    {
+      "action": "scroll",
+      "target": "rootScroller",
+      "selector": "section[aria-labelledby='compare-heading']",
+      "block": "center",
+      "duration": 1100,
+      "releaseDuration": 300
+    },
+    {
+      "action": "click",
+      "selector": "#trigger-compare",
+      "scrollIntoView": false,
+      "moveDuration": 450,
+      "duration": 1300
+    },
+    {
+      "action": "click",
+      "selector": "#trigger-compare",
+      "scrollIntoView": false,
+      "moveDuration": 250,
+      "duration": 1250
+    },
+    {
+      "action": "scroll",
+      "target": "rootScroller",
+      "to": "100%",
+      "duration": 1400,
+      "releaseDuration": 400
+    },
+    {
+      "action": "moveTo",
+      "selector": ".code-figure:last-child .code-block",
+      "scrollIntoView": false,
+      "duration": 450
+    },
+    {
+      "action": "scroll",
+      "target": ".code-figure:last-child .code-block",
+      "to": "100%",
+      "duration": 2000,
+      "releaseDuration": 500
+    },
+    {
+      "action": "wait",
+      "duration": 900
+    }
+  ]
+}
