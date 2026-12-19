@@ -3,7 +3,7 @@
 /* ==========================================================================
    EXPERIMENTAL CSS MIXIN: --bounce()
    Exact free-fall + elastic restitution kinematics in pure CSS
-   Bounce count is automatically derived from height & bounciness (apex >= 1px)
+   Bounce count is automatically derived from distance & bounciness (apex >= 1px)
    Spec: https://drafts.csswg.org/css-mixins/#defining-mixins
    ========================================================================== */
 
@@ -33,22 +33,22 @@
 }
 
 @mixin --bounce(
-	--height <length>: 240px,
+	--distance <length>: 240px,
 	--gravity <number>: 9.81,
 	--bounciness <number>: 0.5
 ) {
 	@private {
 		/* Convert CSS <length> to real physical meters (CSS 100cm = 1m = 3779.53px) */
-		--h: max(0.002, calc(var(--height) / 100cm));
-		--hpx: max(1, calc(var(--height) / 1px));
+		--d: max(0.002, calc(var(--distance) / 100cm));
+		--dpx: max(1, calc(var(--distance) / 1px));
 		--g: max(0.1, var(--gravity));
 		--e: clamp(0.001, var(--bounciness), 0.88);
 
-		/* Derive bounce count automatically: stop once rebound apex h * e^(2k) < 1px */
-		--n: clamp(0, round(down, calc(log(var(--hpx)) / (-2 * log(var(--e)))), 1), 12);
+		/* Derive bounce count automatically: stop once rebound apex d * e^(2k) < 1px */
+		--n: clamp(0, round(down, calc(log(var(--dpx)) / (-2 * log(var(--e)))), 1), 12);
 
-		/* Free-fall time t0 = sqrt(2h / g) and geometric series total duration */
-		--t0: sqrt(2 * var(--h) / var(--g));
+		/* Free-fall time t0 = sqrt(2d / g) and geometric series total duration */
+		--t0: sqrt(2 * var(--d) / var(--g));
 		--total-ratio: calc(1 + 2 * var(--e) * (1 - pow(var(--e), var(--n))) / (1 - var(--e)));
 		--duration: calc(var(--t0) * var(--total-ratio));
 	}
@@ -125,11 +125,11 @@
 }
 
 @mixin --bounce-transition(
-	--height <length>: 240px,
+	--distance <length>: 240px,
 	--gravity <number>: 9.81,
 	--bounciness <number>: 0.5
 ) {
-	@apply --bounce(var(--height), var(--gravity), var(--bounciness));
+	@apply --bounce(var(--distance), var(--gravity), var(--bounciness));
 
 	@media (prefers-reduced-motion: no-preference) {
 		transition-duration: var(--bounce-duration);
@@ -138,11 +138,11 @@
 }
 
 @mixin --bounce-animation(
-	--height <length>: 240px,
+	--distance <length>: 240px,
 	--gravity <number>: 9.81,
 	--bounciness <number>: 0.5
 ) {
-	@apply --bounce(var(--height), var(--gravity), var(--bounciness));
+	@apply --bounce(var(--distance), var(--gravity), var(--bounciness));
 
 	@media (prefers-reduced-motion: no-preference) {
 		animation-duration: var(--bounce-duration);
@@ -154,12 +154,12 @@
 	/* Playground drop ball: uses --bounce-transition() with real CSS <length> */
 	.bounce-transition-demo {
 		transition-property: translate;
-		@apply --bounce-transition(var(--height), var(--gravity), var(--bounciness));
+		@apply --bounce-transition(var(--distance), var(--gravity), var(--bounciness));
 	}
 
 	/* Playground animated block: uses --bounce-animation() with real CSS <length> */
 	.bounce-animation-demo {
-		@apply --bounce-animation(var(--height), var(--gravity), var(--bounciness));
+		@apply --bounce-animation(var(--distance), var(--gravity), var(--bounciness));
 	}
 
 	/* Dedicated examples */
@@ -847,7 +847,7 @@
 		color: var(--text-muted);
 	}
 
-	/* Vertical Drop Well (ball sits at real CSS --height above the floor!) */
+	/* Vertical Drop Well (ball sits at real CSS --distance above the floor!) */
 	.drop-well {
 		--ball-size: 2.25rem;
 		--max-drop: 240px;
@@ -866,7 +866,7 @@
 	.drop-height-line {
 		position: absolute;
 		inset-inline: 0.6rem;
-		inset-block-end: calc(0.75rem + var(--height));
+		inset-block-end: calc(0.75rem + var(--distance));
 		block-size: 0;
 		border-block-start: 1px dashed color-mix(in oklab, var(--accent-color) 45%, transparent);
 		pointer-events: none;
@@ -883,7 +883,7 @@
 	}
 
 	.drop-ceiling-label {
-		inset-block-end: calc(0.9rem + var(--height));
+		inset-block-end: calc(0.9rem + var(--distance));
 	}
 
 	.drop-floor-label {
@@ -907,7 +907,7 @@
 		border-radius: 999px;
 		background: radial-gradient(circle at 32% 28%, color-mix(in oklab, var(--accent-color) 45%, white), var(--accent-color) 65%, color-mix(in oklab, var(--accent-color) 70%, #7c2d12));
 		box-shadow: 0 4px 12px color-mix(in oklab, var(--accent-color) 38%, transparent);
-		translate: 0 calc(-1 * var(--height));
+		translate: 0 calc(-1 * var(--distance));
 
 		@media (prefers-reduced-motion: no-preference) {
 			/* Fallback for browsers without @mixin */
@@ -924,7 +924,7 @@
 		corner-shape: squircle;
 		background: linear-gradient(135deg, var(--accent-color), color-mix(in oklab, var(--accent-color) 65%, #f59e0b));
 		box-shadow: 0 4px 12px color-mix(in oklab, var(--accent-color) 35%, transparent);
-		translate: 0 calc(-1 * var(--height));
+		translate: 0 calc(-1 * var(--distance));
 
 		@media (prefers-reduced-motion: no-preference) {
 			/* Fallback for browsers without @mixin */
@@ -1387,7 +1387,7 @@
 
 	@keyframes bounce-drop-down {
 		from {
-			translate: 0 calc(-1 * var(--height));
+			translate: 0 calc(-1 * var(--distance));
 		}
 		to {
 			translate: 0 0;
@@ -1444,7 +1444,7 @@
 		:root:has(#loop-playground:checked) .playground-grid .bounce-ball {
 			animation-name: bounce-drop-down;
 			animation-iteration-count: infinite;
-			@apply --bounce-animation(var(--height), var(--gravity), var(--bounciness));
+			@apply --bounce-animation(var(--distance), var(--gravity), var(--bounciness));
 		}
 
 		:root:has(#loop-playground:checked) .playground-grid .bounce-block {

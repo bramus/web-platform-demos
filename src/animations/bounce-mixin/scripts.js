@@ -3,16 +3,16 @@ import { highlightAll } from 'microlighter';
 const PX_PER_CM = 96 / 2.54; // CSS physical unit ratio: 1cm = 37.795275px
 
 const PRESETS = Object.freeze({
-	penner: { height: 240, gravity: 9.81, bounciness: 0.5 },
-	rubber: { height: 240, gravity: 9.81, bounciness: 0.78 },
-	bowling: { height: 240, gravity: 9.81, bounciness: 0.25 },
-	clay: { height: 240, gravity: 9.81, bounciness: 0 },
-	moon: { height: 240, gravity: 1.62, bounciness: 0.65 },
-	jupiter: { height: 240, gravity: 24.79, bounciness: 0.6 },
+	penner: { distance: 240, gravity: 9.81, bounciness: 0.5 },
+	rubber: { distance: 240, gravity: 9.81, bounciness: 0.78 },
+	bowling: { distance: 240, gravity: 9.81, bounciness: 0.25 },
+	clay: { distance: 240, gravity: 9.81, bounciness: 0 },
+	moon: { distance: 240, gravity: 1.62, bounciness: 0.65 },
+	jupiter: { distance: 240, gravity: 24.79, bounciness: 0.6 },
 });
 
 const LIMITS = Object.freeze({
-	height: { min: 40, max: 240 },
+	distance: { min: 40, max: 240 },
 	gravity: { min: 1, max: 28 },
 	bounciness: { min: 0, max: 0.88 },
 });
@@ -53,12 +53,12 @@ const liveCssOutput = document.getElementById('live-css-output');
 
 const presetButtons = Array.from(document.querySelectorAll('.preset-btn'));
 const inputs = {
-	height: document.getElementById('input-height'),
+	distance: document.getElementById('input-distance'),
 	gravity: document.getElementById('input-gravity'),
 	bounciness: document.getElementById('input-bounciness'),
 };
 const outputs = {
-	height: document.getElementById('output-height'),
+	distance: document.getElementById('output-distance'),
 	gravity: document.getElementById('output-gravity'),
 	bounciness: document.getElementById('output-bounciness'),
 };
@@ -230,22 +230,22 @@ function syncCompareSection() {
 }
 
 function syncFromCssEngine() {
-	const height = Math.round(clampNumber(inputs.height.value, LIMITS.height));
+	const distance = Math.round(clampNumber(inputs.distance.value, LIMITS.distance));
 	const gravity = clampNumber(inputs.gravity.value, LIMITS.gravity);
 	const bounciness = clampNumber(inputs.bounciness.value, LIMITS.bounciness);
 
 	// Pass raw inputs to CSS custom properties — @mixin --bounce() computes everything
-	playground.style.setProperty('--height', `${height}px`);
+	playground.style.setProperty('--distance', `${distance}px`);
 	playground.style.setProperty('--gravity', String(gravity));
 	playground.style.setProperty('--bounciness', String(bounciness));
 
-	const heightCm = (height / PX_PER_CM).toFixed(1);
-	outputs.height.textContent = `${height}px (${heightCm}cm)`;
+	const distanceCm = (distance / PX_PER_CM).toFixed(1);
+	outputs.distance.textContent = `${distance}px (${distanceCm}cm)`;
 	outputs.gravity.textContent = `${gravity.toFixed(2)} m/s²`;
 	outputs.bounciness.textContent = bounciness.toFixed(2);
 
 	for (const label of dropStartLabels) {
-		label.textContent = `${height}px`;
+		label.textContent = `${distance}px`;
 	}
 
 	const computed = getComputedStyle(bounceBall);
@@ -287,7 +287,7 @@ function syncFromCssEngine() {
 	statRebound.textContent = firstReboundPct !== null ? `${firstReboundPct.toFixed(1)}%` : '—';
 	statPrivate.textContent = leakedT0 === '' && leakedN === '' ? '0 leaks' : 'Leaked';
 
-	const argList = `${height}px, ${gravity}, ${bounciness}`;
+	const argList = `${distance}px, ${gravity}, ${bounciness}`;
 
 	liveCssOutput.textContent = [
 		`/* 1. Core @apply --bounce(${argList}) */`,
@@ -371,14 +371,14 @@ function replayExampleAnimation() {
 for (const key of Object.keys(inputs)) {
 	inputs[key].addEventListener('input', () => {
 		updateActivePreset(null);
-		if (key === 'height' && !loopPlaygroundInput.checked) {
+		if (key === 'distance' && !loopPlaygroundInput.checked) {
 			resetToStart(playground);
 		}
 		syncFromCssEngine();
 	});
 }
 
-inputs.height.addEventListener('change', () => {
+inputs.distance.addEventListener('change', () => {
 	if (!loopPlaygroundInput.checked) {
 		triggerPlayground();
 	}
@@ -390,7 +390,7 @@ for (const btn of presetButtons) {
 		const preset = PRESETS[presetKey];
 		if (!preset) return;
 
-		inputs.height.value = String(preset.height);
+		inputs.distance.value = String(preset.distance);
 		inputs.gravity.value = String(preset.gravity);
 		inputs.bounciness.value = String(preset.bounciness);
 

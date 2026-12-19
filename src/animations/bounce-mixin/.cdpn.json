@@ -2,12 +2,12 @@
   "url": "https://codepen.io/editor/bramus/pen/01a29037-7fd9-71a3-a3b1-d46bac1e19db",
   "pen_id": "01a29037-7fd9-71a3-a3b1-d46bac1e19db",
   "profile": "bramus",
-  "last_synced_version_id": "01a29037-7fd9-71a4-a242-2999e65d5b35",
-  "last_synced_info_hash": "e18cb9178096069076cd63aa0789020b3e6060468b3abd2f951095278ddf8d41",
+  "last_synced_version_id": "01a2903d-f28d-70ba-aea8-4c30e502a2a9",
+  "last_synced_info_hash": "5875c3d77cf822977be103953aa7e51937f74c0931de839bc1f97b1a4a0da319",
   "editor": "V2",
   "info": {
     "title": "CSS Mixins: --bounce()",
-    "description": "Experimental CSS @mixin --bounce(), --bounce-transition(), and --bounce-animation() using @private variables, real CSS <length> drop height (100cm = 1m), and automatically derived bounce counts in pure CSS.",
+    "description": "Experimental CSS @mixin --bounce(), --bounce-transition(), and --bounce-animation() using @private variables, real CSS <length> travel distance (100cm = 1m), and automatically derived bounce counts in pure CSS.",
     "tags": [
       "css",
       "animations",
@@ -27,8 +27,8 @@
     },
     "/index.html": {
       "id": "01a29037-7fd9-719e-9be0-592b41f50fd4",
-      "content_hash": "8f3ad0579016ba6ef51bdbedf4521aedecbb890fdb9734faf7544baab385ad19",
-      "local_sha256": "8f3ad0579016ba6ef51bdbedf4521aedecbb890fdb9734faf7544baab385ad19",
+      "content_hash": "2803fd60bd440f5826859eedd9ab8fae03e8f3475111e6a0c4761b970e24c118",
+      "local_sha256": "2803fd60bd440f5826859eedd9ab8fae03e8f3475111e6a0c4761b970e24c118",
       "is_binary": false
     },
     "/package.json": {
@@ -39,14 +39,14 @@
     },
     "/scripts.js": {
       "id": "01a29037-7fd9-71a0-8883-5fc3d6a84708",
-      "content_hash": "d6b8e8ab5510541a41f14c505f6dd115e3ec38be1a53fdf38d808eabf608c4aa",
-      "local_sha256": "d6b8e8ab5510541a41f14c505f6dd115e3ec38be1a53fdf38d808eabf608c4aa",
+      "content_hash": "02807a5f846b2c497b13c3068cae1496fde25333bb392fdc4bc1b05bba792260",
+      "local_sha256": "02807a5f846b2c497b13c3068cae1496fde25333bb392fdc4bc1b05bba792260",
       "is_binary": false
     },
     "/styles.css": {
       "id": "01a29037-7fd9-71a1-8159-03c72347f5d0",
-      "content_hash": "5a42c7e4fa871a5ebbc6de4195e9b88cbb0a63a54c7fe10b0c06ea73eee51a7b",
-      "local_sha256": "5a42c7e4fa871a5ebbc6de4195e9b88cbb0a63a54c7fe10b0c06ea73eee51a7b",
+      "content_hash": "ec2a20fdfa0a95da63cb2934f2bc552d21f4387c2942a2eea5558d6685d5b529",
+      "local_sha256": "ec2a20fdfa0a95da63cb2934f2bc552d21f4387c2942a2eea5558d6685d5b529",
       "is_binary": false
     }
   }

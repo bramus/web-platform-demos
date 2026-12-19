@@ -77,7 +77,7 @@
     },
     {
       "action": "changeInput",
-      "selector": "#input-height",
+      "selector": "#input-distance",
       "value": 120,
       "animate": true,
       "moveDuration": 350,
