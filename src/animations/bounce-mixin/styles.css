@@ -1,0 +1,1479 @@
+@layer reset, base, layout, components, demos, overrides;
+
+/* ==========================================================================
+   EXPERIMENTAL CSS MIXIN: --bounce()
+   Exact free-fall + elastic restitution kinematics in pure CSS
+   Bounce count is automatically derived from height & bounciness (apex >= 1px)
+   Spec: https://drafts.csswg.org/css-mixins/#defining-mixins
+   ========================================================================== */
+
+@function --bounce-seconds(--s <number>) returns <time> {
+	result: calc(var(--s) * 1s);
+}
+
+/* Percentage timestamp during initial drop (f in [0, 1]) */
+@function --bounce-drop-pct(--f <number>, --total-ratio <number>) returns <percentage> {
+	result: calc(var(--f) / var(--total-ratio) * 100%);
+}
+
+/* Normalized position y (0 = start, 1 = floor) at fraction f in [0, 1] of bounce k (1..12) */
+@function --bounce-y(--k <number>, --f <number>, --n <number>, --e <number>) returns <number> {
+	--active: clamp(0, var(--n) - var(--k) + 1, 1);
+	result: calc(1 - var(--active) * 4 * pow(var(--e), 2 * var(--k)) * var(--f) * (1 - var(--f)));
+}
+
+/* Percentage timestamp at fraction f in [0, 1] of bounce k (1..12) */
+@function --bounce-pct(
+	--k <number>, --f <number>, --n <number>, --e <number>, --total-ratio <number>
+) returns <percentage> {
+	--active: clamp(0, var(--n) - var(--k) + 1, 1);
+	--start: calc(1 + 2 * var(--e) * (1 - pow(var(--e), min(var(--k) - 1, var(--n)))) / (1 - var(--e)));
+	--t: calc(var(--start) + var(--active) * 2 * pow(var(--e), var(--k)) * var(--f));
+	result: calc(min(var(--t), var(--total-ratio)) / var(--total-ratio) * 100%);
+}
+
+@mixin --bounce(
+	--height <length>: 240px,
+	--gravity <number>: 9.81,
+	--bounciness <number>: 0.5
+) {
+	@private {
+		/* Convert CSS <length> to real physical meters (CSS 100cm = 1m = 3779.53px) */
+		--h: max(0.002, calc(var(--height) / 100cm));
+		--hpx: max(1, calc(var(--height) / 1px));
+		--g: max(0.1, var(--gravity));
+		--e: clamp(0.001, var(--bounciness), 0.88);
+
+		/* Derive bounce count automatically: stop once rebound apex h * e^(2k) < 1px */
+		--n: clamp(0, round(down, calc(log(var(--hpx)) / (-2 * log(var(--e)))), 1), 12);
+
+		/* Free-fall time t0 = sqrt(2h / g) and geometric series total duration */
+		--t0: sqrt(2 * var(--h) / var(--g));
+		--total-ratio: calc(1 + 2 * var(--e) * (1 - pow(var(--e), var(--n))) / (1 - var(--e)));
+		--duration: calc(var(--t0) * var(--total-ratio));
+	}
+
+	--bounce-duration: --bounce-seconds(var(--duration));
+	--bounce-easing: linear(
+		/* Initial drop: y = f^2 */
+		0 0%,
+		0.015625 --bounce-drop-pct(0.125, var(--total-ratio)),
+		0.0625 --bounce-drop-pct(0.25, var(--total-ratio)),
+		0.140625 --bounce-drop-pct(0.375, var(--total-ratio)),
+		0.25 --bounce-drop-pct(0.5, var(--total-ratio)),
+		0.390625 --bounce-drop-pct(0.625, var(--total-ratio)),
+		0.5625 --bounce-drop-pct(0.75, var(--total-ratio)),
+		0.765625 --bounce-drop-pct(0.875, var(--total-ratio)),
+		1 --bounce-drop-pct(1, var(--total-ratio)),
+
+		/* Bounce 1 */
+		--bounce-y(1, 0.125, var(--n), var(--e)) --bounce-pct(1, 0.125, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(1, 0.25, var(--n), var(--e)) --bounce-pct(1, 0.25, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(1, 0.375, var(--n), var(--e)) --bounce-pct(1, 0.375, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(1, 0.5, var(--n), var(--e)) --bounce-pct(1, 0.5, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(1, 0.625, var(--n), var(--e)) --bounce-pct(1, 0.625, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(1, 0.75, var(--n), var(--e)) --bounce-pct(1, 0.75, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(1, 0.875, var(--n), var(--e)) --bounce-pct(1, 0.875, var(--n), var(--e), var(--total-ratio)),
+		1 --bounce-pct(1, 1, var(--n), var(--e), var(--total-ratio)),
+
+		/* Bounce 2 */
+		--bounce-y(2, 0.167, var(--n), var(--e)) --bounce-pct(2, 0.167, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(2, 0.333, var(--n), var(--e)) --bounce-pct(2, 0.333, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(2, 0.5, var(--n), var(--e)) --bounce-pct(2, 0.5, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(2, 0.667, var(--n), var(--e)) --bounce-pct(2, 0.667, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(2, 0.833, var(--n), var(--e)) --bounce-pct(2, 0.833, var(--n), var(--e), var(--total-ratio)),
+		1 --bounce-pct(2, 1, var(--n), var(--e), var(--total-ratio)),
+
+		/* Bounce 3 */
+		--bounce-y(3, 0.25, var(--n), var(--e)) --bounce-pct(3, 0.25, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(3, 0.5, var(--n), var(--e)) --bounce-pct(3, 0.5, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(3, 0.75, var(--n), var(--e)) --bounce-pct(3, 0.75, var(--n), var(--e), var(--total-ratio)),
+		1 --bounce-pct(3, 1, var(--n), var(--e), var(--total-ratio)),
+
+		/* Bounce 4 */
+		--bounce-y(4, 0.25, var(--n), var(--e)) --bounce-pct(4, 0.25, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(4, 0.5, var(--n), var(--e)) --bounce-pct(4, 0.5, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(4, 0.75, var(--n), var(--e)) --bounce-pct(4, 0.75, var(--n), var(--e), var(--total-ratio)),
+		1 --bounce-pct(4, 1, var(--n), var(--e), var(--total-ratio)),
+
+		/* Bounce 5 */
+		--bounce-y(5, 0.25, var(--n), var(--e)) --bounce-pct(5, 0.25, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(5, 0.5, var(--n), var(--e)) --bounce-pct(5, 0.5, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(5, 0.75, var(--n), var(--e)) --bounce-pct(5, 0.75, var(--n), var(--e), var(--total-ratio)),
+		1 --bounce-pct(5, 1, var(--n), var(--e), var(--total-ratio)),
+
+		/* Bounce 6 */
+		--bounce-y(6, 0.25, var(--n), var(--e)) --bounce-pct(6, 0.25, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(6, 0.5, var(--n), var(--e)) --bounce-pct(6, 0.5, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(6, 0.75, var(--n), var(--e)) --bounce-pct(6, 0.75, var(--n), var(--e), var(--total-ratio)),
+		1 --bounce-pct(6, 1, var(--n), var(--e), var(--total-ratio)),
+
+		/* Bounces 7..12 */
+		--bounce-y(7, 0.5, var(--n), var(--e)) --bounce-pct(7, 0.5, var(--n), var(--e), var(--total-ratio)),
+		1 --bounce-pct(7, 1, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(8, 0.5, var(--n), var(--e)) --bounce-pct(8, 0.5, var(--n), var(--e), var(--total-ratio)),
+		1 --bounce-pct(8, 1, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(9, 0.5, var(--n), var(--e)) --bounce-pct(9, 0.5, var(--n), var(--e), var(--total-ratio)),
+		1 --bounce-pct(9, 1, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(10, 0.5, var(--n), var(--e)) --bounce-pct(10, 0.5, var(--n), var(--e), var(--total-ratio)),
+		1 --bounce-pct(10, 1, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(11, 0.5, var(--n), var(--e)) --bounce-pct(11, 0.5, var(--n), var(--e), var(--total-ratio)),
+		1 --bounce-pct(11, 1, var(--n), var(--e), var(--total-ratio)),
+		--bounce-y(12, 0.5, var(--n), var(--e)) --bounce-pct(12, 0.5, var(--n), var(--e), var(--total-ratio)),
+		1 100%
+	);
+}
+
+@mixin --bounce-transition(
+	--height <length>: 240px,
+	--gravity <number>: 9.81,
+	--bounciness <number>: 0.5
+) {
+	@apply --bounce(var(--height), var(--gravity), var(--bounciness));
+
+	@media (prefers-reduced-motion: no-preference) {
+		transition-duration: var(--bounce-duration);
+		transition-timing-function: var(--bounce-easing);
+	}
+}
+
+@mixin --bounce-animation(
+	--height <length>: 240px,
+	--gravity <number>: 9.81,
+	--bounciness <number>: 0.5
+) {
+	@apply --bounce(var(--height), var(--gravity), var(--bounciness));
+
+	@media (prefers-reduced-motion: no-preference) {
+		animation-duration: var(--bounce-duration);
+		animation-timing-function: var(--bounce-easing);
+	}
+}
+
+@layer demos {
+	/* Playground drop ball: uses --bounce-transition() with real CSS <length> */
+	.bounce-transition-demo {
+		transition-property: translate;
+		@apply --bounce-transition(var(--height), var(--gravity), var(--bounciness));
+	}
+
+	/* Playground animated block: uses --bounce-animation() with real CSS <length> */
+	.bounce-animation-demo {
+		@apply --bounce-animation(var(--height), var(--gravity), var(--bounciness));
+	}
+
+	/* Dedicated examples */
+	.bounce-switch-thumb {
+		transition-property: translate;
+		@apply --bounce-transition(2.35rem, 2, 0.62);
+	}
+
+	.example-toast {
+		@apply --bounce-animation(4rem, 1.62, 0.58);
+	}
+
+	/* Comparison tracks: responsive travel distance via 100cqi -> true 9.81 m/s² on screen! */
+	.bounce-puck {
+		--_travel: calc(100cqi - var(--puck-size) - 2 * var(--rail-pad));
+	}
+
+	.compare-puck--mixin {
+		transition-property: translate;
+		@apply --bounce-transition(var(--_travel), 9.81, 0.5);
+	}
+
+	/* Hardcoded Penner JS reference (d1 = 2.75, n1 = 7.5625) at matching physical travel duration */
+	.compare-puck--ref {
+		--bounce-easing: linear(
+			0, 0.0625 9.1%, 0.25 18.2%, 0.5625 27.3%, 1 36.4%,
+			0.8125 45.5%, 0.75 54.5%, 0.8125 63.6%, 1 72.7%,
+			0.9531 77.3%, 0.9375 81.8%, 0.9531 86.4%, 1 90.9%,
+			0.9844 95.5%, 1
+		);
+		--bounce-duration: calc(sqrt(2 * (var(--_travel) / 100cm) / 9.81) * 2.75 * 1s);
+
+		@media (prefers-reduced-motion: no-preference) {
+			transition-property: translate;
+			transition-duration: var(--bounce-duration);
+			transition-timing-function: var(--bounce-easing);
+		}
+	}
+}
+
+/* ==========================================================================
+   RESET
+   ========================================================================== */
+
+@layer reset {
+	html,
+	body,
+	header,
+	main,
+	footer,
+	aside,
+	section,
+	article,
+	figure,
+	figcaption,
+	details,
+	summary,
+	div,
+	dl,
+	dt,
+	dd,
+	pre,
+	label,
+	button,
+	input,
+	output,
+	span,
+	p,
+	h1,
+	h2,
+	h3 {
+		box-sizing: border-box;
+	}
+
+	html,
+	body {
+		margin: 0;
+		padding: 0;
+	}
+
+	figure {
+		margin: 0;
+	}
+}
+
+/* ==========================================================================
+   BASE & DESIGN TOKENS
+   ========================================================================== */
+
+@layer base {
+	:root {
+		color-scheme: light dark;
+
+		--bg-light: #f8fafc;
+		--bg-dark: #0f172a;
+		--surface-light: #ffffff;
+		--surface-dark: #1e293b;
+		--surface-subtle-light: #f1f5f9;
+		--surface-subtle-dark: #0b1220;
+		--text-main-light: #0f172a;
+		--text-main-dark: #f8fafc;
+		--text-muted-light: #475569;
+		--text-muted-dark: #94a3b8;
+		--border-light: #cbd5e1;
+		--border-dark: #334155;
+
+		--accent-light: #c2410c;
+		--accent-dark: #fb923c;
+		--accent-soft-light: #fff7ed;
+		--accent-soft-dark: #431407;
+		--accent-on-soft-light: #9a3412;
+		--accent-on-soft-dark: #ffedd5;
+		--accent-fg-light: #ffffff;
+		--accent-fg-dark: #0f172a;
+
+		--ref-light: #4338ca;
+		--ref-dark: #818cf8;
+		--ref-soft-light: #eef2ff;
+		--ref-soft-dark: #1e1b4b;
+		--ref-on-soft-light: #3730a3;
+		--ref-on-soft-dark: #e0e7ff;
+
+		--warn-bg-light: #fefce8;
+		--warn-bg-dark: #422006;
+		--warn-border-light: #eab308;
+		--warn-border-dark: #ca8a04;
+		--warn-text-light: #713f12;
+		--warn-text-dark: #fef08a;
+
+		/* Syntax highlighting tokens (GitHub Primer light/dark) */
+		--syntax-comment-light: #6e7781;
+		--syntax-comment-dark: #8b949e;
+		--syntax-keyword-light: #cf222e;
+		--syntax-keyword-dark: #ff7b72;
+		--syntax-operator-light: #24292f;
+		--syntax-operator-dark: #c9d1d9;
+		--syntax-string-light: #0a3069;
+		--syntax-string-dark: #a5d6ff;
+		--syntax-constant-light: #0550ae;
+		--syntax-constant-dark: #79c0ff;
+		--syntax-function-light: #8250df;
+		--syntax-function-dark: #d2a8ff;
+		--syntax-type-light: #8250df;
+		--syntax-type-dark: #d2a8ff;
+		--syntax-variable-light: #953800;
+		--syntax-variable-dark: #ffa657;
+		--syntax-property-light: #0550ae;
+		--syntax-property-dark: #79c0ff;
+		--syntax-tag-light: #116329;
+		--syntax-tag-dark: #7ee787;
+		--syntax-selector-light: #8250df;
+		--syntax-selector-dark: #d2a8ff;
+
+		/* Fallback for browsers without light-dark() */
+		--bg-color: var(--bg-light);
+		--surface-color: var(--surface-light);
+		--surface-subtle: var(--surface-subtle-light);
+		--text-main: var(--text-main-light);
+		--text-muted: var(--text-muted-light);
+		--border-color: var(--border-light);
+		--accent-color: var(--accent-light);
+		--accent-soft: var(--accent-soft-light);
+		--accent-on-soft: var(--accent-on-soft-light);
+		--accent-fg: var(--accent-fg-light);
+		--ref-color: var(--ref-light);
+		--ref-soft: var(--ref-soft-light);
+		--ref-on-soft: var(--ref-on-soft-light);
+		--warn-bg: var(--warn-bg-light);
+		--warn-border: var(--warn-border-light);
+		--warn-text: var(--warn-text-light);
+
+		--syntax-comment: var(--syntax-comment-light);
+		--syntax-keyword: var(--syntax-keyword-light);
+		--syntax-operator: var(--syntax-operator-light);
+		--syntax-string: var(--syntax-string-light);
+		--syntax-constant: var(--syntax-constant-light);
+		--syntax-function: var(--syntax-function-light);
+		--syntax-type: var(--syntax-type-light);
+		--syntax-variable: var(--syntax-variable-light);
+		--syntax-property: var(--syntax-property-light);
+		--syntax-tag: var(--syntax-tag-light);
+		--syntax-selector: var(--syntax-selector-light);
+
+		@media (prefers-color-scheme: dark) {
+			--bg-color: var(--bg-dark);
+			--surface-color: var(--surface-dark);
+			--surface-subtle: var(--surface-subtle-dark);
+			--text-main: var(--text-main-dark);
+			--text-muted: var(--text-muted-dark);
+			--border-color: var(--border-dark);
+			--accent-color: var(--accent-dark);
+			--accent-soft: var(--accent-soft-dark);
+			--accent-on-soft: var(--accent-on-soft-dark);
+			--accent-fg: var(--accent-fg-dark);
+			--ref-color: var(--ref-dark);
+			--ref-soft: var(--ref-soft-dark);
+			--ref-on-soft: var(--ref-on-soft-dark);
+			--warn-bg: var(--warn-bg-dark);
+			--warn-border: var(--warn-border-dark);
+			--warn-text: var(--warn-text-dark);
+
+			--syntax-comment: var(--syntax-comment-dark);
+			--syntax-keyword: var(--syntax-keyword-dark);
+			--syntax-operator: var(--syntax-operator-dark);
+			--syntax-string: var(--syntax-string-dark);
+			--syntax-constant: var(--syntax-constant-dark);
+			--syntax-function: var(--syntax-function-dark);
+			--syntax-type: var(--syntax-type-dark);
+			--syntax-variable: var(--syntax-variable-dark);
+			--syntax-property: var(--syntax-property-dark);
+			--syntax-tag: var(--syntax-tag-dark);
+			--syntax-selector: var(--syntax-selector-dark);
+		}
+
+		@supports (color: light-dark(white, black)) {
+			--bg-color: light-dark(var(--bg-light), var(--bg-dark));
+			--surface-color: light-dark(var(--surface-light), var(--surface-dark));
+			--surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+			--text-main: light-dark(var(--text-main-light), var(--text-main-dark));
+			--text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+			--border-color: light-dark(var(--border-light), var(--border-dark));
+			--accent-color: light-dark(var(--accent-light), var(--accent-dark));
+			--accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+			--accent-on-soft: light-dark(var(--accent-on-soft-light), var(--accent-on-soft-dark));
+			--accent-fg: light-dark(var(--accent-fg-light), var(--accent-fg-dark));
+			--ref-color: light-dark(var(--ref-light), var(--ref-dark));
+			--ref-soft: light-dark(var(--ref-soft-light), var(--ref-soft-dark));
+			--ref-on-soft: light-dark(var(--ref-on-soft-light), var(--ref-on-soft-dark));
+			--warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+			--warn-border: light-dark(var(--warn-border-light), var(--warn-border-dark));
+			--warn-text: light-dark(var(--warn-text-light), var(--warn-text-dark));
+
+			--syntax-comment: light-dark(var(--syntax-comment-light), var(--syntax-comment-dark));
+			--syntax-keyword: light-dark(var(--syntax-keyword-light), var(--syntax-keyword-dark));
+			--syntax-operator: light-dark(var(--syntax-operator-light), var(--syntax-operator-dark));
+			--syntax-string: light-dark(var(--syntax-string-light), var(--syntax-string-dark));
+			--syntax-constant: light-dark(var(--syntax-constant-light), var(--syntax-constant-dark));
+			--syntax-function: light-dark(var(--syntax-function-light), var(--syntax-function-dark));
+			--syntax-type: light-dark(var(--syntax-type-light), var(--syntax-type-dark));
+			--syntax-variable: light-dark(var(--syntax-variable-light), var(--syntax-variable-dark));
+			--syntax-property: light-dark(var(--syntax-property-light), var(--syntax-property-dark));
+			--syntax-tag: light-dark(var(--syntax-tag-light), var(--syntax-tag-dark));
+			--syntax-selector: light-dark(var(--syntax-selector-light), var(--syntax-selector-dark));
+		}
+
+		--font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+		--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		--radius-lg: 1.15rem;
+		--radius-md: 0.75rem;
+		--radius-sm: 0.5rem;
+		--shadow-card: 0 4px 20px -4px rgb(0 0 0 / 0.08);
+	}
+
+	html {
+		font-family: var(--font-sans);
+		line-height: 1.55;
+		color: var(--text-main);
+		background-color: var(--bg-color);
+		accent-color: var(--accent-color);
+	}
+
+	body {
+		min-block-size: 100svh;
+		display: flex;
+		flex-direction: column;
+	}
+
+	a {
+		color: var(--accent-color);
+		text-underline-offset: 0.2em;
+
+		&:focus-visible {
+			outline: 2px solid var(--accent-color);
+			outline-offset: 2px;
+			border-radius: 0.2rem;
+		}
+	}
+
+	code {
+		font-family: var(--font-mono);
+		font-size: 0.87em;
+		padding: 0.1em 0.35em;
+		border-radius: 0.3rem;
+		background-color: var(--surface-subtle);
+		border: 1px solid color-mix(in oklab, var(--border-color) 65%, transparent);
+	}
+
+	kbd {
+		font-family: var(--font-mono);
+		font-size: 0.82em;
+		padding: 0.08em 0.35em;
+		border-radius: 0.3rem;
+		background-color: var(--surface-color);
+		border: 1px solid var(--border-color);
+		box-shadow: inset 0 -1px 0 var(--border-color);
+	}
+
+	pre code {
+		padding: 0;
+		border: 0;
+		background: transparent;
+		font-size: 0.82rem;
+		line-height: 1.55;
+	}
+}
+
+/* ==========================================================================
+   LAYOUT
+   ========================================================================== */
+
+@layer layout {
+	.page-header {
+		padding-block: 2.25rem 1.25rem;
+	}
+
+	.header-inner,
+	.page-main,
+	.page-footer {
+		inline-size: min(64rem, 100%);
+		margin-inline: auto;
+		padding-inline: 1.25rem;
+	}
+
+	.page-main {
+		flex: 1;
+		padding-block: 0 2.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	.page-footer {
+		padding-block: 1.25rem 2rem;
+		font-size: 0.85rem;
+		color: var(--text-muted);
+		text-align: center;
+
+		p {
+			margin: 0;
+		}
+	}
+}
+
+/* ==========================================================================
+   COMPONENTS
+   ========================================================================== */
+
+@layer components {
+	.page-header h1 {
+		margin: 0 0 0.55rem;
+		font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+	}
+
+	.lead {
+		margin: 0;
+		max-inline-size: 68ch;
+		font-size: 1rem;
+		color: var(--text-muted);
+	}
+
+	/* Feature detection warning box: visible by default, hidden when @mixin is supported */
+	.warning {
+		display: block;
+		padding: 1rem 1.25rem;
+		border-radius: var(--radius-md);
+		corner-shape: squircle;
+		border: 1px solid var(--warn-border);
+		background-color: var(--warn-bg);
+		color: var(--warn-text);
+		font-size: 0.94rem;
+
+		p {
+			margin: 0;
+
+			&::before {
+				content: "⚠️ ";
+			}
+		}
+
+		code {
+			background-color: color-mix(in oklab, var(--warn-border) 18%, transparent);
+			border-color: color-mix(in oklab, var(--warn-border) 45%, transparent);
+			color: inherit;
+		}
+	}
+
+	@supports at-rule(@mixin) {
+		.warning[data-reason="css-mixins"] {
+			display: none;
+		}
+	}
+
+	.demo-card {
+		background-color: var(--surface-color);
+		border: 1px solid var(--border-color);
+		border-radius: var(--radius-lg);
+		corner-shape: squircle;
+		padding: 1.4rem 1.5rem 1.6rem;
+		box-shadow: var(--shadow-card);
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+
+	.card-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: start;
+		justify-content: space-between;
+		gap: 0.85rem 1.25rem;
+		padding-block-end: 1rem;
+		border-block-end: 1px solid color-mix(in oklab, var(--border-color) 65%, transparent);
+
+		h2 {
+			margin: 0 0 0.25rem;
+			font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+			line-height: 1.25;
+		}
+
+		p {
+			margin: 0;
+			max-inline-size: 62ch;
+			font-size: 0.92rem;
+			color: var(--text-muted);
+		}
+	}
+
+	.header-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.55rem;
+	}
+
+	.btn-primary {
+		min-block-size: 2.35rem;
+		padding: 0.45rem 1rem;
+		border-radius: var(--radius-sm);
+		corner-shape: squircle;
+		border: 1px solid transparent;
+		background-color: var(--accent-color);
+		color: var(--accent-fg);
+		font: inherit;
+		font-size: 0.88rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: opacity 0.15s ease, scale 0.12s ease;
+
+		&:hover {
+			opacity: 0.92;
+		}
+
+		&:active {
+			scale: 0.97;
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--accent-color);
+			outline-offset: 2px;
+		}
+	}
+
+	.toggle-chip {
+		min-block-size: 2.35rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.4rem 0.8rem;
+		border-radius: var(--radius-sm);
+		corner-shape: squircle;
+		border: 1px solid var(--border-color);
+		background-color: var(--surface-subtle);
+		font-size: 0.86rem;
+		font-weight: 500;
+		cursor: pointer;
+		user-select: none;
+		transition: border-color 0.15s ease, background-color 0.15s ease;
+
+		input {
+			margin: 0;
+			inline-size: 1rem;
+			block-size: 1rem;
+		}
+
+		&:hover {
+			border-color: var(--accent-color);
+		}
+
+		&:has(:checked) {
+			border-color: var(--accent-color);
+			background-color: var(--accent-soft);
+			color: var(--accent-on-soft);
+		}
+
+		&:has(:focus-visible) {
+			outline: 2px solid var(--accent-color);
+			outline-offset: 2px;
+		}
+	}
+
+	.btn-sm {
+		min-block-size: 2rem;
+		padding: 0.32rem 0.78rem;
+		font-size: 0.82rem;
+	}
+
+	.toggle-chip--sm {
+		min-block-size: 2rem;
+		padding: 0.28rem 0.65rem;
+		font-size: 0.82rem;
+	}
+
+	.presets-bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+	}
+
+	.presets-label {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--text-muted);
+		margin-inline-end: 0.2rem;
+	}
+
+	.preset-btn {
+		min-block-size: 2rem;
+		padding: 0.3rem 0.7rem;
+		border-radius: 999px;
+		border: 1px solid var(--border-color);
+		background-color: var(--surface-subtle);
+		color: var(--text-main);
+		font: inherit;
+		font-size: 0.8rem;
+		font-weight: 500;
+		cursor: pointer;
+		transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+
+		&:hover {
+			border-color: var(--accent-color);
+		}
+
+		&[aria-pressed="true"] {
+			border-color: var(--accent-color);
+			background-color: var(--accent-soft);
+			color: var(--accent-on-soft);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--accent-color);
+			outline-offset: 2px;
+		}
+	}
+
+	/* Playground Grid */
+	.playground-grid {
+		display: grid;
+		grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr);
+		gap: 1.5rem;
+		align-items: start;
+
+		@media (width < 48rem) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.controls-panel {
+		display: flex;
+		flex-direction: column;
+		gap: 0.95rem;
+		padding: 1rem 1.1rem;
+		border-radius: var(--radius-md);
+		corner-shape: squircle;
+		background-color: var(--surface-subtle);
+		border: 1px solid color-mix(in oklab, var(--border-color) 75%, transparent);
+	}
+
+	.control-row {
+		display: flex;
+		flex-direction: column;
+		gap: 0.3rem;
+
+		input[type="range"] {
+			inline-size: 100%;
+			margin: 0;
+			cursor: pointer;
+		}
+	}
+
+	.control-meta {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+		font-size: 0.85rem;
+
+		.unit {
+			font-size: 0.76rem;
+			color: var(--text-muted);
+		}
+
+		output {
+			font-family: var(--font-mono);
+			font-size: 0.84rem;
+			font-weight: 600;
+			font-variant-numeric: tabular-nums;
+			color: var(--accent-color);
+		}
+	}
+
+	.computed-stats {
+		margin: 0.35rem 0 0;
+		padding-block-start: 0.85rem;
+		border-block-start: 1px solid color-mix(in oklab, var(--border-color) 70%, transparent);
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.65rem;
+	}
+
+	.stat {
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
+
+		dt {
+			font-size: 0.72rem;
+			color: var(--text-muted);
+		}
+
+		dd {
+			margin: 0;
+			font-family: var(--font-mono);
+			font-size: 0.8rem;
+			font-weight: 600;
+			font-variant-numeric: tabular-nums;
+			overflow-wrap: anywhere;
+		}
+	}
+
+	/* Preview Stage */
+	.preview-panel {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		min-inline-size: 0;
+	}
+
+	.stage-box {
+		padding: 0.9rem 1rem 1rem;
+		border-radius: var(--radius-md);
+		corner-shape: squircle;
+		background-color: var(--surface-subtle);
+		border: 1px solid color-mix(in oklab, var(--border-color) 75%, transparent);
+		display: flex;
+		flex-direction: column;
+		gap: 0.65rem;
+	}
+
+	.stage-row--drop {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+
+		@media (width < 34rem) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.stage-label {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.25rem 0.6rem;
+		font-size: 0.82rem;
+		font-weight: 600;
+	}
+
+	.stage-hint {
+		font-size: 0.74rem;
+		font-weight: 400;
+		color: var(--text-muted);
+	}
+
+	/* Vertical Drop Well (ball sits at real CSS --height above the floor!) */
+	.drop-well {
+		--ball-size: 2.25rem;
+		--max-drop: 240px;
+		position: relative;
+		block-size: calc(var(--max-drop) + var(--ball-size) + 1.6rem);
+		padding: 0.75rem;
+		border-radius: var(--radius-sm);
+		background-color: var(--surface-color);
+		box-shadow: inset 0 0 0 1px var(--border-color);
+		display: flex;
+		justify-content: center;
+		align-items: flex-end;
+		cursor: pointer;
+	}
+
+	.drop-height-line {
+		position: absolute;
+		inset-inline: 0.6rem;
+		inset-block-end: calc(0.75rem + var(--height));
+		block-size: 0;
+		border-block-start: 1px dashed color-mix(in oklab, var(--accent-color) 45%, transparent);
+		pointer-events: none;
+	}
+
+	.drop-ceiling-label,
+	.drop-floor-label {
+		position: absolute;
+		inset-inline-start: 0.6rem;
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		color: var(--text-muted);
+		pointer-events: none;
+	}
+
+	.drop-ceiling-label {
+		inset-block-end: calc(0.9rem + var(--height));
+	}
+
+	.drop-floor-label {
+		inset-block-end: 0.25rem;
+	}
+
+	.drop-floor {
+		position: absolute;
+		inset-inline: 0.6rem;
+		inset-block-end: 0.72rem;
+		block-size: 0;
+		border-block-end: 2px solid color-mix(in oklab, var(--border-color) 90%, transparent);
+		pointer-events: none;
+	}
+
+	.bounce-ball {
+		position: relative;
+		z-index: 1;
+		inline-size: var(--ball-size);
+		block-size: var(--ball-size);
+		border-radius: 999px;
+		background: radial-gradient(circle at 32% 28%, color-mix(in oklab, var(--accent-color) 45%, white), var(--accent-color) 65%, color-mix(in oklab, var(--accent-color) 70%, #7c2d12));
+		box-shadow: 0 4px 12px color-mix(in oklab, var(--accent-color) 38%, transparent);
+		translate: 0 calc(-1 * var(--height));
+
+		@media (prefers-reduced-motion: no-preference) {
+			/* Fallback for browsers without @mixin */
+			transition: translate 0.4s ease-out;
+		}
+	}
+
+	.bounce-block {
+		position: relative;
+		z-index: 1;
+		inline-size: var(--ball-size);
+		block-size: var(--ball-size);
+		border-radius: 0.75rem;
+		corner-shape: squircle;
+		background: linear-gradient(135deg, var(--accent-color), color-mix(in oklab, var(--accent-color) 65%, #f59e0b));
+		box-shadow: 0 4px 12px color-mix(in oklab, var(--accent-color) 35%, transparent);
+		translate: 0 calc(-1 * var(--height));
+
+		@media (prefers-reduced-motion: no-preference) {
+			/* Fallback for browsers without @mixin */
+			animation-duration: 0.4s;
+			animation-timing-function: ease-out;
+		}
+	}
+
+	/* SVG Trajectory Graph */
+	.curve-svg {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		max-block-size: 9.5rem;
+		overflow: visible;
+	}
+
+	.curve-ceiling {
+		stroke: color-mix(in oklab, var(--text-muted) 40%, transparent);
+		stroke-width: 1;
+		stroke-dasharray: 4 4;
+	}
+
+	.curve-floor {
+		stroke: color-mix(in oklab, var(--border-color) 95%, transparent);
+		stroke-width: 1.5;
+	}
+
+	.curve-axis-label {
+		fill: var(--text-muted);
+		font-family: var(--font-mono);
+		font-size: 9.5px;
+	}
+
+	.curve-area {
+		fill: color-mix(in oklab, var(--accent-color) 14%, transparent);
+	}
+
+	.curve-path {
+		fill: none;
+		stroke: var(--accent-color);
+		stroke-width: 2.25;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	/* Details & Code Blocks */
+	.computed-output {
+		border-radius: var(--radius-md);
+		border: 1px solid color-mix(in oklab, var(--border-color) 75%, transparent);
+		background-color: var(--surface-subtle);
+		padding: 0.65rem 0.9rem;
+
+		summary {
+			cursor: pointer;
+			font-size: 0.84rem;
+			font-weight: 600;
+			user-select: none;
+
+			&:focus-visible {
+				outline: 2px solid var(--accent-color);
+				outline-offset: 2px;
+				border-radius: 0.25rem;
+			}
+		}
+
+		&[open] summary {
+			margin-block-end: 0.7rem;
+		}
+	}
+
+	.code-columns {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+		gap: 1rem;
+
+		@media (width < 52rem) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.code-figure {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		min-inline-size: 0;
+
+		figcaption {
+			font-size: 0.82rem;
+			font-weight: 600;
+			color: var(--text-muted);
+		}
+	}
+
+	.code-block {
+		margin: 0;
+		padding: 0.9rem 1rem;
+		border-radius: var(--radius-sm);
+		background-color: var(--surface-subtle);
+		border: 1px solid color-mix(in oklab, var(--border-color) 75%, transparent);
+		overflow-x: auto;
+		max-block-size: 28rem;
+
+		&:focus-visible {
+			outline: 2px solid var(--accent-color);
+			outline-offset: 2px;
+		}
+	}
+
+	/* MicroLighter CSS Custom Highlight API theme mappings */
+	::highlight(comment),
+	::highlight(quote) {
+		color: var(--syntax-comment);
+	}
+
+	::highlight(keyword),
+	::highlight(storage),
+	::highlight(at-rule),
+	::highlight(doctype),
+	::highlight(important),
+	::highlight(section) {
+		color: var(--syntax-keyword);
+	}
+
+	::highlight(operator),
+	::highlight(punctuation) {
+		color: var(--syntax-operator);
+	}
+
+	::highlight(string),
+	::highlight(regexp),
+	::highlight(attribute-value),
+	::highlight(link),
+	::highlight(raw) {
+		color: var(--syntax-string);
+	}
+
+	::highlight(numeric),
+	::highlight(boolean),
+	::highlight(constant),
+	::highlight(symbol),
+	::highlight(character-entity),
+	::highlight(anchor),
+	::highlight(entity) {
+		color: var(--syntax-constant);
+	}
+
+	::highlight(function),
+	::highlight(decorator),
+	::highlight(animation) {
+		color: var(--syntax-function);
+	}
+
+	::highlight(type),
+	::highlight(support) {
+		color: var(--syntax-type);
+	}
+
+	::highlight(variable),
+	::highlight(interpolation) {
+		color: var(--syntax-variable);
+	}
+
+	::highlight(property),
+	::highlight(key),
+	::highlight(attribute-name) {
+		color: var(--syntax-property);
+	}
+
+	::highlight(tag) {
+		color: var(--syntax-tag);
+	}
+
+	::highlight(selector) {
+		color: var(--syntax-selector);
+	}
+
+	/* Visually hidden input for custom switch (focus ring is drawn on .bounce-switch-track) */
+	.switch-input {
+		position: absolute;
+		clip-path: inset(50%);
+		overflow: hidden;
+		inline-size: 1px;
+		block-size: 1px;
+		margin: -1px;
+		padding: 0;
+		border: 0;
+		white-space: nowrap;
+	}
+
+	/* Dedicated Transition & Animation Examples */
+	.examples-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+
+		@media (width < 52rem) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.example-panel {
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+		padding: 1.1rem 1.15rem;
+		border-radius: var(--radius-md);
+		corner-shape: squircle;
+		background-color: var(--surface-subtle);
+		border: 1px solid color-mix(in oklab, var(--border-color) 75%, transparent);
+		min-inline-size: 0;
+	}
+
+	.example-panel-header {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+
+		p {
+			margin: 0;
+			font-size: 0.84rem;
+			color: var(--text-muted);
+		}
+	}
+
+	.example-panel-title-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.4rem 0.75rem;
+
+		h3 {
+			margin: 0;
+			font-size: 0.98rem;
+			line-height: 1.3;
+		}
+	}
+
+	.example-stage {
+		flex: 1;
+		min-block-size: 9.25rem;
+		padding: 1.25rem 1rem;
+		border-radius: var(--radius-sm);
+		background-color: var(--surface-color);
+		border: 1px solid color-mix(in oklab, var(--border-color) 70%, transparent);
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+	}
+
+	.example-stage--toast {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 1rem;
+	}
+
+	.example-stage-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+	}
+
+	/* Bounce Toggle Switch (--bounce-transition example) */
+	.bounce-switch {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.85rem;
+		padding: 0.45rem 0.75rem;
+		border-radius: 999px;
+		cursor: pointer;
+		user-select: none;
+
+		&:has(:focus-visible) .bounce-switch-track {
+			outline: 2px solid var(--accent-color);
+			outline-offset: 3px;
+		}
+	}
+
+	.bounce-switch-track {
+		position: relative;
+		inline-size: 4.85rem;
+		block-size: 2.5rem;
+		padding: 0.25rem;
+		border-radius: 999px;
+		background-color: var(--surface-subtle);
+		box-shadow: inset 0 0 0 1px var(--border-color);
+		display: flex;
+		align-items: center;
+		transition: background-color 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.bounce-switch:has(:checked) .bounce-switch-track {
+		background-color: var(--accent-soft);
+		box-shadow: inset 0 0 0 1px var(--accent-color);
+	}
+
+	.bounce-switch-thumb {
+		inline-size: 2rem;
+		block-size: 2rem;
+		border-radius: 999px;
+		background: linear-gradient(135deg, var(--accent-color), color-mix(in oklab, var(--accent-color) 65%, #f59e0b));
+		box-shadow: 0 2px 8px color-mix(in oklab, var(--accent-color) 40%, transparent);
+		translate: 0 0;
+
+		@media (prefers-reduced-motion: no-preference) {
+			/* Fallback for browsers without @mixin */
+			transition: translate 0.6s ease-out;
+		}
+	}
+
+	.bounce-switch:has(:checked) .bounce-switch-thumb {
+		translate: 2.35rem 0;
+	}
+
+	.bounce-switch-text {
+		font-size: 0.92rem;
+		font-weight: 600;
+	}
+
+	/* Drop-in Toast (--bounce-animation example) */
+	.example-toast {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.7rem;
+		padding: 0.65rem 1rem 0.65rem 0.75rem;
+		border-radius: var(--radius-md);
+		corner-shape: squircle;
+		background-color: var(--surface-subtle);
+		border: 1px solid color-mix(in oklab, var(--accent-color) 35%, var(--border-color));
+		box-shadow: 0 6px 18px -6px color-mix(in oklab, var(--accent-color) 25%, transparent);
+		translate: 0 0;
+
+		strong {
+			display: block;
+			font-size: 0.86rem;
+			line-height: 1.25;
+		}
+
+		div > span {
+			font-size: 0.76rem;
+			color: var(--text-muted);
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			/* Fallback for browsers without @mixin */
+			animation-duration: 0.7s;
+			animation-timing-function: ease-out;
+		}
+	}
+
+	.example-toast-icon {
+		inline-size: 1.85rem;
+		block-size: 1.85rem;
+		flex-shrink: 0;
+		border-radius: 999px;
+		background-color: var(--accent-color);
+		color: var(--accent-fg);
+		display: grid;
+		place-items: center;
+		font-size: 0.9rem;
+		font-weight: 700;
+	}
+
+	.code-block--compact {
+		padding: 0.75rem 0.85rem;
+		background-color: var(--surface-color);
+
+		code {
+			font-size: 0.78rem;
+		}
+	}
+
+	/* Comparison Section */
+	.compare-tracks {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.compare-row {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+
+	.compare-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.35rem 0.75rem;
+	}
+
+	.compare-title {
+		font-size: 0.88rem;
+		font-weight: 600;
+	}
+
+	.compare-badge {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 600;
+		padding: 0.15rem 0.55rem;
+		border-radius: 999px;
+	}
+
+	.compare-badge--mixin {
+		background-color: var(--accent-soft);
+		color: var(--accent-on-soft);
+	}
+
+	.compare-badge--ref {
+		background-color: var(--ref-soft);
+		color: var(--ref-on-soft);
+	}
+
+	.bounce-track {
+		--puck-size: 2.5rem;
+		--rail-pad: 0.35rem;
+		position: relative;
+		inline-size: 100%;
+		padding: var(--rail-pad);
+		border-radius: 999px;
+		background-color: var(--surface-subtle);
+		box-shadow: inset 0 0 0 1px var(--border-color);
+		container-type: inline-size;
+		cursor: pointer;
+	}
+
+	.bounce-puck {
+		inline-size: var(--puck-size);
+		block-size: var(--puck-size);
+		border-radius: 999px;
+		background: linear-gradient(135deg, var(--accent-color), color-mix(in oklab, var(--accent-color) 65%, #f59e0b));
+		box-shadow: 0 2px 8px color-mix(in oklab, var(--accent-color) 40%, transparent);
+		translate: 0 0;
+
+		@media (prefers-reduced-motion: no-preference) {
+			/* Fallback for browsers without @mixin */
+			transition: translate 0.7s ease-out;
+		}
+	}
+
+	.bounce-puck--ref {
+		background: linear-gradient(135deg, var(--ref-color), color-mix(in oklab, var(--ref-color) 65%, #06b6d4));
+		box-shadow: 0 2px 8px color-mix(in oklab, var(--ref-color) 40%, transparent);
+	}
+
+	.footnote {
+		margin: 0;
+		font-size: 0.85rem;
+		color: var(--text-muted);
+	}
+
+	@keyframes bounce-drop-down {
+		from {
+			translate: 0 calc(-1 * var(--height));
+		}
+		to {
+			translate: 0 0;
+		}
+	}
+
+	@keyframes bounce-slide {
+		from {
+			translate: 0 0;
+		}
+		to {
+			translate: calc(100cqi - var(--puck-size) - 2 * var(--rail-pad)) 0;
+		}
+	}
+
+	@keyframes bounce-drop-in {
+		from {
+			translate: 0 -4rem;
+		}
+		to {
+			translate: 0 0;
+		}
+	}
+}
+
+/* ==========================================================================
+   OVERRIDES (Active States & Loop Mode)
+   ========================================================================== */
+
+@layer overrides {
+	.playground-grid.is-resetting .bounce-ball,
+	.compare-tracks.is-resetting .bounce-puck {
+		transition: none !important;
+	}
+
+	.playground-grid.is-dropped .bounce-ball {
+		translate: 0 0;
+	}
+
+	.playground-grid.is-dropped .bounce-block {
+		translate: 0 0;
+
+		@media (prefers-reduced-motion: no-preference) {
+			animation-name: bounce-drop-down;
+			animation-fill-mode: both;
+		}
+	}
+
+	.compare-tracks.is-dropped .bounce-puck {
+		translate: calc(100cqi - var(--puck-size) - 2 * var(--rail-pad)) 0;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		:root:has(#loop-playground:checked) .playground-grid .bounce-ball {
+			animation-name: bounce-drop-down;
+			animation-iteration-count: infinite;
+			@apply --bounce-animation(var(--height), var(--gravity), var(--bounciness));
+		}
+
+		:root:has(#loop-playground:checked) .playground-grid .bounce-block {
+			animation-name: bounce-drop-down;
+			animation-iteration-count: infinite;
+			animation-fill-mode: none;
+		}
+
+		:root:has(#loop-compare:checked) .compare-tracks .compare-puck--mixin {
+			animation-name: bounce-slide;
+			animation-iteration-count: infinite;
+			@apply --bounce-animation(var(--_travel), 9.81, 0.5);
+		}
+
+		:root:has(#loop-compare:checked) .compare-tracks .compare-puck--ref {
+			animation-name: bounce-slide;
+			animation-duration: var(--bounce-duration);
+			animation-timing-function: var(--bounce-easing);
+			animation-iteration-count: infinite;
+		}
+
+		.example-toast.is-playing {
+			animation-name: bounce-drop-in;
+			animation-fill-mode: both;
+		}
+
+		:root:has(#loop-example-anim:checked) .example-toast {
+			animation-name: bounce-drop-in;
+			animation-iteration-count: infinite;
+		}
+	}
+}

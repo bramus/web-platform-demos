@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="color-scheme" content="light dark">
+	<title>CSS Mixins: --bounce()</title>
+	<meta name="description" content="Experimental CSS @mixin --bounce(), --bounce-transition(), and --bounce-animation() using @private variables, real CSS <length> drop height (100cm = 1m), and automatically derived bounce counts in pure CSS.">
+	<link rel="stylesheet" href="./styles.css">
+	<script type="module" src="./scripts.js"></script>
+</head>
+<body>
+	<header class="page-header">
+		<div class="header-inner">
+			<h1>CSS <code>@mixin --bounce()</code></h1>
+			<p class="lead">
+				A native CSS mixin that takes just three inputs — a real CSS <code>&lt;length&gt;</code>
+				drop <code>--height</code> (converted to meters via <code>calc(var(--height) / 100cm)</code>),
+				<code>--gravity</code>, and <code>--bounciness</code> (restitution <code>e</code>) — derives
+				the bounce count and free-fall kinematics inside <code>@private</code> local variables, and
+				emits both <code>--bounce-duration</code> and an impact-aligned <code>linear()</code>
+				<code>--bounce-easing</code> curve, plus <code>--bounce-transition()</code> and
+				<code>--bounce-animation()</code> wrappers.
+			</p>
+		</div>
+	</header>
+
+	<main class="page-main">
+		<!-- Feature-detected in pure CSS via @supports at-rule(@mixin) -->
+		<aside class="warning" data-reason="css-mixins" aria-label="Browser support notice">
+			<p>
+				<strong>Your browser does not support experimental CSS Mixins (<code>@mixin</code>).</strong>
+				To try this demo, open it in <strong>Google Chrome Canary</strong> with
+				<strong>Experimental Web Platform Features</strong> enabled
+				(<code>chrome://flags/#enable-experimental-web-platform-features</code>).
+			</p>
+		</aside>
+
+		<!-- ================================================================
+		     SECTION 1: INTERACTIVE --bounce() PLAYGROUND
+		     ================================================================ -->
+		<section class="demo-card" aria-labelledby="playground-heading">
+			<header class="card-header">
+				<div>
+					<h2 id="playground-heading">Interactive <code>@apply --bounce()</code> playground</h2>
+					<p>
+						Sliders only update three CSS custom properties. Chrome’s CSS engine derives the
+						number of visible bounces (stopping once rebound height drops below <code>1px</code>),
+						<code>--bounce-duration</code>, and every stop of <code>--bounce-easing</code> —
+						zero JavaScript physics math.
+					</p>
+				</div>
+
+				<div class="header-actions">
+					<button type="button" class="btn-primary" id="trigger-playground">Drop ball</button>
+					<label class="toggle-chip">
+						<input type="checkbox" id="loop-playground">
+						<span>Loop</span>
+					</label>
+				</div>
+			</header>
+
+			<div class="presets-bar" role="group" aria-label="Bounce presets">
+				<span class="presets-label">Presets:</span>
+				<button type="button" class="preset-btn" data-preset="penner" aria-pressed="true">Penner (default)</button>
+				<button type="button" class="preset-btn" data-preset="rubber" aria-pressed="false">Rubber ball</button>
+				<button type="button" class="preset-btn" data-preset="bowling" aria-pressed="false">Bowling ball</button>
+				<button type="button" class="preset-btn" data-preset="clay" aria-pressed="false">Wet clay</button>
+				<button type="button" class="preset-btn" data-preset="moon" aria-pressed="false">Moon</button>
+				<button type="button" class="preset-btn" data-preset="jupiter" aria-pressed="false">Jupiter</button>
+			</div>
+
+			<div class="playground-grid" id="playground" style="--height: 240px; --gravity: 9.81; --bounciness: 0.5;">
+				<!-- Controls -->
+				<div class="controls-panel">
+					<div class="control-row">
+						<div class="control-meta">
+							<label for="input-height"><code>--height</code> <span class="unit">(px)</span></label>
+							<output id="output-height" for="input-height">240px (6.4cm)</output>
+						</div>
+						<input type="range" id="input-height" min="40" max="240" step="10" value="240">
+					</div>
+
+					<div class="control-row">
+						<div class="control-meta">
+							<label for="input-gravity"><code>--gravity</code> <span class="unit">(m/s²)</span></label>
+							<output id="output-gravity" for="input-gravity">9.81 m/s²</output>
+						</div>
+						<input type="range" id="input-gravity" min="1" max="28" step="0.01" value="9.81">
+					</div>
+
+					<div class="control-row">
+						<div class="control-meta">
+							<label for="input-bounciness"><code>--bounciness</code> <span class="unit">(e)</span></label>
+							<output id="output-bounciness" for="input-bounciness">0.50</output>
+						</div>
+						<input type="range" id="input-bounciness" min="0" max="0.88" step="0.01" value="0.5">
+					</div>
+
+					<dl class="computed-stats" aria-label="Computed bounce values">
+						<div class="stat">
+							<dt><code>--bounce-duration</code></dt>
+							<dd id="stat-duration">—</dd>
+						</div>
+						<div class="stat">
+							<dt>Derived bounces</dt>
+							<dd id="stat-bounces">—</dd>
+						</div>
+						<div class="stat">
+							<dt>1st rebound peak</dt>
+							<dd id="stat-rebound">—</dd>
+						</div>
+						<div class="stat">
+							<dt><code>@private</code> leak check</dt>
+							<dd id="stat-private">—</dd>
+						</div>
+					</dl>
+				</div>
+
+				<!-- Live Visual Previews -->
+				<div class="preview-panel">
+					<div class="stage-row stage-row--drop">
+						<div class="stage-box">
+							<div class="stage-label">
+								<span>Drop · <code>--bounce-transition()</code></span>
+							</div>
+							<div class="drop-well" id="playground-drop-well">
+								<span class="drop-height-line" aria-hidden="true"></span>
+								<span class="drop-ceiling-label js-drop-start-label" aria-hidden="true">240px</span>
+								<div class="bounce-ball bounce-transition-demo" id="bounce-ball"></div>
+								<span class="drop-floor" aria-hidden="true"></span>
+								<span class="drop-floor-label" aria-hidden="true">floor</span>
+							</div>
+						</div>
+
+						<div class="stage-box">
+							<div class="stage-label">
+								<span>Animation · <code>--bounce-animation()</code></span>
+							</div>
+							<div class="drop-well" id="playground-anim-well">
+								<span class="drop-height-line" aria-hidden="true"></span>
+								<span class="drop-ceiling-label js-drop-start-label" aria-hidden="true">240px</span>
+								<div class="bounce-block bounce-animation-demo" id="bounce-block" aria-hidden="true"></div>
+								<span class="drop-floor" aria-hidden="true"></span>
+								<span class="drop-floor-label" aria-hidden="true">floor</span>
+							</div>
+						</div>
+					</div>
+
+					<figure class="stage-box curve-box">
+						<figcaption class="stage-label">
+							<span>CSS-computed <code>linear()</code> bounce trajectory</span>
+							<span class="stage-hint" id="curve-meta">impact-aligned CSS stops</span>
+						</figcaption>
+						<svg
+							id="curve-svg"
+							class="curve-svg"
+							viewBox="0 0 560 155"
+							role="img"
+							aria-labelledby="curve-svg-title"
+						>
+							<title id="curve-svg-title">Bounce trajectory plotted from the computed CSS --bounce-easing value</title>
+							<line class="curve-ceiling" x1="14" y1="22" x2="546" y2="22"></line>
+							<line class="curve-floor" x1="14" y1="132" x2="546" y2="132"></line>
+							<text class="curve-axis-label" x="14" y="16">Start (0.0)</text>
+							<text class="curve-axis-label" x="14" y="147">Floor (1.0)</text>
+							<path id="curve-area" class="curve-area" d=""></path>
+							<path id="curve-path" class="curve-path" d=""></path>
+						</svg>
+					</figure>
+
+					<details class="computed-output">
+						<summary>Inspect live CSSOM output for all three mixins</summary>
+						<pre class="code-block" role="region" aria-label="Live computed CSS values" tabindex="0"><code id="live-css-output" class="language-css">/* Enable CSS Mixins in Chrome Canary to inspect live computed values */</code></pre>
+					</details>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================================================================
+		     SECTION 2: DEDICATED EXAMPLES — TRANSITION & ANIMATION MIXINS
+		     ================================================================ -->
+		<section class="demo-card" aria-labelledby="examples-heading">
+			<header class="card-header">
+				<div>
+					<h2 id="examples-heading">Examples: <code>--bounce-transition()</code> &amp; <code>--bounce-animation()</code></h2>
+					<p>
+						Pass the exact CSS distance each component travels (<code>2.35rem</code> or
+						<code>4rem</code>) and the wrapper mixins derive bounce count, duration, and easing automatically.
+					</p>
+				</div>
+			</header>
+
+			<div class="examples-grid">
+				<!-- Example 1: --bounce-transition() -->
+				<article class="example-panel" aria-labelledby="ex-transition-heading">
+					<header class="example-panel-header">
+						<div class="example-panel-title-row">
+							<h3 id="ex-transition-heading">Transition · <code>--bounce-transition()</code></h3>
+							<span class="compare-badge compare-badge--mixin" id="example-transition-dur">computed by CSS</span>
+						</div>
+						<p>Pure-CSS toggle switch — click or press <kbd>Space</kbd> to feel the knob bounce across <code>2.35rem</code>.</p>
+					</header>
+
+					<div class="example-stage">
+						<label class="bounce-switch" for="example-switch">
+							<input type="checkbox" id="example-switch" role="switch" class="switch-input">
+							<span class="bounce-switch-track" aria-hidden="true">
+								<span class="bounce-switch-thumb" id="example-switch-thumb"></span>
+							</span>
+							<span class="bounce-switch-text">Bounce physics</span>
+						</label>
+					</div>
+
+					<pre class="code-block code-block--compact" role="region" aria-label="CSS for --bounce-transition example" tabindex="0"><code class="language-css">.bounce-switch-thumb {
+  transition-property: translate;
+  @apply --bounce-transition(2.35rem, 2, 0.62);
+}
+
+.bounce-switch:has(:checked) .bounce-switch-thumb {
+  translate: 2.35rem 0;
+}</code></pre>
+				</article>
+
+				<!-- Example 2: --bounce-animation() -->
+				<article class="example-panel" aria-labelledby="ex-animation-heading">
+					<header class="example-panel-header">
+						<div class="example-panel-title-row">
+							<h3 id="ex-animation-heading">Animation · <code>--bounce-animation()</code></h3>
+							<span class="compare-badge compare-badge--mixin" id="example-animation-dur">computed by CSS</span>
+						</div>
+						<p><code>@keyframes</code> drop-in badge falling <code>4rem</code> under gentle lunar gravity (<code>1.62 m/s²</code>).</p>
+					</header>
+
+					<div class="example-stage example-stage--toast">
+						<div class="example-toast" id="example-toast">
+							<span class="example-toast-icon" aria-hidden="true">↓</span>
+							<div>
+								<strong>Dropped with gravity</strong>
+								<span>Powered by <code>@apply --bounce-animation()</code></span>
+							</div>
+						</div>
+
+						<div class="example-stage-actions">
+							<button type="button" class="btn-primary btn-sm" id="replay-example-anim">Replay drop</button>
+							<label class="toggle-chip toggle-chip--sm">
+								<input type="checkbox" id="loop-example-anim">
+								<span>Loop</span>
+							</label>
+						</div>
+					</div>
+
+					<pre class="code-block code-block--compact" role="region" aria-label="CSS for --bounce-animation example" tabindex="0"><code class="language-css">.example-toast {
+  animation-name: bounce-drop-in;
+  @apply --bounce-animation(4rem, 1.62, 0.58);
+}
+
+@keyframes bounce-drop-in {
+  from { translate: 0 -4rem; }
+  to   { translate: 0 0; }
+}</code></pre>
+				</article>
+			</div>
+		</section>
+
+		<!-- ================================================================
+		     SECTION 3: SIDE-BY-SIDE COMPARISON WITH PENNER JS EASEOUTBOUNCE
+		     ================================================================ -->
+		<section class="demo-card" aria-labelledby="compare-heading">
+			<header class="card-header">
+				<div>
+					<h2 id="compare-heading">Pure CSS <code>@mixin --bounce()</code> vs. Penner’s <code>easeOutBounce</code></h2>
+					<p>
+						Both tracks travel the container’s responsive width (<code>var(--_travel)</code> via
+						<code>100cqi</code>, currently <strong id="compare-travel-label">measuring…</strong>) under
+						<code>9.81 m/s²</code> gravity and <code>0.5</code> bounciness.
+					</p>
+				</div>
+
+				<div class="header-actions">
+					<button type="button" class="btn-primary" id="trigger-compare">Drop both</button>
+					<label class="toggle-chip">
+						<input type="checkbox" id="loop-compare">
+						<span>Loop</span>
+					</label>
+				</div>
+			</header>
+
+			<div class="compare-tracks" id="compare-tracks">
+				<div class="compare-row">
+					<div class="compare-meta">
+						<span class="compare-title">Live CSS <code>@apply --bounce-transition(var(--_travel), 9.81, 0.5)</code></span>
+						<span class="compare-badge compare-badge--mixin" id="compare-mixin-dur">computed by CSS</span>
+					</div>
+					<div class="bounce-track">
+						<div class="bounce-puck compare-puck--mixin" id="compare-puck-mixin"></div>
+					</div>
+				</div>
+
+				<div class="compare-row">
+					<div class="compare-meta">
+						<span class="compare-title">Hardcoded Penner JS reference (<code>d1 = 2.75</code>, <code>n1 = 7.5625</code>)</span>
+						<span class="compare-badge compare-badge--ref" id="compare-ref-dur">computed by CSS</span>
+					</div>
+					<div class="bounce-track">
+						<div class="bounce-puck bounce-puck--ref compare-puck--ref" id="compare-puck-ref"></div>
+					</div>
+				</div>
+			</div>
+
+			<p class="footnote">
+				Both tracks hit impacts 1–3 at the exact same millisecond. Because Penner’s curve hardcodes
+				3 bounces regardless of distance, it stops early on wide tracks, whereas
+				<code>--bounce()</code> adapts to <code>100cqi</code> — adding a 4th <code>&gt;= 1px</code>
+				rebound above <code>256px</code> and matching Penner’s 3-bounce curve identically below
+				<code>256px</code>.
+			</p>
+		</section>
+
+		<!-- ================================================================
+		     SECTION 4: SOURCE CODE
+		     ================================================================ -->
+		<section class="demo-card" aria-labelledby="code-heading">
+			<header class="card-header">
+				<div>
+					<h2 id="code-heading">How <code>@mixin --bounce</code> works</h2>
+					<p>
+						All kinematics live inside <code>@private { … }</code> so nothing leaks onto the
+						element. A closed-form geometric series computes total duration and every impact
+						timestamp in a handful of CSS lines — no per-bounce variables needed.
+					</p>
+				</div>
+			</header>
+
+			<div class="code-columns">
+				<figure class="code-figure">
+					<figcaption id="usage-caption">1. Usage &amp; composed mixins</figcaption>
+					<pre class="code-block" role="region" aria-labelledby="usage-caption" tabindex="0"><code class="language-css">/* 1. Raw custom properties (real CSS &lt;length&gt;) */
+.custom {
+  @apply --bounce(240px, 9.81, 0.5);
+  /* → --bounce-duration, --bounce-easing */
+}
+
+/* 2. Responsive travel width via container query units */
+.bounce-puck {
+  --_travel: calc(100cqi - var(--puck-size) - 2 * var(--rail-pad));
+  transition-property: translate;
+  @apply --bounce-transition(var(--_travel), 9.81, 0.5);
+}
+
+/* 3. Keyframe animations matching the drop offset */
+.toast {
+  animation-name: bounce-drop-in;
+  @apply --bounce-animation(4rem, 1.62, 0.58);
+}
+
+/* Composed wrappers calling --bounce() */
+@mixin --bounce-transition(
+  --height &lt;length&gt;: 240px,
+  --gravity &lt;number&gt;: 9.81,
+  --bounciness &lt;number&gt;: 0.5
+) {
+  @apply --bounce(var(--height), var(--gravity), var(--bounciness));
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-duration: var(--bounce-duration);
+    transition-timing-function: var(--bounce-easing);
+  }
+}
+
+@mixin --bounce-animation(
+  --height &lt;length&gt;: 240px,
+  --gravity &lt;number&gt;: 9.81,
+  --bounciness &lt;number&gt;: 0.5
+) {
+  @apply --bounce(var(--height), var(--gravity), var(--bounciness));
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation-duration: var(--bounce-duration);
+    animation-timing-function: var(--bounce-easing);
+  }
+}</code></pre>
+				</figure>
+
+				<figure class="code-figure">
+					<figcaption id="mixin-caption">2. Core <code>@mixin --bounce</code> &amp; CSS <code>@function</code> helpers</figcaption>
+					<pre class="code-block" role="region" aria-labelledby="mixin-caption" tabindex="0"><code class="language-css">@function --bounce-seconds(--s &lt;number&gt;) returns &lt;time&gt; {
+  result: calc(var(--s) * 1s);
+}
+
+@function --bounce-drop-pct(--f &lt;number&gt;, --total-ratio &lt;number&gt;) returns &lt;percentage&gt; {
+  result: calc(var(--f) / var(--total-ratio) * 100%);
+}
+
+/* Parabolic arc for bounce k (f = 0 floor → 0.5 apex → 1 floor) */
+@function --bounce-y(--k &lt;number&gt;, --f &lt;number&gt;, --n &lt;number&gt;, --e &lt;number&gt;) returns &lt;number&gt; {
+  --active: clamp(0, var(--n) - var(--k) + 1, 1);
+  result: calc(1 - var(--active) * 4 * pow(var(--e), 2 * var(--k)) * var(--f) * (1 - var(--f)));
+}
+
+/* Closed-form geometric series timestamp for bounce k at fraction f */
+@function --bounce-pct(
+  --k &lt;number&gt;, --f &lt;number&gt;, --n &lt;number&gt;, --e &lt;number&gt;, --total-ratio &lt;number&gt;
+) returns &lt;percentage&gt; {
+  --active: clamp(0, var(--n) - var(--k) + 1, 1);
+  --start: calc(1 + 2 * var(--e) * (1 - pow(var(--e), min(var(--k) - 1, var(--n)))) / (1 - var(--e)));
+  --t: calc(var(--start) + var(--active) * 2 * pow(var(--e), var(--k)) * var(--f));
+  result: calc(min(var(--t), var(--total-ratio)) / var(--total-ratio) * 100%);
+}
+
+@mixin --bounce(
+  --height &lt;length&gt;: 240px,
+  --gravity &lt;number&gt;: 9.81,
+  --bounciness &lt;number&gt;: 0.5
+) {
+  @private {
+    --h: max(0.002, calc(var(--height) / 100cm));
+    --hpx: max(1, calc(var(--height) / 1px));
+    --g: max(0.1, var(--gravity));
+    --e: clamp(0.001, var(--bounciness), 0.88);
+    /* Stop once rebound apex h * e^(2k) drops below 1px */
+    --n: clamp(0, round(down, calc(log(var(--hpx)) / (-2 * log(var(--e)))), 1), 12);
+    --t0: sqrt(2 * var(--h) / var(--g));
+    --total-ratio: calc(1 + 2 * var(--e) * (1 - pow(var(--e), var(--n))) / (1 - var(--e)));
+    --duration: calc(var(--t0) * var(--total-ratio));
+  }
+
+  --bounce-duration: --bounce-seconds(var(--duration));
+  --bounce-easing: linear(
+    0 0%,
+    /* … initial drop y = f² + parabolic bounce arcs 1..12 … */
+    1 100%
+  );
+}</code></pre>
+				</figure>
+			</div>
+		</section>
+	</main>
+
+	<footer class="page-footer">
+		<p>
+			Spec:
+			<a href="https://drafts.csswg.org/css-mixins/#defining-mixins" target="_top">CSS Custom Functions and Mixins Module Level 1</a>
+			·
+			<a href="https://drafts.csswg.org/css-mixins/#private" target="_top"><code>@private</code> custom properties</a>
+			·
+			<a href="https://easings.net/#easeOutBounce" target="_top">Robert Penner’s <code>easeOutBounce</code></a>
+		</p>
+	</footer>
+</body>
+</html>

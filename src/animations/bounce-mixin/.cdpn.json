@@ -1,0 +1,53 @@
+{
+  "url": "https://codepen.io/editor/bramus/pen/01a29037-7fd9-71a3-a3b1-d46bac1e19db",
+  "pen_id": "01a29037-7fd9-71a3-a3b1-d46bac1e19db",
+  "profile": "bramus",
+  "last_synced_version_id": "01a29037-7fd9-71a4-a242-2999e65d5b35",
+  "last_synced_info_hash": "e18cb9178096069076cd63aa0789020b3e6060468b3abd2f951095278ddf8d41",
+  "editor": "V2",
+  "info": {
+    "title": "CSS Mixins: --bounce()",
+    "description": "Experimental CSS @mixin --bounce(), --bounce-transition(), and --bounce-animation() using @private variables, real CSS <length> drop height (100cm = 1m), and automatically derived bounce counts in pure CSS.",
+    "tags": [
+      "css",
+      "animations",
+      "bounce",
+      "css-mixins",
+      "linear-easing"
+    ],
+    "access": "Public",
+    "template": false
+  },
+  "files": {
+    "/.codepen/pen.config.json": {
+      "id": "01a29037-7fd9-719d-af46-14ffd5dae427",
+      "content_hash": "d90bdce8c00834cc8d49371ce9783403c3805cd95f7cf24066b7b5c56491c106",
+      "local_sha256": "d90bdce8c00834cc8d49371ce9783403c3805cd95f7cf24066b7b5c56491c106",
+      "is_binary": false
+    },
+    "/index.html": {
+      "id": "01a29037-7fd9-719e-9be0-592b41f50fd4",
+      "content_hash": "8f3ad0579016ba6ef51bdbedf4521aedecbb890fdb9734faf7544baab385ad19",
+      "local_sha256": "8f3ad0579016ba6ef51bdbedf4521aedecbb890fdb9734faf7544baab385ad19",
+      "is_binary": false
+    },
+    "/package.json": {
+      "id": "01a29037-7fd9-719f-8126-8402fdff2af2",
+      "content_hash": "6a71b5957a30a2585270e32a468f44e24b07d1713651180f3754fb323f16c3a4",
+      "local_sha256": "6a71b5957a30a2585270e32a468f44e24b07d1713651180f3754fb323f16c3a4",
+      "is_binary": false
+    },
+    "/scripts.js": {
+      "id": "01a29037-7fd9-71a0-8883-5fc3d6a84708",
+      "content_hash": "d6b8e8ab5510541a41f14c505f6dd115e3ec38be1a53fdf38d808eabf608c4aa",
+      "local_sha256": "d6b8e8ab5510541a41f14c505f6dd115e3ec38be1a53fdf38d808eabf608c4aa",
+      "is_binary": false
+    },
+    "/styles.css": {
+      "id": "01a29037-7fd9-71a1-8159-03c72347f5d0",
+      "content_hash": "5a42c7e4fa871a5ebbc6de4195e9b88cbb0a63a54c7fe10b0c06ea73eee51a7b",
+      "local_sha256": "5a42c7e4fa871a5ebbc6de4195e9b88cbb0a63a54c7fe10b0c06ea73eee51a7b",
+      "is_binary": false
+    }
+  }
+}
