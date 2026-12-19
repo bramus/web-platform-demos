@@ -1,0 +1,47 @@
+{
+  "url": "https://codepen.io/editor/bramus/pen/01a28fc2-41de-70e7-9492-78edf39326ce/c1f30d58c278c179dae1a81745c76ed9",
+  "pen_id": "01a28fc2-41de-70e7-9492-78edf39326ce",
+  "profile": "bramus",
+  "last_synced_version_id": "01a28fc2-41de-70e8-88eb-901ecd5e76f9",
+  "last_synced_info_hash": "0a49248ad3a28440318be02dd00902d577b10007aaa25ddeeef291b3fc2563bf",
+  "editor": "V2",
+  "info": {
+    "title": "CSS Mixins: --spring()",
+    "description": "An experimental CSS @mixin --spring() that uses @private variables and CSS math functions to compute both --spring-duration and a linear() --spring-easing curve in pure CSS.",
+    "tags": [
+      "css",
+      "animations",
+      "spring",
+      "css-mixins",
+      "linear-easing"
+    ],
+    "access": "Public",
+    "template": false
+  },
+  "files": {
+    "/.codepen/pen.config.json": {
+      "id": "01a28fc2-41de-70e2-ba4b-57acff0fde88",
+      "content_hash": "3c288c4b097cc0e88abe4f77288320e25ee04a0ecfdf36a79065d3801da4145b",
+      "local_sha256": "3c288c4b097cc0e88abe4f77288320e25ee04a0ecfdf36a79065d3801da4145b",
+      "is_binary": false
+    },
+    "/index.html": {
+      "id": "01a28fc2-41de-70e3-a65f-e2c5f6ebb3aa",
+      "content_hash": "d512f270633ea4efdaedd818bf498f994ea8c1c2a05aa48ff9a1d1e15e0b7028",
+      "local_sha256": "d512f270633ea4efdaedd818bf498f994ea8c1c2a05aa48ff9a1d1e15e0b7028",
+      "is_binary": false
+    },
+    "/scripts.js": {
+      "id": "01a28fc2-41de-70e4-b8fd-da2a65aa659e",
+      "content_hash": "d0a44750f9aa3aaa6b4d06da74dbaa6966de8eeb8339d60d02e71acc5c109700",
+      "local_sha256": "d0a44750f9aa3aaa6b4d06da74dbaa6966de8eeb8339d60d02e71acc5c109700",
+      "is_binary": false
+    },
+    "/styles.css": {
+      "id": "01a28fc2-41de-70e5-ac4f-306aa098809c",
+      "content_hash": "c09f85d89e25f7a835880730db9e5c757b3f524b1e45b174fefdcfcdcc4b1a9a",
+      "local_sha256": "c09f85d89e25f7a835880730db9e5c757b3f524b1e45b174fefdcfcdcc4b1a9a",
+      "is_binary": false
+    }
+  }
+}

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="color-scheme" content="light dark">
+	<title>CSS Mixins: --spring()</title>
+	<meta name="description" content="An experimental CSS @mixin --spring() that uses @private variables and CSS math functions to compute both --spring-duration and a linear() --spring-easing curve in pure CSS.">
+	<link rel="stylesheet" href="./styles.css">
+	<script type="module" src="./scripts.js"></script>
+</head>
+<body>
+	<header class="page-header">
+		<div class="header-inner">
+			<h1>CSS <code>@mixin --spring()</code></h1>
+			<p class="lead">
+				A native CSS mixin that takes <code>--mass</code>, <code>--stiffness</code>,
+				<code>--damping</code>, and <code>--velocity</code>, computes the spring physics
+				inside <code>@private</code> local variables, and emits both
+				<code>--spring-duration</code> and a <code>linear()</code> <code>--spring-easing</code>
+				function in one <code>@apply</code>.
+			</p>
+		</div>
+	</header>
+
+	<main class="page-main">
+		<!-- Feature-detected in pure CSS via @supports at-rule(@mixin) -->
+		<aside class="warning" data-reason="css-mixins" aria-label="Browser support notice">
+			<p>
+				<strong>Your browser does not support experimental CSS Mixins (<code>@mixin</code>).</strong>
+				To try this demo, open it in <strong>Google Chrome Canary</strong> with
+				<strong>Experimental Web Platform Features</strong> enabled
+				(<code>chrome://flags/#enable-experimental-web-platform-features</code>).
+			</p>
+		</aside>
+
+		<!-- ================================================================
+		     SECTION 1: INTERACTIVE --spring() PLAYGROUND
+		     ================================================================ -->
+		<section class="demo-card" aria-labelledby="playground-heading">
+			<header class="card-header">
+				<div>
+					<h2 id="playground-heading">Interactive <code>@apply --spring()</code> playground</h2>
+					<p>
+						Sliders only update four CSS custom properties. Chrome’s CSS engine recomputes
+						<code>--spring-duration</code> and every stop of <code>--spring-easing</code>
+						inside <code>@mixin --spring</code> — zero JavaScript spring math.
+					</p>
+				</div>
+
+				<div class="header-actions">
+					<button type="button" class="btn-primary" id="trigger-playground">Trigger transition</button>
+					<label class="toggle-chip">
+						<input type="checkbox" id="loop-playground">
+						<span>Loop</span>
+					</label>
+				</div>
+			</header>
+
+			<div class="presets-bar" role="group" aria-label="Spring presets">
+				<span class="presets-label">Presets:</span>
+				<button type="button" class="preset-btn" data-preset="default" aria-pressed="true">Default (1, 100, 10, 0)</button>
+				<button type="button" class="preset-btn" data-preset="bouncy" aria-pressed="false">Bouncy</button>
+				<button type="button" class="preset-btn" data-preset="snappy" aria-pressed="false">Snappy</button>
+				<button type="button" class="preset-btn" data-preset="gentle" aria-pressed="false">Gentle</button>
+				<button type="button" class="preset-btn" data-preset="wobbly" aria-pressed="false">Wobbly</button>
+				<button type="button" class="preset-btn" data-preset="critical" aria-pressed="false">Critically damped</button>
+				<button type="button" class="preset-btn" data-preset="velocity" aria-pressed="false">Initial velocity</button>
+			</div>
+
+			<div class="playground-grid" id="playground" style="--mass: 1; --stiffness: 100; --damping: 10; --velocity: 0;">
+				<!-- Controls -->
+				<div class="controls-panel">
+					<div class="control-row">
+						<div class="control-meta">
+							<label for="input-mass"><code>--mass</code></label>
+							<output id="output-mass" for="input-mass">1</output>
+						</div>
+						<input type="range" id="input-mass" min="0.5" max="5" step="0.1" value="1">
+					</div>
+
+					<div class="control-row">
+						<div class="control-meta">
+							<label for="input-stiffness"><code>--stiffness</code></label>
+							<output id="output-stiffness" for="input-stiffness">100</output>
+						</div>
+						<input type="range" id="input-stiffness" min="20" max="500" step="5" value="100">
+					</div>
+
+					<div class="control-row">
+						<div class="control-meta">
+							<label for="input-damping"><code>--damping</code></label>
+							<output id="output-damping" for="input-damping">10</output>
+						</div>
+						<input type="range" id="input-damping" min="4" max="50" step="1" value="10">
+					</div>
+
+					<div class="control-row">
+						<div class="control-meta">
+							<label for="input-velocity"><code>--velocity</code></label>
+							<output id="output-velocity" for="input-velocity">0</output>
+						</div>
+						<input type="range" id="input-velocity" min="-20" max="20" step="1" value="0">
+					</div>
+
+					<dl class="computed-stats" aria-label="Computed spring values">
+						<div class="stat">
+							<dt><code>--spring-duration</code></dt>
+							<dd id="stat-duration">—</dd>
+						</div>
+						<div class="stat">
+							<dt>Regime</dt>
+							<dd id="stat-regime">—</dd>
+						</div>
+						<div class="stat">
+							<dt>Peak overshoot</dt>
+							<dd id="stat-peak">—</dd>
+						</div>
+						<div class="stat">
+							<dt><code>@private</code> leak check</dt>
+							<dd id="stat-private">—</dd>
+						</div>
+					</dl>
+				</div>
+
+				<!-- Live Visual Previews -->
+				<div class="preview-panel">
+					<div class="stage-box">
+						<div class="stage-label">
+							<span>Translate</span>
+							<span class="stage-hint">Target at 100% — watch overshoot past the dashed line</span>
+						</div>
+						<div class="spring-track" id="playground-track">
+							<span class="target-marker" aria-hidden="true"></span>
+							<div class="spring-puck spring-applied" id="spring-puck"></div>
+						</div>
+					</div>
+
+					<div class="stage-row">
+						<div class="stage-box stage-box--compact">
+							<div class="stage-label">
+								<span>Scale &amp; Rotate</span>
+							</div>
+							<div class="scale-stage">
+								<div class="spring-tile spring-applied" id="spring-tile" aria-hidden="true"></div>
+							</div>
+						</div>
+
+						<figure class="stage-box curve-box">
+							<figcaption class="stage-label">
+								<span>CSS-computed <code>linear()</code> curve</span>
+								<span class="stage-hint" id="curve-meta">51 stops</span>
+							</figcaption>
+							<svg
+								id="curve-svg"
+								class="curve-svg"
+								viewBox="0 0 440 160"
+								role="img"
+								aria-labelledby="curve-svg-title"
+							>
+								<title id="curve-svg-title">Spring easing curve plotted from the computed CSS --spring-easing value</title>
+								<line id="curve-axis-zero" class="curve-axis" x1="12" y1="126" x2="428" y2="126"></line>
+								<line id="curve-axis-one" class="curve-target" x1="12" y1="54" x2="428" y2="54"></line>
+								<text id="curve-label-one" class="curve-axis-label" x="12" y="49">1.0</text>
+								<text id="curve-label-zero" class="curve-axis-label" x="12" y="140">0.0</text>
+								<path id="curve-area" class="curve-area" d=""></path>
+								<path id="curve-path" class="curve-path" d=""></path>
+							</svg>
+						</figure>
+					</div>
+
+					<details class="computed-output">
+						<summary>Inspect live CSSOM values returned by <code>@apply --spring(...)</code></summary>
+						<pre class="code-block" role="region" aria-label="Live computed CSS values" tabindex="0"><code id="live-css-output">/* Enable CSS Mixins in Chrome Canary to inspect live computed values */</code></pre>
+					</details>
+				</div>
+			</div>
+		</section>
+
+		<!-- ================================================================
+		     SECTION 2: SIDE-BY-SIDE COMPARISON WITH PRE-GENERATED JS OUTPUT
+		     ================================================================ -->
+		<section class="demo-card" aria-labelledby="compare-heading">
+			<header class="card-header">
+				<div>
+					<h2 id="compare-heading">Pure CSS <code>@mixin --spring(1, 100, 10, 0)</code> vs. pre-generated JS</h2>
+					<p>
+						Trigger both tracks together to compare the live CSS mixin against the hardcoded
+						<code>linear()</code> easing and <code>1.333s</code> duration produced by the
+						JavaScript generator.
+					</p>
+				</div>
+
+				<div class="header-actions">
+					<button type="button" class="btn-primary" id="trigger-compare">Trigger both</button>
+					<label class="toggle-chip">
+						<input type="checkbox" id="loop-compare">
+						<span>Loop</span>
+					</label>
+				</div>
+			</header>
+
+			<div class="compare-tracks" id="compare-tracks">
+				<div class="compare-row">
+					<div class="compare-meta">
+						<span class="compare-title">Live CSS <code>@apply --spring(1, 100, 10, 0)</code></span>
+						<span class="compare-badge compare-badge--mixin" id="compare-mixin-dur">computed by CSS</span>
+					</div>
+					<div class="spring-track">
+						<span class="target-marker" aria-hidden="true"></span>
+						<div class="spring-puck spring-puck--mixin compare-puck--mixin" id="compare-puck-mixin"></div>
+					</div>
+				</div>
+
+				<div class="compare-row">
+					<div class="compare-meta">
+						<span class="compare-title">Hardcoded JS reference (<code>--spring-duration: 1.333s</code>)</span>
+						<span class="compare-badge compare-badge--ref">1.333s · 27 stops</span>
+					</div>
+					<div class="spring-track">
+						<span class="target-marker" aria-hidden="true"></span>
+						<div class="spring-puck spring-puck--ref compare-puck--ref" id="compare-puck-ref"></div>
+					</div>
+				</div>
+			</div>
+
+			<p class="footnote">
+				Both solve the exact same damped harmonic oscillator equation. The JS loop steps in
+				<code>1/6s</code> increments to find rest (<code>1.333s</code>), while the CSS mixin
+				uses the closed-form settling envelope
+				<code>log(hypot(1, b) × 1000) / (ζ · ω₀)</code> (<code>1.410s</code>) — producing the
+				same trajectory and <code>1.163</code> overshoot peak at every moment in time.
+			</p>
+		</section>
+
+		<!-- ================================================================
+		     SECTION 3: SOURCE CODE
+		     ================================================================ -->
+		<section class="demo-card" aria-labelledby="code-heading">
+			<header class="card-header">
+				<div>
+					<h2 id="code-heading">How <code>@mixin --spring</code> works</h2>
+					<p>
+						All intermediate physics terms live inside <code>@private { … }</code> so they
+						never leak onto the element or collide with author custom properties. Only
+						<code>--spring-duration</code> and <code>--spring-easing</code> are exposed.
+					</p>
+				</div>
+			</header>
+
+			<div class="code-columns">
+				<figure class="code-figure">
+					<figcaption id="usage-caption">1. Usage at the call site</figcaption>
+					<pre class="code-block" role="region" aria-labelledby="usage-caption" tabindex="0"><code>.puck {
+  /* Defaults: 1, 100, 10, 0 */
+  @apply --spring(1, 100, 10, 0);
+
+  transition: translate
+    var(--spring-duration)
+    var(--spring-easing);
+}
+
+/* Or pass dynamic custom properties: */
+.interactive {
+  @apply --spring(
+    var(--mass),
+    var(--stiffness),
+    var(--damping),
+    var(--velocity)
+  );
+}</code></pre>
+				</figure>
+
+				<figure class="code-figure">
+					<figcaption id="mixin-caption">2. Mixin &amp; helper functions</figcaption>
+					<pre class="code-block" role="region" aria-labelledby="mixin-caption" tabindex="0"><code>@function --spring-seconds(--s &lt;number&gt;) returns &lt;time&gt; {
+  result: calc(var(--s) * 1s);
+}
+
+@function --spring-point(
+  --p &lt;number&gt;, --duration &lt;number&gt;,
+  --w0 &lt;number&gt;, --zeta &lt;number&gt;,
+  --wd &lt;number&gt;, --b &lt;number&gt;
+) returns &lt;number&gt; {
+  --t: calc(var(--p) * var(--duration));
+  result: if(
+    style(--zeta &lt; 1): calc(
+      1 - exp(-1 * var(--t) * var(--zeta) * var(--w0))
+        * (cos(var(--wd) * var(--t)) + var(--b) * sin(var(--wd) * var(--t)))
+    );
+    else: calc(1 - (1 + var(--b) * var(--t)) * exp(-1 * var(--t) * var(--w0)))
+  );
+}
+
+@mixin --spring(
+  --mass &lt;number&gt;: 1,
+  --stiffness &lt;number&gt;: 100,
+  --damping &lt;number&gt;: 10,
+  --velocity &lt;number&gt;: 0
+) {
+  @private {
+    --w0: sqrt(var(--stiffness) / var(--mass));
+    --zeta: calc(var(--damping) / (2 * sqrt(var(--stiffness) * var(--mass))));
+    --wd: if(
+      style(--zeta &lt; 1): calc(var(--w0) * sqrt(1 - pow(var(--zeta), 2)));
+      else: 0
+    );
+    --b: if(
+      style(--zeta &lt; 1): calc((var(--zeta) * var(--w0) - var(--velocity)) / max(0.000001, var(--wd)));
+      else: calc(-1 * var(--velocity) + var(--w0))
+    );
+
+    --t0: calc(log(1000) / var(--w0));
+    --t1: calc(log(max(1, abs(1 + var(--b) * var(--t0))) * 1000) / var(--w0));
+    --t2: calc(log(max(1, abs(1 + var(--b) * var(--t1))) * 1000) / var(--w0));
+    --t3: calc(log(max(1, abs(1 + var(--b) * var(--t2))) * 1000) / var(--w0));
+    --duration: if(
+      style(--zeta &lt; 1): calc(log(hypot(1, var(--b)) * 1000) / (var(--zeta) * var(--w0)));
+      else: var(--t3)
+    );
+  }
+
+  --spring-duration: --spring-seconds(var(--duration));
+  --spring-easing: linear(
+    0,
+    --spring-point(0.02, var(--duration), var(--w0), var(--zeta), var(--wd), var(--b)),
+    /* … 49 evenly spaced stops (2% increments) … */
+    --spring-point(0.98, var(--duration), var(--w0), var(--zeta), var(--wd), var(--b)),
+    1
+  );
+}</code></pre>
+				</figure>
+			</div>
+		</section>
+	</main>
+
+	<footer class="page-footer">
+		<p>
+			Spec:
+			<a href="https://drafts.csswg.org/css-mixins/#defining-mixins" target="_top">CSS Custom Functions and Mixins Module Level 1</a>
+			·
+			<a href="https://drafts.csswg.org/css-mixins/#private" target="_top"><code>@private</code> custom properties</a>
+			·
+			<a href="https://linear-easing-generator.netlify.app/" target="_top">Linear Easing Generator (JS reference)</a>
+		</p>
+	</footer>
+</body>
+</html>
