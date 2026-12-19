@@ -5,7 +5,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="color-scheme" content="light dark">
 	<title>CSS Mixins: --spring()</title>
-	<meta name="description" content="An experimental CSS @mixin --spring() that uses @private variables and CSS math functions to compute both --spring-duration and a linear() --spring-easing curve in pure CSS.">
+	<meta name="description" content="Experimental CSS @mixin --spring(), --spring-transition(), and --spring-animation() using @private variables and CSS math functions to compute spring duration and linear() easing in pure CSS.">
 	<link rel="stylesheet" href="./styles.css">
 	<script type="module" src="./scripts.js"></script>
 </head>
@@ -18,7 +18,9 @@
 				<code>--damping</code>, and <code>--velocity</code>, computes the spring physics
 				inside <code>@private</code> local variables, and emits both
 				<code>--spring-duration</code> and a <code>linear()</code> <code>--spring-easing</code>
-				function in one <code>@apply</code>.
+				function — plus <code>--spring-transition()</code> and <code>--spring-animation()</code>
+				helpers that call <code>--spring()</code> under the hood to output <code>transition-*</code>
+				and <code>animation-*</code> properties directly.
 			</p>
 		</div>
 	</header>
@@ -49,7 +51,7 @@
 				</div>
 
 				<div class="header-actions">
-					<button type="button" class="btn-primary" id="trigger-playground">Trigger transition</button>
+					<button type="button" class="btn-primary" id="trigger-playground">Trigger spring</button>
 					<label class="toggle-chip">
 						<input type="checkbox" id="loop-playground">
 						<span>Loop</span>
@@ -127,22 +129,23 @@
 				<div class="preview-panel">
 					<div class="stage-box">
 						<div class="stage-label">
-							<span>Translate</span>
+							<span>Transition · <code>--spring-transition()</code></span>
 							<span class="stage-hint">Target at 100% — watch overshoot past the dashed line</span>
 						</div>
 						<div class="spring-track" id="playground-track">
 							<span class="target-marker" aria-hidden="true"></span>
-							<div class="spring-puck spring-applied" id="spring-puck"></div>
+							<div class="spring-puck spring-transition-demo" id="spring-puck"></div>
 						</div>
 					</div>
 
 					<div class="stage-row">
 						<div class="stage-box stage-box--compact">
 							<div class="stage-label">
-								<span>Scale &amp; Rotate</span>
+								<span>Animation</span>
+								<span class="stage-hint"><code>--spring-animation()</code></span>
 							</div>
-							<div class="scale-stage">
-								<div class="spring-tile spring-applied" id="spring-tile" aria-hidden="true"></div>
+							<div class="scale-stage" id="playground-tile-stage">
+								<div class="spring-tile spring-animation-demo" id="spring-tile" aria-hidden="true"></div>
 							</div>
 						</div>
 
@@ -170,15 +173,101 @@
 					</div>
 
 					<details class="computed-output">
-						<summary>Inspect live CSSOM values returned by <code>@apply --spring(...)</code></summary>
-						<pre class="code-block" role="region" aria-label="Live computed CSS values" tabindex="0"><code id="live-css-output">/* Enable CSS Mixins in Chrome Canary to inspect live computed values */</code></pre>
+						<summary>Inspect live CSSOM output for all three mixins</summary>
+						<pre class="code-block" role="region" aria-label="Live computed CSS values" tabindex="0"><code id="live-css-output" class="language-css">/* Enable CSS Mixins in Chrome Canary to inspect live computed values */</code></pre>
 					</details>
 				</div>
 			</div>
 		</section>
 
 		<!-- ================================================================
-		     SECTION 2: SIDE-BY-SIDE COMPARISON WITH PRE-GENERATED JS OUTPUT
+		     SECTION 2: DEDICATED EXAMPLES — TRANSITION & ANIMATION MIXINS
+		     ================================================================ -->
+		<section class="demo-card" aria-labelledby="examples-heading">
+			<header class="card-header">
+				<div>
+					<h2 id="examples-heading">Examples: <code>--spring-transition()</code> &amp; <code>--spring-animation()</code></h2>
+					<p>
+						Both wrapper mixins call <code>@apply --spring(…)</code> under the hood and output
+						<code>transition-*</code> or <code>animation-*</code> properties directly.
+					</p>
+				</div>
+			</header>
+
+			<div class="examples-grid">
+				<!-- Example 1: --spring-transition() -->
+				<article class="example-panel" aria-labelledby="ex-transition-heading">
+					<header class="example-panel-header">
+						<div class="example-panel-title-row">
+							<h3 id="ex-transition-heading">Transition · <code>--spring-transition()</code></h3>
+							<span class="compare-badge compare-badge--mixin" id="example-transition-dur">computed by CSS</span>
+						</div>
+						<p>Pure-CSS toggle switch — click or press <kbd>Space</kbd> to feel the spring overshoot.</p>
+					</header>
+
+					<div class="example-stage">
+						<label class="spring-switch" for="example-switch">
+							<input type="checkbox" id="example-switch" role="switch" class="switch-input">
+							<span class="spring-switch-track" aria-hidden="true">
+								<span class="spring-switch-thumb" id="example-switch-thumb"></span>
+							</span>
+							<span class="spring-switch-text">Spring physics</span>
+						</label>
+					</div>
+
+					<pre class="code-block code-block--compact" role="region" aria-label="CSS for --spring-transition example" tabindex="0"><code class="language-css">.spring-switch-thumb {
+  transition-property: translate, scale;
+  @apply --spring-transition(0.5, 500, 22, 5);
+}
+
+.spring-switch:has(:checked) .spring-switch-thumb {
+  translate: 2.35rem 0;
+}</code></pre>
+				</article>
+
+				<!-- Example 2: --spring-animation() -->
+				<article class="example-panel" aria-labelledby="ex-animation-heading">
+					<header class="example-panel-header">
+						<div class="example-panel-title-row">
+							<h3 id="ex-animation-heading">Animation · <code>--spring-animation()</code></h3>
+							<span class="compare-badge compare-badge--mixin" id="example-animation-dur">computed by CSS</span>
+						</div>
+						<p><code>@keyframes</code> entrance toast driven by <code>animation-duration</code> &amp; <code>animation-timing-function</code>.</p>
+					</header>
+
+					<div class="example-stage example-stage--toast">
+						<div class="example-toast" id="example-toast">
+							<span class="example-toast-icon" aria-hidden="true">✓</span>
+							<div>
+								<strong>Spring animation ready</strong>
+								<span>Powered by <code>@apply --spring-animation()</code></span>
+							</div>
+						</div>
+
+						<div class="example-stage-actions">
+							<button type="button" class="btn-primary btn-sm" id="replay-example-anim">Replay animation</button>
+							<label class="toggle-chip toggle-chip--sm">
+								<input type="checkbox" id="loop-example-anim">
+								<span>Loop</span>
+							</label>
+						</div>
+					</div>
+
+					<pre class="code-block code-block--compact" role="region" aria-label="CSS for --spring-animation example" tabindex="0"><code class="language-css">.example-toast {
+  animation-name: spring-toast-in;
+  @apply --spring-animation(1, 180, 9, 0);
+}
+
+@keyframes spring-toast-in {
+  from { translate: 0 2.25rem; scale: 0.85; }
+  to   { translate: 0 0; scale: 1; }
+}</code></pre>
+				</article>
+			</div>
+		</section>
+
+		<!-- ================================================================
+		     SECTION 3: SIDE-BY-SIDE COMPARISON WITH PRE-GENERATED JS OUTPUT
 		     ================================================================ -->
 		<section class="demo-card" aria-labelledby="compare-heading">
 			<header class="card-header">
@@ -203,7 +292,7 @@
 			<div class="compare-tracks" id="compare-tracks">
 				<div class="compare-row">
 					<div class="compare-meta">
-						<span class="compare-title">Live CSS <code>@apply --spring(1, 100, 10, 0)</code></span>
+						<span class="compare-title">Live CSS <code>@apply --spring-transition(1, 100, 10, 0)</code></span>
 						<span class="compare-badge compare-badge--mixin" id="compare-mixin-dur">computed by CSS</span>
 					</div>
 					<div class="spring-track">
@@ -250,30 +339,69 @@
 
 			<div class="code-columns">
 				<figure class="code-figure">
-					<figcaption id="usage-caption">1. Usage at the call site</figcaption>
-					<pre class="code-block" role="region" aria-labelledby="usage-caption" tabindex="0"><code>.puck {
-  /* Defaults: 1, 100, 10, 0 */
+					<figcaption id="usage-caption">1. Usage &amp; composed mixins</figcaption>
+					<pre class="code-block" role="region" aria-labelledby="usage-caption" tabindex="0"><code class="language-css">/* 1. Raw custom properties */
+.custom {
   @apply --spring(1, 100, 10, 0);
-
-  transition: translate
-    var(--spring-duration)
-    var(--spring-easing);
+  /* → --spring-duration, --spring-easing */
 }
 
-/* Or pass dynamic custom properties: */
-.interactive {
-  @apply --spring(
+/* 2. Transitions (calls --spring()) */
+.puck {
+  transition-property: translate;
+  @apply --spring-transition(1, 100, 10, 0);
+}
+
+/* 3. Keyframe animations (calls --spring()) */
+.tile {
+  animation-name: spring-pop-forward;
+  @apply --spring-animation(
     var(--mass),
     var(--stiffness),
     var(--damping),
     var(--velocity)
   );
+}
+
+/* Composed wrappers calling --spring() */
+@mixin --spring-transition(
+  --mass &lt;number&gt;: 1,
+  --stiffness &lt;number&gt;: 100,
+  --damping &lt;number&gt;: 10,
+  --velocity &lt;number&gt;: 0
+) {
+  @apply --spring(
+    var(--mass), var(--stiffness),
+    var(--damping), var(--velocity)
+  );
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-duration: var(--spring-duration);
+    transition-timing-function: var(--spring-easing);
+  }
+}
+
+@mixin --spring-animation(
+  --mass &lt;number&gt;: 1,
+  --stiffness &lt;number&gt;: 100,
+  --damping &lt;number&gt;: 10,
+  --velocity &lt;number&gt;: 0
+) {
+  @apply --spring(
+    var(--mass), var(--stiffness),
+    var(--damping), var(--velocity)
+  );
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation-duration: var(--spring-duration);
+    animation-timing-function: var(--spring-easing);
+  }
 }</code></pre>
 				</figure>
 
 				<figure class="code-figure">
-					<figcaption id="mixin-caption">2. Mixin &amp; helper functions</figcaption>
-					<pre class="code-block" role="region" aria-labelledby="mixin-caption" tabindex="0"><code>@function --spring-seconds(--s &lt;number&gt;) returns &lt;time&gt; {
+					<figcaption id="mixin-caption">2. Core <code>@mixin --spring</code> &amp; helper functions</figcaption>
+					<pre class="code-block" role="region" aria-labelledby="mixin-caption" tabindex="0"><code class="language-css">@function --spring-seconds(--s &lt;number&gt;) returns &lt;time&gt; {
   result: calc(var(--s) * 1s);
 }
 

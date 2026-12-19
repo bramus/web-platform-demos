@@ -6,6 +6,12 @@
       "name": "fingerprint-1",
       "version": "latest"
     },
+    "packages-1": {
+      "createdAt": "2026-12-19T19:42:30.000Z",
+      "disabled": false,
+      "name": "packages-1",
+      "version": "latest"
+    },
     "validate-1": {
       "createdAt": "2026-12-19T19:16:53.643Z",
       "disabled": false,

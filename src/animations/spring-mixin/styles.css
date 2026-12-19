@@ -109,15 +109,60 @@
 	);
 }
 
+@mixin --spring-transition(
+	--mass <number>: 1,
+	--stiffness <number>: 100,
+	--damping <number>: 10,
+	--velocity <number>: 0
+) {
+	@apply --spring(var(--mass), var(--stiffness), var(--damping), var(--velocity));
+
+	@media (prefers-reduced-motion: no-preference) {
+		transition-duration: var(--spring-duration);
+		transition-timing-function: var(--spring-easing);
+	}
+}
+
+@mixin --spring-animation(
+	--mass <number>: 1,
+	--stiffness <number>: 100,
+	--damping <number>: 10,
+	--velocity <number>: 0
+) {
+	@apply --spring(var(--mass), var(--stiffness), var(--damping), var(--velocity));
+
+	@media (prefers-reduced-motion: no-preference) {
+		animation-duration: var(--spring-duration);
+		animation-timing-function: var(--spring-easing);
+	}
+}
+
 @layer demos {
-	/* Apply the live mixin to the playground previews */
-	.spring-applied {
-		@apply --spring(var(--mass), var(--stiffness), var(--damping), var(--velocity));
+	/* Playground translate puck: uses --spring-transition() */
+	.spring-transition-demo {
+		transition-property: translate;
+		@apply --spring-transition(var(--mass), var(--stiffness), var(--damping), var(--velocity));
 	}
 
-	/* Apply the mixin with the exact default parameters for the comparison track */
+	/* Playground scale & rotate tile: uses --spring-animation() */
+	.spring-animation-demo {
+		@apply --spring-animation(var(--mass), var(--stiffness), var(--damping), var(--velocity));
+	}
+
+	/* Dedicated examples: --spring-transition() & --spring-animation() */
+	.spring-switch-thumb {
+		transition-property: translate, scale;
+		@apply --spring-transition(0.5, 500, 22, 5);
+	}
+
+	.example-toast {
+		@apply --spring-animation(1, 180, 9, 0);
+	}
+
+	/* Comparison track: uses --spring-transition() with default parameters */
 	.compare-puck--mixin {
-		@apply --spring(1, 100, 10, 0);
+		transition-property: translate;
+		@apply --spring-transition(1, 100, 10, 0);
 	}
 
 	/* Hardcoded JS-generated reference for side-by-side comparison */
@@ -129,6 +174,12 @@
 			0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
 		);
 		--spring-duration: 1.333s;
+
+		@media (prefers-reduced-motion: no-preference) {
+			transition-property: translate;
+			transition-duration: var(--spring-duration);
+			transition-timing-function: var(--spring-easing);
+		}
 	}
 }
 
@@ -144,6 +195,7 @@
 	footer,
 	aside,
 	section,
+	article,
 	figure,
 	figcaption,
 	details,
@@ -160,7 +212,8 @@
 	span,
 	p,
 	h1,
-	h2 {
+	h2,
+	h3 {
 		box-sizing: border-box;
 	}
 
@@ -219,6 +272,30 @@
 		--warn-text-light: #713f12;
 		--warn-text-dark: #fef08a;
 
+		/* Syntax highlighting tokens (GitHub Primer light/dark) */
+		--syntax-comment-light: #6e7781;
+		--syntax-comment-dark: #8b949e;
+		--syntax-keyword-light: #cf222e;
+		--syntax-keyword-dark: #ff7b72;
+		--syntax-operator-light: #24292f;
+		--syntax-operator-dark: #c9d1d9;
+		--syntax-string-light: #0a3069;
+		--syntax-string-dark: #a5d6ff;
+		--syntax-constant-light: #0550ae;
+		--syntax-constant-dark: #79c0ff;
+		--syntax-function-light: #8250df;
+		--syntax-function-dark: #d2a8ff;
+		--syntax-type-light: #8250df;
+		--syntax-type-dark: #d2a8ff;
+		--syntax-variable-light: #953800;
+		--syntax-variable-dark: #ffa657;
+		--syntax-property-light: #0550ae;
+		--syntax-property-dark: #79c0ff;
+		--syntax-tag-light: #116329;
+		--syntax-tag-dark: #7ee787;
+		--syntax-selector-light: #8250df;
+		--syntax-selector-dark: #d2a8ff;
+
 		/* Fallback for browsers without light-dark() */
 		--bg-color: var(--bg-light);
 		--surface-color: var(--surface-light);
@@ -237,6 +314,18 @@
 		--warn-border: var(--warn-border-light);
 		--warn-text: var(--warn-text-light);
 
+		--syntax-comment: var(--syntax-comment-light);
+		--syntax-keyword: var(--syntax-keyword-light);
+		--syntax-operator: var(--syntax-operator-light);
+		--syntax-string: var(--syntax-string-light);
+		--syntax-constant: var(--syntax-constant-light);
+		--syntax-function: var(--syntax-function-light);
+		--syntax-type: var(--syntax-type-light);
+		--syntax-variable: var(--syntax-variable-light);
+		--syntax-property: var(--syntax-property-light);
+		--syntax-tag: var(--syntax-tag-light);
+		--syntax-selector: var(--syntax-selector-light);
+
 		@media (prefers-color-scheme: dark) {
 			--bg-color: var(--bg-dark);
 			--surface-color: var(--surface-dark);
@@ -254,6 +343,18 @@
 			--warn-bg: var(--warn-bg-dark);
 			--warn-border: var(--warn-border-dark);
 			--warn-text: var(--warn-text-dark);
+
+			--syntax-comment: var(--syntax-comment-dark);
+			--syntax-keyword: var(--syntax-keyword-dark);
+			--syntax-operator: var(--syntax-operator-dark);
+			--syntax-string: var(--syntax-string-dark);
+			--syntax-constant: var(--syntax-constant-dark);
+			--syntax-function: var(--syntax-function-dark);
+			--syntax-type: var(--syntax-type-dark);
+			--syntax-variable: var(--syntax-variable-dark);
+			--syntax-property: var(--syntax-property-dark);
+			--syntax-tag: var(--syntax-tag-dark);
+			--syntax-selector: var(--syntax-selector-dark);
 		}
 
 		@supports (color: light-dark(white, black)) {
@@ -273,6 +374,18 @@
 			--warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
 			--warn-border: light-dark(var(--warn-border-light), var(--warn-border-dark));
 			--warn-text: light-dark(var(--warn-text-light), var(--warn-text-dark));
+
+			--syntax-comment: light-dark(var(--syntax-comment-light), var(--syntax-comment-dark));
+			--syntax-keyword: light-dark(var(--syntax-keyword-light), var(--syntax-keyword-dark));
+			--syntax-operator: light-dark(var(--syntax-operator-light), var(--syntax-operator-dark));
+			--syntax-string: light-dark(var(--syntax-string-light), var(--syntax-string-dark));
+			--syntax-constant: light-dark(var(--syntax-constant-light), var(--syntax-constant-dark));
+			--syntax-function: light-dark(var(--syntax-function-light), var(--syntax-function-dark));
+			--syntax-type: light-dark(var(--syntax-type-light), var(--syntax-type-dark));
+			--syntax-variable: light-dark(var(--syntax-variable-light), var(--syntax-variable-dark));
+			--syntax-property: light-dark(var(--syntax-property-light), var(--syntax-property-dark));
+			--syntax-tag: light-dark(var(--syntax-tag-light), var(--syntax-tag-dark));
+			--syntax-selector: light-dark(var(--syntax-selector-light), var(--syntax-selector-dark));
 		}
 
 		--font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -315,6 +428,16 @@
 		border-radius: 0.3rem;
 		background-color: var(--surface-subtle);
 		border: 1px solid color-mix(in oklab, var(--border-color) 65%, transparent);
+	}
+
+	kbd {
+		font-family: var(--font-mono);
+		font-size: 0.82em;
+		padding: 0.08em 0.35em;
+		border-radius: 0.3rem;
+		background-color: var(--surface-color);
+		border: 1px solid var(--border-color);
+		box-shadow: inset 0 -1px 0 var(--border-color);
 	}
 
 	pre code {
@@ -666,10 +789,10 @@
 
 	.stage-row {
 		display: grid;
-		grid-template-columns: minmax(9.5rem, 11rem) minmax(0, 1fr);
+		grid-template-columns: minmax(12rem, 14.5rem) minmax(0, 1fr);
 		gap: 1rem;
 
-		@media (width < 34rem) {
+		@media (width < 38rem) {
 			grid-template-columns: 1fr;
 		}
 	}
@@ -725,10 +848,8 @@
 		translate: 0 0;
 
 		@media (prefers-reduced-motion: no-preference) {
-			/* Fallback for browsers without linear() or @mixin */
+			/* Fallback for browsers without @mixin */
 			transition: translate 0.6s ease-out;
-			transition-duration: var(--spring-duration, 0.6s);
-			transition-timing-function: var(--spring-easing, ease-out);
 		}
 	}
 
@@ -743,6 +864,7 @@
 		min-block-size: 7.5rem;
 		display: grid;
 		place-items: center;
+		cursor: pointer;
 	}
 
 	.spring-tile {
@@ -756,9 +878,9 @@
 		rotate: 0deg;
 
 		@media (prefers-reduced-motion: no-preference) {
-			transition-property: scale, rotate;
-			transition-duration: var(--spring-duration, 0.6s);
-			transition-timing-function: var(--spring-easing, ease-out);
+			/* Fallback for browsers without @mixin */
+			animation-duration: 0.6s;
+			animation-timing-function: ease-out;
 		}
 	}
 
@@ -863,6 +985,304 @@
 		}
 	}
 
+	/* MicroLighter CSS Custom Highlight API theme mappings */
+	::highlight(comment),
+	::highlight(quote) {
+		color: var(--syntax-comment);
+	}
+
+	::highlight(keyword),
+	::highlight(storage),
+	::highlight(at-rule),
+	::highlight(doctype),
+	::highlight(important),
+	::highlight(section) {
+		color: var(--syntax-keyword);
+	}
+
+	::highlight(operator),
+	::highlight(punctuation) {
+		color: var(--syntax-operator);
+	}
+
+	::highlight(string),
+	::highlight(regexp),
+	::highlight(attribute-value),
+	::highlight(link),
+	::highlight(raw) {
+		color: var(--syntax-string);
+	}
+
+	::highlight(numeric),
+	::highlight(boolean),
+	::highlight(constant),
+	::highlight(symbol),
+	::highlight(character-entity),
+	::highlight(anchor),
+	::highlight(entity) {
+		color: var(--syntax-constant);
+	}
+
+	::highlight(function),
+	::highlight(decorator),
+	::highlight(animation) {
+		color: var(--syntax-function);
+	}
+
+	::highlight(type),
+	::highlight(support) {
+		color: var(--syntax-type);
+	}
+
+	::highlight(variable),
+	::highlight(interpolation) {
+		color: var(--syntax-variable);
+	}
+
+	::highlight(property),
+	::highlight(key),
+	::highlight(attribute-name) {
+		color: var(--syntax-property);
+	}
+
+	::highlight(tag) {
+		color: var(--syntax-tag);
+	}
+
+	::highlight(selector) {
+		color: var(--syntax-selector);
+	}
+
+	/* Visually hidden input for custom switch (focus indicator is drawn on .spring-switch-track) */
+	.switch-input {
+		position: absolute;
+		clip-path: inset(50%);
+		overflow: hidden;
+		inline-size: 1px;
+		block-size: 1px;
+		margin: -1px;
+		padding: 0;
+		border: 0;
+		white-space: nowrap;
+	}
+
+	.btn-sm {
+		min-block-size: 2rem;
+		padding: 0.32rem 0.78rem;
+		font-size: 0.82rem;
+	}
+
+	.toggle-chip--sm {
+		min-block-size: 2rem;
+		padding: 0.28rem 0.65rem;
+		font-size: 0.82rem;
+	}
+
+	/* Dedicated Transition & Animation Examples */
+	.examples-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+
+		@media (width < 52rem) {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.example-panel {
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+		padding: 1.1rem 1.15rem;
+		border-radius: var(--radius-md);
+		corner-shape: squircle;
+		background-color: var(--surface-subtle);
+		border: 1px solid color-mix(in oklab, var(--border-color) 75%, transparent);
+		min-inline-size: 0;
+	}
+
+	.example-panel-header {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+
+		p {
+			margin: 0;
+			font-size: 0.84rem;
+			color: var(--text-muted);
+		}
+	}
+
+	.example-panel-title-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.4rem 0.75rem;
+
+		h3 {
+			margin: 0;
+			font-size: 0.98rem;
+			line-height: 1.3;
+		}
+	}
+
+	.example-stage {
+		flex: 1;
+		min-block-size: 9.25rem;
+		padding: 1.25rem 1rem;
+		border-radius: var(--radius-sm);
+		background-color: var(--surface-color);
+		border: 1px solid color-mix(in oklab, var(--border-color) 70%, transparent);
+		display: grid;
+		place-items: center;
+		overflow: hidden;
+	}
+
+	.example-stage--toast {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 1rem;
+	}
+
+	.example-stage-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+	}
+
+	/* Spring Toggle Switch (--spring-transition example) */
+	.spring-switch {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.85rem;
+		padding: 0.45rem 0.75rem;
+		border-radius: 999px;
+		cursor: pointer;
+		user-select: none;
+
+		&:has(:focus-visible) .spring-switch-track {
+			outline: 2px solid var(--accent-color);
+			outline-offset: 3px;
+		}
+	}
+
+	.spring-switch-track {
+		position: relative;
+		inline-size: 4.85rem;
+		block-size: 2.5rem;
+		padding: 0.25rem;
+		border-radius: 999px;
+		background-color: var(--surface-subtle);
+		box-shadow: inset 0 0 0 1px var(--border-color);
+		display: flex;
+		align-items: center;
+		transition: background-color 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.spring-switch:has(:checked) .spring-switch-track {
+		background-color: var(--accent-soft);
+		box-shadow: inset 0 0 0 1px var(--accent-color);
+	}
+
+	.spring-switch-thumb {
+		inline-size: 2rem;
+		block-size: 2rem;
+		border-radius: 999px;
+		background: linear-gradient(135deg, var(--accent-color), color-mix(in oklab, var(--accent-color) 65%, #ec4899));
+		box-shadow: 0 2px 8px color-mix(in oklab, var(--accent-color) 40%, transparent);
+		translate: 0 0;
+		scale: 1;
+
+		@media (prefers-reduced-motion: no-preference) {
+			/* Fallback for browsers without @mixin */
+			transition: translate 0.5s ease-out, scale 0.5s ease-out;
+		}
+	}
+
+	.spring-switch:active .spring-switch-thumb {
+		scale: 0.92;
+	}
+
+	.spring-switch:has(:checked) .spring-switch-thumb {
+		translate: 2.35rem 0;
+	}
+
+	.spring-switch-text {
+		font-size: 0.92rem;
+		font-weight: 600;
+	}
+
+	/* Spring Notification Toast (--spring-animation example) */
+	.example-toast {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.7rem;
+		padding: 0.65rem 1rem 0.65rem 0.75rem;
+		border-radius: var(--radius-md);
+		corner-shape: squircle;
+		background-color: var(--surface-subtle);
+		border: 1px solid color-mix(in oklab, var(--accent-color) 35%, var(--border-color));
+		box-shadow: 0 6px 18px -6px color-mix(in oklab, var(--accent-color) 25%, transparent);
+		translate: 0 0;
+		scale: 1;
+
+		strong {
+			display: block;
+			font-size: 0.86rem;
+			line-height: 1.25;
+		}
+
+		div > span {
+			font-size: 0.76rem;
+			color: var(--text-muted);
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+			/* Fallback for browsers without @mixin */
+			animation-duration: 0.6s;
+			animation-timing-function: ease-out;
+		}
+	}
+
+	.example-toast-icon {
+		inline-size: 1.85rem;
+		block-size: 1.85rem;
+		flex-shrink: 0;
+		border-radius: 999px;
+		background-color: var(--accent-color);
+		color: var(--accent-fg);
+		display: grid;
+		place-items: center;
+		font-size: 0.9rem;
+		font-weight: 700;
+	}
+
+	.code-block--compact {
+		padding: 0.75rem 0.85rem;
+		background-color: var(--surface-color);
+
+		code {
+			font-size: 0.78rem;
+		}
+	}
+
+	@keyframes spring-toast-in {
+		from {
+			translate: 0 2.25rem;
+			scale: 0.85;
+		}
+		to {
+			translate: 0 0;
+			scale: 1;
+		}
+	}
+
 	/* Comparison Section */
 	.compare-tracks {
 		display: flex;
@@ -922,7 +1342,7 @@
 		}
 	}
 
-	@keyframes spring-pop {
+	@keyframes spring-pop-forward {
 		from {
 			scale: 1;
 			rotate: 0deg;
@@ -930,6 +1350,17 @@
 		to {
 			scale: 1.42;
 			rotate: 90deg;
+		}
+	}
+
+	@keyframes spring-pop-reverse {
+		from {
+			scale: 1.42;
+			rotate: 90deg;
+		}
+		to {
+			scale: 1;
+			rotate: 0deg;
 		}
 	}
 }
@@ -947,29 +1378,60 @@
 	.playground-grid.is-active .spring-tile {
 		scale: 1.42;
 		rotate: 90deg;
+
+		@media (prefers-reduced-motion: no-preference) {
+			animation-name: spring-pop-forward;
+			animation-fill-mode: forwards;
+		}
+	}
+
+	.playground-grid.has-triggered:not(.is-active) .spring-tile {
+		scale: 1;
+		rotate: 0deg;
+
+		@media (prefers-reduced-motion: no-preference) {
+			animation-name: spring-pop-reverse;
+			animation-fill-mode: forwards;
+		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
 		:root:has(#loop-playground:checked) .playground-grid .spring-puck {
 			animation-name: spring-slide;
-			animation-duration: var(--spring-duration, 1s);
-			animation-timing-function: var(--spring-easing, ease-out);
 			animation-iteration-count: infinite;
 			animation-direction: alternate;
+			@apply --spring-animation(var(--mass), var(--stiffness), var(--damping), var(--velocity));
 		}
 
 		:root:has(#loop-playground:checked) .playground-grid .spring-tile {
-			animation-name: spring-pop;
-			animation-duration: var(--spring-duration, 1s);
-			animation-timing-function: var(--spring-easing, ease-out);
+			animation-name: spring-pop-forward;
+			animation-iteration-count: infinite;
+			animation-direction: alternate;
+			animation-fill-mode: none;
+		}
+
+		:root:has(#loop-compare:checked) .compare-tracks .compare-puck--mixin {
+			animation-name: spring-slide;
+			animation-iteration-count: infinite;
+			animation-direction: alternate;
+			@apply --spring-animation(1, 100, 10, 0);
+		}
+
+		:root:has(#loop-compare:checked) .compare-tracks .compare-puck--ref {
+			animation-name: spring-slide;
+			animation-duration: var(--spring-duration);
+			animation-timing-function: var(--spring-easing);
 			animation-iteration-count: infinite;
 			animation-direction: alternate;
 		}
 
-		:root:has(#loop-compare:checked) .compare-tracks .spring-puck {
-			animation-name: spring-slide;
-			animation-duration: var(--spring-duration, 1s);
-			animation-timing-function: var(--spring-easing, ease-out);
+		.example-toast.is-playing {
+			animation-name: spring-toast-in;
+			animation-fill-mode: both;
+		}
+
+		:root:has(#loop-example-anim:checked) .example-toast {
+			animation-name: spring-toast-in;
 			animation-iteration-count: infinite;
 			animation-direction: alternate;
 		}

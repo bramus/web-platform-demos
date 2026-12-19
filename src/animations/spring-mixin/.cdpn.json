@@ -2,12 +2,12 @@
   "url": "https://codepen.io/editor/bramus/pen/01a28fc2-41de-70e7-9492-78edf39326ce/c1f30d58c278c179dae1a81745c76ed9",
   "pen_id": "01a28fc2-41de-70e7-9492-78edf39326ce",
   "profile": "bramus",
-  "last_synced_version_id": "01a28fc2-41de-70e8-88eb-901ecd5e76f9",
-  "last_synced_info_hash": "0a49248ad3a28440318be02dd00902d577b10007aaa25ddeeef291b3fc2563bf",
+  "last_synced_version_id": "01a28fd8-7e1e-72ba-b7c9-8971424a78b5",
+  "last_synced_info_hash": "80703e6b58aff467a1cb188bf076f9958b0666a63ee44f1487ef921ac98f0adc",
   "editor": "V2",
   "info": {
     "title": "CSS Mixins: --spring()",
-    "description": "An experimental CSS @mixin --spring() that uses @private variables and CSS math functions to compute both --spring-duration and a linear() --spring-easing curve in pure CSS.",
+    "description": "Experimental CSS @mixin --spring(), --spring-transition(), and --spring-animation() using @private variables and CSS math functions to compute spring duration and linear() easing in pure CSS.",
     "tags": [
       "css",
       "animations",
@@ -21,26 +21,32 @@
   "files": {
     "/.codepen/pen.config.json": {
       "id": "01a28fc2-41de-70e2-ba4b-57acff0fde88",
-      "content_hash": "3c288c4b097cc0e88abe4f77288320e25ee04a0ecfdf36a79065d3801da4145b",
-      "local_sha256": "3c288c4b097cc0e88abe4f77288320e25ee04a0ecfdf36a79065d3801da4145b",
+      "content_hash": "0ecc2aa151fda47e2621251eb7d8a9805cc507328076cf25c268f1869e370b62",
+      "local_sha256": "0ecc2aa151fda47e2621251eb7d8a9805cc507328076cf25c268f1869e370b62",
       "is_binary": false
     },
     "/index.html": {
       "id": "01a28fc2-41de-70e3-a65f-e2c5f6ebb3aa",
-      "content_hash": "d512f270633ea4efdaedd818bf498f994ea8c1c2a05aa48ff9a1d1e15e0b7028",
-      "local_sha256": "d512f270633ea4efdaedd818bf498f994ea8c1c2a05aa48ff9a1d1e15e0b7028",
+      "content_hash": "0c4f9f37099e3f6c101b5a224b04bbbb57a8b490631bd2c1574fb88a874ac680",
+      "local_sha256": "0c4f9f37099e3f6c101b5a224b04bbbb57a8b490631bd2c1574fb88a874ac680",
+      "is_binary": false
+    },
+    "/package.json": {
+      "id": "01a28fd8-7e1e-72b9-8b1d-a1c356fdc015",
+      "content_hash": "6a71b5957a30a2585270e32a468f44e24b07d1713651180f3754fb323f16c3a4",
+      "local_sha256": "6a71b5957a30a2585270e32a468f44e24b07d1713651180f3754fb323f16c3a4",
       "is_binary": false
     },
     "/scripts.js": {
       "id": "01a28fc2-41de-70e4-b8fd-da2a65aa659e",
-      "content_hash": "d0a44750f9aa3aaa6b4d06da74dbaa6966de8eeb8339d60d02e71acc5c109700",
-      "local_sha256": "d0a44750f9aa3aaa6b4d06da74dbaa6966de8eeb8339d60d02e71acc5c109700",
+      "content_hash": "ec2d1d5a4a667c41caea77d48f4bf97d6b780c5180af18abd25bbd452e2b00f4",
+      "local_sha256": "ec2d1d5a4a667c41caea77d48f4bf97d6b780c5180af18abd25bbd452e2b00f4",
       "is_binary": false
     },
     "/styles.css": {
       "id": "01a28fc2-41de-70e5-ac4f-306aa098809c",
-      "content_hash": "c09f85d89e25f7a835880730db9e5c757b3f524b1e45b174fefdcfcdcc4b1a9a",
-      "local_sha256": "c09f85d89e25f7a835880730db9e5c757b3f524b1e45b174fefdcfcdcc4b1a9a",
+      "content_hash": "68f8e2eb213391bd73cba089231912764cd8dce6342a6c22ec70043db3670444",
+      "local_sha256": "68f8e2eb213391bd73cba089231912764cd8dce6342a6c22ec70043db3670444",
       "is_binary": false
     }
   }

@@ -1,3 +1,5 @@
+import { highlightAll } from 'microlighter';
+
 const PRESETS = Object.freeze({
 	default: { mass: 1, stiffness: 100, damping: 10, velocity: 0 },
 	bouncy: { mass: 1, stiffness: 180, damping: 8, velocity: 0 },
@@ -17,7 +19,9 @@ const LIMITS = Object.freeze({
 
 const playground = document.getElementById('playground');
 const springPuck = document.getElementById('spring-puck');
+const springTile = document.getElementById('spring-tile');
 const playgroundTrack = document.getElementById('playground-track');
+const playgroundTileStage = document.getElementById('playground-tile-stage');
 const triggerPlaygroundBtn = document.getElementById('trigger-playground');
 const loopPlaygroundInput = document.getElementById('loop-playground');
 
@@ -26,6 +30,13 @@ const compareMixinPuck = document.getElementById('compare-puck-mixin');
 const compareMixinDurBadge = document.getElementById('compare-mixin-dur');
 const triggerCompareBtn = document.getElementById('trigger-compare');
 const loopCompareInput = document.getElementById('loop-compare');
+
+const exampleSwitchThumb = document.getElementById('example-switch-thumb');
+const exampleTransitionDur = document.getElementById('example-transition-dur');
+const exampleToast = document.getElementById('example-toast');
+const exampleAnimationDur = document.getElementById('example-animation-dur');
+const replayExampleAnimBtn = document.getElementById('replay-example-anim');
+const loopExampleAnimInput = document.getElementById('loop-example-anim');
 
 const statDuration = document.getElementById('stat-duration');
 const statRegime = document.getElementById('stat-regime');
@@ -149,6 +160,21 @@ function formatSeconds(rawDuration) {
 	return `${num.toFixed(3)}s`;
 }
 
+let highlightQueued = false;
+
+function scheduleHighlight() {
+	if (highlightQueued) return;
+	highlightQueued = true;
+	queueMicrotask(async () => {
+		highlightQueued = false;
+		try {
+			await highlightAll();
+		} catch {
+			// Ignore highlight errors if CSS Custom Highlight API is unavailable
+		}
+	});
+}
+
 function syncFromCssEngine() {
 	const mass = clampNumber(inputs.mass.value, LIMITS.mass);
 	const stiffness = clampNumber(inputs.stiffness.value, LIMITS.stiffness);
@@ -167,9 +193,13 @@ function syncFromCssEngine() {
 	outputs.velocity.textContent = String(velocity);
 
 	const computed = getComputedStyle(springPuck);
+	const computedTile = getComputedStyle(springTile);
 	const computedDuration = computed.getPropertyValue('--spring-duration').trim();
 	const computedEasingProp = computed.getPropertyValue('--spring-easing').trim();
-	const computedTiming = computed.transitionTimingFunction.trim();
+	const computedTransitionDur = computed.transitionDuration.trim();
+	const computedTransitionTiming = computed.transitionTimingFunction.trim();
+	const computedAnimationDur = computedTile.animationDuration.trim();
+	const computedAnimationTiming = computedTile.animationTimingFunction.trim();
 	const leakedW0 = computed.getPropertyValue('--w0').trim();
 	const leakedZeta = computed.getPropertyValue('--zeta').trim();
 
@@ -184,10 +214,15 @@ function syncFromCssEngine() {
 		liveCssOutput.textContent =
 			'/* Your browser does not support @mixin yet.\n   Open in Chrome Canary with Experimental Web Platform Features enabled. */';
 		compareMixinDurBadge.textContent = 'requires @mixin';
+		exampleTransitionDur.textContent = 'requires @mixin';
+		exampleAnimationDur.textContent = 'requires @mixin';
+		scheduleHighlight();
 		return;
 	}
 
-	const points = parseComputedLinear(computedEasingProp || computedTiming);
+	const points = parseComputedLinear(computedEasingProp || computedTransitionTiming);
+	const transitionPoints = parseComputedLinear(computedTransitionTiming);
+	const animationPoints = parseComputedLinear(computedAnimationTiming);
 	const peak = renderCurveFromCss(points);
 
 	const zeta = damping / (2 * Math.sqrt(stiffness * mass));
@@ -197,17 +232,23 @@ function syncFromCssEngine() {
 	statPrivate.textContent =
 		leakedW0 === '' && leakedZeta === '' ? '0 leaks' : 'Leaked';
 
-	const roundedStops = points
-		.map(({ y }) => Number(y.toFixed(3)))
-		.join(', ');
+	const formatLinear = (pts, fallback) =>
+		pts.length >= 2
+			? `linear(${pts.map(({ y }) => Number(y.toFixed(3))).join(', ')})`
+			: fallback;
 
 	liveCssOutput.textContent = [
-		`/* Call site */`,
-		`@apply --spring(${mass}, ${stiffness}, ${damping}, ${velocity});`,
-		``,
-		`/* Computed by CSS @mixin --spring (51 stops) */`,
+		`/* 1. Core @apply --spring(${mass}, ${stiffness}, ${damping}, ${velocity}) */`,
 		`--spring-duration: ${formatSeconds(computedDuration)};`,
-		`--spring-easing: linear(${roundedStops});`,
+		`--spring-easing: ${formatLinear(points, computedEasingProp)};`,
+		``,
+		`/* 2. @apply --spring-transition(${mass}, ${stiffness}, ${damping}, ${velocity}) */`,
+		`transition-duration: ${formatSeconds(computedTransitionDur)};`,
+		`transition-timing-function: ${formatLinear(transitionPoints, computedTransitionTiming)};`,
+		``,
+		`/* 3. @apply --spring-animation(${mass}, ${stiffness}, ${damping}, ${velocity}) */`,
+		`animation-duration: ${formatSeconds(computedAnimationDur)};`,
+		`animation-timing-function: ${formatLinear(animationPoints, computedAnimationTiming)};`,
 		``,
 		`/* @private encapsulation check via getComputedStyle() */`,
 		`--w0: ${JSON.stringify(leakedW0)};`,
@@ -220,6 +261,22 @@ function syncFromCssEngine() {
 	if (compareDur) {
 		compareMixinDurBadge.textContent = `${formatSeconds(compareDur)} · 51 stops`;
 	}
+
+	const exTransDur = getComputedStyle(exampleSwitchThumb)
+		.getPropertyValue('--spring-duration')
+		.trim();
+	if (exTransDur) {
+		exampleTransitionDur.textContent = `${formatSeconds(exTransDur)}`;
+	}
+
+	const exAnimDur = getComputedStyle(exampleToast)
+		.getPropertyValue('--spring-duration')
+		.trim();
+	if (exAnimDur) {
+		exampleAnimationDur.textContent = `${formatSeconds(exAnimDur)}`;
+	}
+
+	scheduleHighlight();
 }
 
 function updateActivePreset(activeKey) {
@@ -232,6 +289,7 @@ function triggerPlayground() {
 	if (loopPlaygroundInput.checked) {
 		loopPlaygroundInput.checked = false;
 	}
+	playground.classList.add('has-triggered');
 	playground.classList.toggle('is-active');
 }
 
@@ -240,6 +298,16 @@ function triggerCompare() {
 		loopCompareInput.checked = false;
 	}
 	compareTracks.classList.toggle('is-active');
+}
+
+function replayExampleAnimation() {
+	if (loopExampleAnimInput.checked) {
+		loopExampleAnimInput.checked = false;
+	}
+	exampleToast.classList.remove('is-playing');
+	// Force style flush so the @keyframes animation restarts from 0%
+	void exampleToast.offsetWidth;
+	exampleToast.classList.add('is-playing');
 }
 
 for (const key of Object.keys(inputs)) {
@@ -265,6 +333,7 @@ for (const btn of presetButtons) {
 
 		// Trigger immediately so the user feels the selected preset right away
 		if (!loopPlaygroundInput.checked) {
+			playground.classList.add('has-triggered');
 			playground.classList.toggle('is-active');
 		}
 	});
@@ -272,7 +341,9 @@ for (const btn of presetButtons) {
 
 triggerPlaygroundBtn.addEventListener('click', triggerPlayground);
 playgroundTrack.addEventListener('click', triggerPlayground);
+playgroundTileStage.addEventListener('click', triggerPlayground);
 triggerCompareBtn.addEventListener('click', triggerCompare);
 compareTracks.addEventListener('click', triggerCompare);
+replayExampleAnimBtn.addEventListener('click', replayExampleAnimation);
 
 syncFromCssEngine();
