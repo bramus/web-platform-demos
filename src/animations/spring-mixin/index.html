@@ -34,6 +34,10 @@
 				<strong>Experimental Web Platform Features</strong> enabled
 				(<code>chrome://flags/#enable-experimental-web-platform-features</code>).
 			</p>
+			<p>
+				Alternatively,
+				<button type="button" class="warning-link" command="show-modal" commandfor="recording-dialog">watch a recording of this demo</button>.
+			</p>
 		</aside>
 
 		<!-- ================================================================
@@ -472,5 +476,32 @@
 			<a href="https://linear-easing-generator.netlify.app/" target="_top">Linear Easing Generator (JS reference)</a>
 		</p>
 	</footer>
+
+	<dialog id="recording-dialog" class="recording-dialog" closedby="any" aria-labelledby="recording-dialog-title">
+		<header class="recording-dialog-header">
+			<h1 id="recording-dialog-title">Demo recording: <code>@mixin --spring()</code></h1>
+			<button type="button" class="recording-dialog-close" command="close" commandfor="recording-dialog" aria-label="Close recording" autofocus>
+				<span aria-hidden="true">✕</span>
+			</button>
+		</header>
+		<div class="recording-dialog-body">
+			<video
+				id="recording-video"
+				class="recording-video"
+				controls
+				loop
+				muted
+				playsinline
+				preload="none"
+				loading="lazy"
+				width="1920"
+				height="1080"
+				poster="./recording/recording.avif"
+			>
+				<source src="./recording/recording-av1.mp4" type='video/mp4; codecs="av01.0.09M.10"'>
+				<source src="./recording/recording.mp4" type="video/mp4">
+			</video>
+		</div>
+	</dialog>
 </body>
 </html>

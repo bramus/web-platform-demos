@@ -417,4 +417,105 @@ if (typeof ResizeObserver !== 'undefined') {
 	ro.observe(compareTracks);
 }
 
+/* ==========================================================================
+   RECORDING MODAL DIALOG (Invoker Commands + light-dismiss + exit fallbacks)
+   ========================================================================== */
+
+if (!('commandForElement' in HTMLButtonElement.prototype)) {
+	import('https://esm.run/invokers-polyfill');
+}
+
+const recordingDialog = document.getElementById('recording-dialog');
+const recordingVideo = document.getElementById('recording-video');
+
+if (recordingDialog && recordingVideo) {
+	let supportsDisplayTransition;
+
+	function canTransitionDisplay() {
+		if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+		if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+			return false;
+		}
+		const probe = document.createElement('div');
+		probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+		document.body.appendChild(probe);
+		getComputedStyle(probe).display;
+		probe.style.display = 'none';
+		supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+		probe.remove();
+		return supportsDisplayTransition;
+	}
+
+	function supportsTopLayerExit() {
+		return window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay();
+	}
+
+	async function closeRecordingDialog() {
+		if (!recordingDialog.open) return;
+		if (!supportsTopLayerExit()) {
+			recordingDialog.setAttribute('data-closing', '');
+			const animations = recordingDialog.getAnimations({ subtree: true });
+			if (animations.length > 0) {
+				await Promise.race([
+					Promise.allSettled(animations.map((a) => a.finished)),
+					new Promise((resolve) => setTimeout(resolve, 600)),
+				]);
+			}
+			if (!recordingDialog.hasAttribute('data-closing')) return;
+			recordingDialog.removeAttribute('data-closing');
+		}
+		recordingDialog.close();
+	}
+
+	recordingDialog.addEventListener('command', (event) => {
+		if (event.command === 'show-modal') {
+			queueMicrotask(() => {
+				if (recordingVideo.readyState > 0) {
+					recordingVideo.currentTime = 0;
+				}
+				recordingVideo.play().catch(() => {});
+			});
+		} else if (event.command === 'close' && !supportsTopLayerExit()) {
+			event.preventDefault();
+			closeRecordingDialog();
+		}
+	});
+
+	recordingDialog.addEventListener('cancel', (event) => {
+		if (!supportsTopLayerExit()) {
+			event.preventDefault();
+			closeRecordingDialog();
+		}
+	});
+
+	recordingDialog.addEventListener('close', () => {
+		recordingDialog.returnValue = '';
+		recordingVideo.pause();
+		if (recordingVideo.readyState > 0) {
+			recordingVideo.currentTime = 0;
+		}
+	});
+
+	if (!('closedBy' in HTMLDialogElement.prototype)) {
+		const isOutside = (event) => {
+			const rect = recordingDialog.getBoundingClientRect();
+			return (
+				event.clientX < rect.left ||
+				event.clientX > rect.right ||
+				event.clientY < rect.top ||
+				event.clientY > rect.bottom
+			);
+		};
+		let pressedOutside = false;
+		recordingDialog.addEventListener('pointerdown', (event) => {
+			pressedOutside = isOutside(event);
+		});
+		recordingDialog.addEventListener('pointerup', (event) => {
+			if (pressedOutside && isOutside(event)) {
+				closeRecordingDialog();
+			}
+		});
+	}
+}
+
 syncFromCssEngine();
