@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table to Markdown Converter</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Table to Markdown</h1>
+            <p>Paste a table from Google Sheets or Excel to convert it to a Markdown table.</p>
+            <label class="control-label">
+                <input type="checkbox" id="pad-checkbox" checked>
+                Pad columns with spaces for readability
+            </label>
+        </header>
+        
+        <div class="panels">
+            <div class="panel">
+                <textarea id="input" placeholder="Paste your table here..."></textarea>
+            </div>
+            <div class="panel">
+                <textarea id="output" placeholder="Markdown output will appear here..." readonly></textarea>
+            </div>
+        </div>
+    </main>
+    <script src="./scripts.js"></script>
+</body>
+</html>

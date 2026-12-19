@@ -1,0 +1,9 @@
+{
+  "info": {
+    "title": "Table to Markdown Converter",
+    "description": "Convert tables pasted from Google Sheets or Excel directly to Markdown.",
+    "tags": ["markdown", "converter", "table", "tools"],
+    "access": "Private",
+    "template": false
+  }
+}
