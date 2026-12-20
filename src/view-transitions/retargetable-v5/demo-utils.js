@@ -1,4 +1,10 @@
-import { getRetargetableVTMode } from './retargetable-vt.js';
+const getRetargetableVTMode = () =>
+	typeof Element !== 'undefined' &&
+	typeof Element.prototype.pseudo === 'function' &&
+	typeof CSSPseudoElement === 'function' &&
+	'getBoxQuads' in CSSPseudoElement.prototype
+		? 'pseudo-element'
+		: 'fake-element';
 
 // Get a random integer between min and max (inclusive)
 export const randomNumber = (min, max) =>

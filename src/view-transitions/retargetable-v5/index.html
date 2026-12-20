@@ -41,7 +41,7 @@
 		<section class="index-hero" aria-labelledby="page-title">
 			<h1 id="page-title">Retargetable View Transitions</h1>
 			<p class="lead">
-				Standard View Transitions snap when interrupted: calling <code>startViewTransition()</code> skips the active transition to its final state before capturing the next snapshot. These four demos share a single <code>startRetargetableViewTransition()</code> module that keeps interruptions smooth by stacking accumulating Web Animations onto <code>::view-transition-group()</code>.
+				Standard View Transitions snap when interrupted: calling <code>startViewTransition()</code> skips the active transition to its final state before capturing the next snapshot. These four demos share <code>startRetargetableViewTransition()</code> from <code>view-transitions-toolkit/retargetable</code> to keep interruptions smooth by stacking accumulating Web Animations.
 			</p>
 		</section>
 
@@ -141,7 +141,7 @@
 					<span class="step-number">03</span>
 					<h3>Upfront Engine Split: <code>getBoxQuads()</code> vs. Fallback</h3>
 					<p>
-						Instead of scattering feature-check branches throughout the animation loop, <code>startRetargetableViewTransition()</code> dispatches upfront: when <code>CSSPseudoElement.prototype.getBoxQuads</code> is available (Chrome Canary), <code>startWithPseudoElement()</code> reads live mid-flight geometry directly off <code>::view-transition-image-pair()</code> with zero fake group nodes. Otherwise, <code>startWithFakeElements()</code> drives hidden <code>.fake-vt-group</code> mirrors and clones their active animations using negative <code>delay</code> offsets so both Chromium (<code>crbug.com/480074843</code>) and Safari Core Animation stay synced from frame 0.
+						Instead of scattering feature-check branches throughout the animation loop, <code>startRetargetableViewTransition()</code> dispatches upfront: when <code>CSSPseudoElement.prototype.getBoxQuads</code> is available (Chrome Canary), it reads live mid-flight geometry directly off <code>::view-transition-image-pair()</code> with zero fake group nodes. Otherwise, it drives hidden <code>.fake-vt-group</code> mirrors and clones their active animations using negative <code>delay</code> offsets so both Chromium (<code>crbug.com/480074843</code>) and Safari Core Animation stay synced from frame 0.
 					</p>
 				</article>
 
@@ -155,8 +155,8 @@
 			</div>
 
 			<div class="code-callout">
-				<h3>Shared Core API — <code>./retargetable-vt.js</code></h3>
-				<pre><code>import { startRetargetableViewTransition } from './retargetable-vt.js';
+				<h3>Shared Core API — <code>view-transitions-toolkit/retargetable</code></h3>
+				<pre><code>import { startRetargetableViewTransition } from "view-transitions-toolkit/retargetable";
 
 startRetargetableViewTransition({
   elements: [{ element: $box, propsToMonitor: ['background-color'], entryExitAnimations }],

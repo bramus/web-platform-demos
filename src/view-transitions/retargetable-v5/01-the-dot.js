@@ -1,4 +1,4 @@
-import { startRetargetableViewTransition } from './retargetable-vt.js';
+import { startRetargetableViewTransition } from "view-transitions-toolkit/retargetable";
 import { formatRect, getTimeScale, initEngineBadge, initPersistedControls, randomColor, randomNumber } from './demo-utils.js';
 
 initEngineBadge();
