@@ -107,7 +107,11 @@ document.querySelector('button#reset').addEventListener('click', (e) => {
  ************************************************/
 
 /************************************************
- * RETARGETABLE VIEW TRANSISIONS CORE LOGIC: VARS
+ * RETARGETABLE VIEW TRANSITIONS CORE LOGIC
+ ************************************************/
+
+/************************************************
+ * RETARGETABLE VIEW TRANSITIONS CORE LOGIC: VARS
  ************************************************/
 
 // List of tracked elements
@@ -125,7 +129,7 @@ const isChromium = window.navigator.userAgentData?.brands?.find(b => b.brand ===
 const geometricProps = ['scale', 'translate', 'rotate', 'transform'];
 
 /************************************************
- * RETARGETABLE VIEW TRANSISIONS CORE LOGIC: FNS
+ * RETARGETABLE VIEW TRANSITIONS CORE LOGIC: FNS
  ************************************************/
 
 const startRetargetableViewTransition = async (options) => {
@@ -157,7 +161,7 @@ const startRetargetableViewTransition = async (options) => {
 			trackedElements.set(element, {
 				// The Style Properties to monitor
 				// We convert them from kebab-case to camelCase because that’s what JS needs
-				propsToMonitor: propsToMonitor.map((p) => {
+				propsToMonitor: (propsToMonitor ?? []).map((p) => {
 					if ((p).includes('-')) {
 						return kebabToCamel(p);
 					}
@@ -324,11 +328,13 @@ const startRetargetableViewTransition = async (options) => {
 			continue;
 		}
 		
-		// Make sure the “normal” values are set on element so that the committed values
+		// Make sure the “normal” non-geometric values are set on element so that the committed values
 		// from the animations don’t override what is expected.
-		if (trackedElement.entryExitAnimations.normal) {
+		if (trackedElement.entryExitAnimations?.normal) {
 			for (const [prop, val] of Object.entries(trackedElement.entryExitAnimations.normal)) {
-				element.style[prop] = val;
+				if (!geometricProps.includes(prop)) {
+					element.style[prop] = val;
+				}
 			}
 		}
 		

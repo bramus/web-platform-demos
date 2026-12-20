@@ -166,7 +166,7 @@ const randomNumber = (min, max) => {
 
 // Get a random hex color
 const randomColor = () => {
-	return `#${randomNumber(0, 16777215).toString(16)}`;
+	return `#${randomNumber(0, 16777215).toString(16).padStart(6, '0')}`;
 }
 
 // Shuffles an array
@@ -182,11 +182,11 @@ const shuffleArray = (array) => {
 };
 
 /************************************************
- * RETARGETABLE VIEW TRANSISIONS CORE LOGIC
+ * RETARGETABLE VIEW TRANSITIONS CORE LOGIC
  ************************************************/
 
 /************************************************
- * RETARGETABLE VIEW TRANSISIONS CORE LOGIC: VARS
+ * RETARGETABLE VIEW TRANSITIONS CORE LOGIC: VARS
  ************************************************/
 
 // List of tracked elements
@@ -204,7 +204,7 @@ const isChromium = window.navigator.userAgentData?.brands?.find(b => b.brand ===
 const geometricProps = ['scale', 'translate', 'rotate', 'transform'];
 
 /************************************************
- * RETARGETABLE VIEW TRANSISIONS CORE LOGIC: FNS
+ * RETARGETABLE VIEW TRANSITIONS CORE LOGIC: FNS
  ************************************************/
 
 const startRetargetableViewTransition = async (options) => {
@@ -236,7 +236,7 @@ const startRetargetableViewTransition = async (options) => {
 			trackedElements.set(element, {
 				// The Style Properties to monitor
 				// We convert them from kebab-case to camelCase because that’s what JS needs
-				propsToMonitor: propsToMonitor.map((p) => {
+				propsToMonitor: (propsToMonitor ?? []).map((p) => {
 					if ((p).includes('-')) {
 						return kebabToCamel(p);
 					}
@@ -391,7 +391,7 @@ const startRetargetableViewTransition = async (options) => {
 	
 	// Reset the injected CSS
 	// @NOTE: We need this to apply CSS onto the pseudos, because we can’t set CSS directly onto a pseudo from within JavaScript
-	const $injectedCss = document.querySelector('#injectedcss');
+	const $injectedCss = getInjectedCssElement();
 	$injectedCss.textContent = '';
 
 	// Store t as the activeViewTransition
@@ -591,7 +591,7 @@ const startRetargetableViewTransition = async (options) => {
 		// Start the animation on the fake VT Group when debug is enabled
 		// @NOTE: We also need this for Chromium, as there we have to copy the animations from
 		// this element to the real pseudos
-		if (document.querySelector('#show-debug').checked || isChromium) {
+		if (document.querySelector('#show-debug')?.checked || isChromium) {
 			trackedElement.$fakeVTGroup.style.left = `${newX}px`;
 			trackedElement.$fakeVTGroup.style.top = `${newY}px`;
 			trackedElement.$fakeVTGroup.style.width = `${newWidth}px`;
@@ -728,7 +728,7 @@ const startRetargetableViewTransition = async (options) => {
 				}
 
 				// Clear the custom CSS
-				document.querySelector('#injectedcss').textContent = '';
+				getInjectedCssElement().textContent = '';
 			}
 		
 			// The VT was skipped
@@ -747,6 +747,17 @@ const startRetargetableViewTransition = async (options) => {
 	
 	return t;
 }
+
+// Gets (or creates) the <style id="injectedcss"> element used to style VT pseudos
+const getInjectedCssElement = () => {
+	let $style = document.querySelector('#injectedcss');
+	if (!$style) {
+		$style = document.createElement('style');
+		$style.id = 'injectedcss';
+		document.head.appendChild($style);
+	}
+	return $style;
+};
 
 // Converts kebab-case to camelCase
 const kebabToCamel = (str) => {
