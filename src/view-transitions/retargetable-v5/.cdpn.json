@@ -1,0 +1,136 @@
+{
+  "url": "https://codepen.io/editor/bramus/pen/01a294b1-41a8-7ec8-a472-409fc7c524eb/30f208af7856eabe53f5266394681f35",
+  "pen_id": "01a294b1-41a8-7ec8-a472-409fc7c524eb",
+  "profile": "bramus",
+  "last_synced_version_id": "01a294e1-a0dd-77b9-b234-c4807e796eda",
+  "last_synced_info_hash": "f4a3f25e5bb8f888c0b5f508f80ea40285b306d0d2fd2624d52a7da4d424d308",
+  "editor": "V2",
+  "info": {
+    "title": "Retargetable View Transitions",
+    "description": "Multi-page demo putting together retargetable View Transitions using accumulating animations, CSSPseudoElement.getBoxQuads() with fake-element fallback, and entry/exit animations.",
+    "tags": [
+      "animations",
+      "waapi",
+      "view-transitions",
+      "retargetable"
+    ],
+    "access": "Public",
+    "template": false
+  },
+  "files": {
+    "/.codepen/pen.config.json": {
+      "id": "01a294b1-41a7-7eb5-b5e6-ab6dd4e7b706",
+      "content_hash": "fb4d93b5634523e5c7d9f0c7ec65b8bdce67e48179a3de7aebfb7fc82ab6c37f",
+      "local_sha256": "fb4d93b5634523e5c7d9f0c7ec65b8bdce67e48179a3de7aebfb7fc82ab6c37f",
+      "is_binary": false
+    },
+    "/01-the-dot.css": {
+      "id": "01a294b1-41a7-7eb6-8957-6ffad1cddc77",
+      "content_hash": "431f35ca779a78bdecce48d5233277aa3164d61b6f78f7516baf4977ce550123",
+      "local_sha256": "431f35ca779a78bdecce48d5233277aa3164d61b6f78f7516baf4977ce550123",
+      "is_binary": false
+    },
+    "/01-the-dot.html": {
+      "id": "01a294b1-41a7-7eb7-9fdf-f5fdd40cac43",
+      "content_hash": "d1d91d72764890830a846d04ab59c0c9dc3a75cff1b5eb3a17fabee75dd894f6",
+      "local_sha256": "d1d91d72764890830a846d04ab59c0c9dc3a75cff1b5eb3a17fabee75dd894f6",
+      "is_binary": false
+    },
+    "/01-the-dot.js": {
+      "id": "01a294b1-41a7-7eb8-96e8-4228f05fc28a",
+      "content_hash": "29eb613251613d519bce630d141f4996b6d29a7c093299a2ccc2c4e0f9172428",
+      "local_sha256": "29eb613251613d519bce630d141f4996b6d29a7c093299a2ccc2c4e0f9172428",
+      "is_binary": false
+    },
+    "/02-shuffle.css": {
+      "id": "01a294b1-41a7-7eb9-b053-cc6d937e89de",
+      "content_hash": "00f157a7846614f8864a51985f5cb971b4d9fb0d1a465ff5647c6eee9ef608b6",
+      "local_sha256": "00f157a7846614f8864a51985f5cb971b4d9fb0d1a465ff5647c6eee9ef608b6",
+      "is_binary": false
+    },
+    "/02-shuffle.html": {
+      "id": "01a294b1-41a7-7eba-9b86-0590decb884d",
+      "content_hash": "29fdef28cbefcafadf95c265d75660f9abc32d123394f9959c46daf59017ac36",
+      "local_sha256": "29fdef28cbefcafadf95c265d75660f9abc32d123394f9959c46daf59017ac36",
+      "is_binary": false
+    },
+    "/02-shuffle.js": {
+      "id": "01a294b1-41a7-7ebb-ae2c-025f27afce41",
+      "content_hash": "2aca20c3b2b47e3d35be9f96ce65943a485d3ab2787c02f5fe36bbc01413b0ba",
+      "local_sha256": "2aca20c3b2b47e3d35be9f96ce65943a485d3ab2787c02f5fe36bbc01413b0ba",
+      "is_binary": false
+    },
+    "/03-entry-animations.css": {
+      "id": "01a294b1-41a7-7ebc-9d01-73f8127e25a5",
+      "content_hash": "938fd4aea2e4b039a2d3151cfe84c6260c8b254aa733a52433fe6547056e5acc",
+      "local_sha256": "938fd4aea2e4b039a2d3151cfe84c6260c8b254aa733a52433fe6547056e5acc",
+      "is_binary": false
+    },
+    "/03-entry-animations.html": {
+      "id": "01a294b1-41a7-7ebd-a063-a2c9b169323d",
+      "content_hash": "60a058e6c0a847340e7bc11c043fa2de74b82e375a05ff944e7ebf9b72290405",
+      "local_sha256": "60a058e6c0a847340e7bc11c043fa2de74b82e375a05ff944e7ebf9b72290405",
+      "is_binary": false
+    },
+    "/03-entry-animations.js": {
+      "id": "01a294b1-41a7-7ebe-a661-4ed93cff51fe",
+      "content_hash": "acdfb43c31ff45056259fbf06a8ba065348466b674d6706919523920b5571e37",
+      "local_sha256": "acdfb43c31ff45056259fbf06a8ba065348466b674d6706919523920b5571e37",
+      "is_binary": false
+    },
+    "/04-exit-animations.css": {
+      "id": "01a294b1-41a7-7ebf-a91e-a7256d1969ec",
+      "content_hash": "8c8bcded3b1280429579232374dc6053b46aa95cfc63487aad352898996ced72",
+      "local_sha256": "8c8bcded3b1280429579232374dc6053b46aa95cfc63487aad352898996ced72",
+      "is_binary": false
+    },
+    "/04-exit-animations.html": {
+      "id": "01a294b1-41a7-7ec0-94c1-6fa20c7f26c6",
+      "content_hash": "ab3b77e91d6dd949cf753dbff88d89b121ce2866313f609bdd5243bdb2486d6a",
+      "local_sha256": "ab3b77e91d6dd949cf753dbff88d89b121ce2866313f609bdd5243bdb2486d6a",
+      "is_binary": false
+    },
+    "/04-exit-animations.js": {
+      "id": "01a294b1-41a7-7ec1-837c-b0ab2ab87fd4",
+      "content_hash": "1c33bbd02ec82a72932af41900b0794cb3a98a280d695e9600062d887e39f507",
+      "local_sha256": "1c33bbd02ec82a72932af41900b0794cb3a98a280d695e9600062d887e39f507",
+      "is_binary": false
+    },
+    "/demo-utils.js": {
+      "id": "01a294b1-41a7-7ec2-89eb-2467f41e969a",
+      "content_hash": "ec01ea2379987adcf66fe9ae8ef5d654d45f1e24cad003b90579337d3a5a04d1",
+      "local_sha256": "ec01ea2379987adcf66fe9ae8ef5d654d45f1e24cad003b90579337d3a5a04d1",
+      "is_binary": false
+    },
+    "/index.css": {
+      "id": "01a294b1-41a7-7ec3-a29b-2f7da66fe2a9",
+      "content_hash": "604d5af1a81901c8cd132e2dffcc7f588ef00dac45a20660722700d79af878a2",
+      "local_sha256": "604d5af1a81901c8cd132e2dffcc7f588ef00dac45a20660722700d79af878a2",
+      "is_binary": false
+    },
+    "/index.html": {
+      "id": "01a294b1-41a7-7ec4-90b7-310404309028",
+      "content_hash": "6eb2fee5a05b8cf15bf02d6c371839ae9aaebd01ab5076178531ada3ecd8ef35",
+      "local_sha256": "6eb2fee5a05b8cf15bf02d6c371839ae9aaebd01ab5076178531ada3ecd8ef35",
+      "is_binary": false
+    },
+    "/index.js": {
+      "id": "01a294b1-41a7-7ec5-b4d9-cad4715b02e3",
+      "content_hash": "b44e5f21af13ec5d9df7c9f36fe3e45eba03c87137ff3e80c84f30ed4289b06d",
+      "local_sha256": "b44e5f21af13ec5d9df7c9f36fe3e45eba03c87137ff3e80c84f30ed4289b06d",
+      "is_binary": false
+    },
+    "/retargetable-vt.js": {
+      "id": "01a294b1-41a8-7ec5-9707-5f64d88f3e12",
+      "content_hash": "58072200fd3e52b0fcc562a5b7f8528e79eb04cae8ab8dced1ab68324cbea34e",
+      "local_sha256": "58072200fd3e52b0fcc562a5b7f8528e79eb04cae8ab8dced1ab68324cbea34e",
+      "is_binary": false
+    },
+    "/shared.css": {
+      "id": "01a294b1-41a8-7ec6-853f-b149581210c7",
+      "content_hash": "9e558e120739c01f3e75ad2287b2747d806129dbfbe6c4fdb91ed94e9539dd1a",
+      "local_sha256": "9e558e120739c01f3e75ad2287b2747d806129dbfbe6c4fdb91ed94e9539dd1a",
+      "is_binary": false
+    }
+  }
+}
