@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retargetable View Transitions with CSSPseudoElement (ACCUMULATE)</title>
+    <meta name="description" content="Retargetable View Transitions using CSSPseudoElement.getBoxQuads() with the accumulate animation approach.">
+  </head>
+  <body>
+    <div id="controls">
+      <label>
+        <input type="checkbox" id="use-retargetable" checked> Retargetable View Transition
+      </label>
+      <label>
+        <input type="checkbox" id="show-debug" checked> Debug
+      </label>
+    </div>
+
+    <p id="notice" hidden>
+      Your browser does not support <code>CSSPseudoElement.getBoxQuads()</code>. Accumulating animations still work, but mid-flight <code>F</code> bounds require Chrome Canary with Experimental Web Platform Features enabled.
+    </p>
+
+    <div class="box" id="box"></div>
+    <div class="box box--debug" id="before" inert>F</div>
+    <div class="box box--debug" id="after" inert>T</div>
+
+    <div id="dump"></div>
+
+    <style id="injectedcss"></style>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

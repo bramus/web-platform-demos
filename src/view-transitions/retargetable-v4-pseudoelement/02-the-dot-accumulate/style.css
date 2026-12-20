@@ -1,0 +1,118 @@
+@layer view-transitions {
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 2s;
+  }
+
+  ::view-transition-old(box),
+  ::view-transition-new(box) {
+    height: 100%;
+  }
+
+  /* Make sure timing is inherited */
+  /* CSSWG: https://github.com/w3c/csswg-drafts/issues/11546 */
+  :root::view-transition-image-pair(*),
+  :root::view-transition-new(*),
+  :root::view-transition-old(*) {
+    animation-timing-function: inherit;
+  }
+
+  html {
+    view-transition-name: none;
+  }
+
+  #box {
+    view-transition-name: box;
+  }
+}
+
+@layer demo.support {
+  .box {
+    width: 2em;
+    height: auto;
+    aspect-ratio: 1;
+    background: blue;
+    border-radius: 50%;
+
+    top: 50%;
+    left: 50%;
+    position: fixed;
+    translate: -50% -50%;
+    transform-origin: center;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  }
+
+  #controls {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 10;
+
+    gap: 0.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+  }
+
+  #notice {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    translate: -50% 0;
+    margin: 0;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.5rem;
+    background: #fff3cd;
+    border: 1px solid #e0c26b;
+    color: #5c4400;
+    font-size: 0.875rem;
+    pointer-events: none;
+  }
+}
+
+@layer debug {
+  .box--debug {
+    display: grid;
+    place-content: center;
+    translate: none;
+
+    background: lightyellow;
+    outline: 1px dotted hotpink;
+    outline-offset: -1px;
+    z-index: -1;
+
+    &#before {
+      background: #eee;
+    }
+  }
+
+  #dump {
+    position: fixed;
+    top: 0;
+    left: 0;
+    opacity: 0.65;
+    font-family: monospace;
+    padding: 0.5rem;
+    white-space: pre-wrap;
+    pointer-events: none;
+  }
+
+  html:not(:has(#show-debug:checked)) {
+    .box--debug,
+    #dump {
+      visibility: hidden;
+    }
+  }
+}

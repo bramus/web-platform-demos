@@ -1,0 +1,41 @@
+{
+  "url": "https://codepen.io/editor/bramus/pen/01a2944e-29db-7c68-89c3-e39e9be6320a/e87d798df04e1871d9c333985e263693",
+  "pen_id": "01a2944e-29db-7c68-89c3-e39e9be6320a",
+  "profile": "bramus",
+  "last_synced_version_id": "01a2944e-29db-7c69-861b-3444ae9d6066",
+  "last_synced_info_hash": "54c4bd790af0a8f883fa40d53a948172ea71af1d56510d83a132dc10f48068a7",
+  "editor": "V2",
+  "info": {
+    "title": "Retargetable View Transitions with CSSPseudoElement (ACCUMULATE)",
+    "description": "Retargetable View Transitions using CSSPseudoElement.getBoxQuads() with the accumulate animation approach.",
+    "tags": [],
+    "access": "Private",
+    "template": false
+  },
+  "files": {
+    "/.codepen/pen.config.json": {
+      "id": "01a2944e-29db-7c63-ab63-4179a3ff5710",
+      "content_hash": "96893d4ac0dbf27cc754c4d17bdd4ed9282007800c9524dac1306fe75ba878c6",
+      "local_sha256": "96893d4ac0dbf27cc754c4d17bdd4ed9282007800c9524dac1306fe75ba878c6",
+      "is_binary": false
+    },
+    "/index.html": {
+      "id": "01a2944e-29db-7c64-90b0-e3dc7cbe260d",
+      "content_hash": "a38b3bb33d528b48a2d9c8036007431c58092b55f7ddb8895da9a4b40821606b",
+      "local_sha256": "a38b3bb33d528b48a2d9c8036007431c58092b55f7ddb8895da9a4b40821606b",
+      "is_binary": false
+    },
+    "/script.js": {
+      "id": "01a2944e-29db-7c65-9567-8d11f96ea04a",
+      "content_hash": "5d493f2c8b226484d5c30cdf130a27d721eb7c9d2c800513f36d24b9d697ba95",
+      "local_sha256": "5d493f2c8b226484d5c30cdf130a27d721eb7c9d2c800513f36d24b9d697ba95",
+      "is_binary": false
+    },
+    "/style.css": {
+      "id": "01a2944e-29db-7c66-8eae-7dcaed396d5c",
+      "content_hash": "8f1c7ea2c325d8c65f79c1acb5f7f1e40de8252924afd7d6a05e24b84c26dbd3",
+      "local_sha256": "8f1c7ea2c325d8c65f79c1acb5f7f1e40de8252924afd7d6a05e24b84c26dbd3",
+      "is_binary": false
+    }
+  }
+}
