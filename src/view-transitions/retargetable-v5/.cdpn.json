@@ -2,7 +2,7 @@
   "url": "https://codepen.io/editor/bramus/pen/01a294b1-41a8-7ec8-a472-409fc7c524eb/30f208af7856eabe53f5266394681f35",
   "pen_id": "01a294b1-41a8-7ec8-a472-409fc7c524eb",
   "profile": "bramus",
-  "last_synced_version_id": "01a29522-eeac-7daa-8d5b-c73fd6068787",
+  "last_synced_version_id": "01a29531-09cc-739c-a217-8915c668e42d",
   "last_synced_info_hash": "f4a3f25e5bb8f888c0b5f508f80ea40285b306d0d2fd2624d52a7da4d424d308",
   "editor": "V2",
   "info": {
@@ -104,14 +104,14 @@
     },
     "/index.css": {
       "id": "01a294b1-41a7-7ec3-a29b-2f7da66fe2a9",
-      "content_hash": "604d5af1a81901c8cd132e2dffcc7f588ef00dac45a20660722700d79af878a2",
-      "local_sha256": "604d5af1a81901c8cd132e2dffcc7f588ef00dac45a20660722700d79af878a2",
+      "content_hash": "a37db0374a11432aae21cab017a53300e02d71c6e0b35fe40fb0415a74ace0fd",
+      "local_sha256": "a37db0374a11432aae21cab017a53300e02d71c6e0b35fe40fb0415a74ace0fd",
       "is_binary": false
     },
     "/index.html": {
       "id": "01a294b1-41a7-7ec4-90b7-310404309028",
-      "content_hash": "95c69be7a7fac07aa004c3ab648c51b64636d592b8d08c80fe10f92802cdb17a",
-      "local_sha256": "95c69be7a7fac07aa004c3ab648c51b64636d592b8d08c80fe10f92802cdb17a",
+      "content_hash": "9bf17884c37e42984a714e488eeafb0ea2b5b3231be095a9b003768e70a07ba1",
+      "local_sha256": "9bf17884c37e42984a714e488eeafb0ea2b5b3231be095a9b003768e70a07ba1",
       "is_binary": false
     },
     "/index.js": {
@@ -128,8 +128,8 @@
     },
     "/shared.css": {
       "id": "01a294b1-41a8-7ec6-853f-b149581210c7",
-      "content_hash": "9e558e120739c01f3e75ad2287b2747d806129dbfbe6c4fdb91ed94e9539dd1a",
-      "local_sha256": "9e558e120739c01f3e75ad2287b2747d806129dbfbe6c4fdb91ed94e9539dd1a",
+      "content_hash": "0328c68d741650118ae42c8d5c21656a4439ec5c15be721159fc7ba1c053e9f3",
+      "local_sha256": "0328c68d741650118ae42c8d5c21656a4439ec5c15be721159fc7ba1c053e9f3",
       "is_binary": false
     }
   }
