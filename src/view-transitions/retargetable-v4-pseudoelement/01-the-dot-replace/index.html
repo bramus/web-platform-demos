@@ -4,15 +4,29 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="./style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pen</title>
+    <title>Retargetable View Transitions with CSSPseudoElement (REPLACE)</title>
+    <meta name="description" content="Retargetable View Transitions using CSSPseudoElement.getBoxQuads() with the replace animation approach.">
   </head>
   <body>
-		<div class="box" id="box"></div>
-		<div class="box box--debug" id="before">F</div>
-		<div class="box box--debug" id="after">T</div>
-		
-		<div id="dump"></div>
-		
+    <div id="controls">
+      <label>
+        <input type="checkbox" id="use-retargetable" checked> Retargetable View Transition
+      </label>
+      <label>
+        <input type="checkbox" id="show-debug" checked> Debug
+      </label>
+    </div>
+
+    <p id="notice" hidden>
+      Your browser does not support <code>CSSPseudoElement.getBoxQuads()</code>. Enable Experimental Web Platform Features in Chrome Canary to see mid-flight geometry capture.
+    </p>
+
+    <div class="box" id="box"></div>
+    <div class="box box--debug" id="before" inert>F</div>
+    <div class="box box--debug" id="after" inert>T</div>
+
+    <div id="dump"></div>
+
     <script src="./script.js"></script>
   </body>
 </html>
