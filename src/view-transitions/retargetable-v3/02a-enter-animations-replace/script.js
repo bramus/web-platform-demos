@@ -121,6 +121,9 @@ let activeViewTransition = null;
 // @NOTE: We need this to work around https://crbug.com/480074843
 const isChromium = window.navigator.userAgentData?.brands?.find(b => b.brand === 'Chromium');
 
+// Geometric properties whose mid-flight effect is absorbed into $fakeVTGroup's bounding box on retargeting
+const geometricProps = ['scale', 'translate', 'rotate', 'transform'];
+
 /************************************************
  * RETARGETABLE VIEW TRANSISIONS CORE LOGIC: FNS
  ************************************************/
@@ -204,7 +207,10 @@ const startRetargetableViewTransition = async (options) => {
 			const trackedElement = trackedElements.get(element);
 			
 			// Store last known VT-name
-			trackedElement.lastKnownViewTransitionName = trackedElement.styles.after.viewTransitionName;
+			trackedElement.lastKnownViewTransitionName =
+				trackedElement.styles.after?.viewTransitionName ??
+				trackedElement.lastKnownViewTransitionName ??
+				element.style.viewTransitionName;
 			
 			// Reset the recorded boxRect, styles, and propValues
 			trackedElement.boxRect = {
@@ -239,21 +245,36 @@ const startRetargetableViewTransition = async (options) => {
 		if (activeViewTransition) {
 			
 			// Make sure the mid-flight animations values are committed before reading the styles
-			trackedElement.$fakeVTContents.getAnimations().forEach(animation => {
+			const contentsAnimations = trackedElement.$fakeVTContents.getAnimations();
+			contentsAnimations.forEach(animation => {
 				animation.pause();
 				animation.commitStyles();
 			});
 			
-			// Store the before box and styles
+			// Store the before box and styles (while animations are still paused so rect & computed styles reflect mid-flight state)
 			trackedElement.boxRect.before = trackedElement.$fakeVTContents.getBoundingClientRect();
 			trackedElement.styles.before = getComputedStyle(trackedElement.$fakeVTContents);
 
-			trackedElement.$fakeVTContents.style.opacity = '';
-			trackedElement.$fakeVTContents.style.scale = '';
-			
-			// Now copy those styles onto the real element, so that the next snapshot can be correct
+			// Store old values for all props BEFORE cancelling/resetting $fakeVTContents
 			for (const prop of trackedElement.propsToMonitor) {
-				element.style[prop] = trackedElement.styles.before[prop];
+				trackedElement.propValues.before[prop] = trackedElement.styles.before[prop];
+			}
+
+			// Cancel old animations on $fakeVTContents so they don’t keep overriding inline styles
+			contentsAnimations.forEach(animation => animation.cancel());
+
+			// Clear geometric styles on $fakeVTContents since they are now baked into boxRect.before (animated on $fakeVTGroup)
+			for (const prop of geometricProps) {
+				trackedElement.$fakeVTContents.style[prop] = '';
+			}
+			trackedElement.$fakeVTContents.style.transformOrigin = '';
+			
+			// Now copy non-geometric styles (e.g. opacity, backgroundColor) onto the real element,
+			// so that the next old snapshot reflects the mid-flight appearance
+			for (const prop of trackedElement.propsToMonitor) {
+				if (!geometricProps.includes(prop)) {
+					element.style[prop] = trackedElement.propValues.before[prop];
+				}
 			}
 		}
 
@@ -261,12 +282,11 @@ const startRetargetableViewTransition = async (options) => {
 		else {
 			trackedElement.boxRect.before = element.getBoundingClientRect();
 			trackedElement.styles.before = getComputedStyle(element);
-		}
-		
-		// Store old values for all props
-		// @TODO: Do we need to get some from the boxRect?
-		for (const prop of trackedElement.propsToMonitor) {
-			trackedElement.propValues.before[prop] = trackedElement.styles.before[prop];
+
+			// Store old values for all props
+			for (const prop of trackedElement.propsToMonitor) {
+				trackedElement.propValues.before[prop] = trackedElement.styles.before[prop];
+			}
 		}
 		
 		// Make sure isEntryAnimation is up-to-date
@@ -327,7 +347,15 @@ const startRetargetableViewTransition = async (options) => {
 	}
 	
 	// Wait for the snapshots to have been taken
-	await t.ready;
+	try {
+		await t.ready;
+	} catch {
+		// Transition was skipped before becoming ready
+		if (activeViewTransition === t) {
+			activeViewTransition = null;
+		}
+		return t;
+	}
 	
 	// Set up the animations on the faked elements
 	// and copy ’m over to the VT pseudos
@@ -364,6 +392,9 @@ const startRetargetableViewTransition = async (options) => {
 		const oldHeight = trackedElement.boxRect.before.height;
 		const newHeight = trackedElement.boxRect.after.height;
 
+		// Cancel previous replace animations on $fakeVTGroup so they don’t pile up
+		trackedElement.$fakeVTGroup.getAnimations().forEach(a => a.cancel());
+
 		// @NOTE: It is safe to use px value in the translate, because we got the values through getBoundingClientRect
 		const fakeVTGroupKeyframes = [
 			{ width: `${oldWidth}px`, height: `${oldHeight}px`, transform: 'none', left: `${newX}px`, top: `${newY}px`, translate: `${oldX - newX}px ${oldY - newY}px` },
@@ -377,22 +408,34 @@ const startRetargetableViewTransition = async (options) => {
 		});
 
 		// Copy ALL $fakeVTGroup’s animations to the `::view-transition-group(element)` pseudo
-		const animations = trackedElement.$fakeVTGroup.getAnimations();
 		trackedElement.lastKnownViewTransitionName = trackedElement.styles.after.viewTransitionName; // @NOTE: Always get it from the after, because we don’t always read before stuff from the OG element
+		const pseudoSelector = `::view-transition-group(${trackedElement.lastKnownViewTransitionName})`;
+
+		// Cancel any previous WAAPI animations on the pseudo so they don’t pile up
+		document.getAnimations().filter(a => {
+			return a.effect?.target === document.documentElement &&
+				a.effect?.pseudoElement === pseudoSelector &&
+				!a.animationName;
+		}).forEach(a => a.cancel());
+
+		const animations = trackedElement.$fakeVTGroup.getAnimations();
 		applyAnimations(
 			animations,
 			document.documentElement,
-			`::view-transition-group(${trackedElement.lastKnownViewTransitionName})`
+			pseudoSelector
 		);
 
-		// Animate the fakeVTContents based on propsToMonitor
+		// Animate the fakeVTContents based on non-geometric propsToMonitor
+		// (geometric props like scale/translate from a prior entry animation are already baked into $fakeVTGroup’s rect)
 		const fakeVTContentsKeyframes = [
 			{ },
 			{ }
 		];
 		for (const prop of trackedElement.propsToMonitor) {
-			fakeVTContentsKeyframes[0][prop] = trackedElement.propValues.before[prop];
-			fakeVTContentsKeyframes[1][prop] = trackedElement.propValues.after[prop];
+			if (!geometricProps.includes(prop)) {
+				fakeVTContentsKeyframes[0][prop] = trackedElement.propValues.before[prop];
+				fakeVTContentsKeyframes[1][prop] = trackedElement.propValues.after[prop];
+			}
 		}
 		
 		// Also animate the props that are getting animated on the old/new pseudos
@@ -431,6 +474,7 @@ const startRetargetableViewTransition = async (options) => {
 			}
 		}
 		
+		trackedElement.$fakeVTContents.getAnimations().forEach(a => a.cancel());
 		trackedElement.$fakeVTContents.animate(fakeVTContentsKeyframes, {
 			duration,
 			easing,
@@ -460,10 +504,11 @@ const startRetargetableViewTransition = async (options) => {
 			if (!wasSkipped) {
 				for (const { element } of options.elements) {
 					const trackedElement = trackedElements.get(element);
+					if (!trackedElement) continue;
 					
 					// Clear the generated fake-vt-* elements
 					trackedElement.$fakeVTGroup.remove();
-					trackedElement.$fakeVTContents.remove()
+					trackedElement.$fakeVTContents.remove();
 					
 					// Clear the entry from the WeakMap
 					trackedElements.delete(element);
@@ -476,8 +521,10 @@ const startRetargetableViewTransition = async (options) => {
 				// @TODO: Implement this (this will require keepin track of more things)
 			}
 		
-			// Clear the activeViewTransition
-			activeViewTransition = null;
+			// Clear the activeViewTransition only if it is still this transition
+			if (activeViewTransition === t) {
+				activeViewTransition = null;
+			}
 
 		})
 	;
@@ -505,11 +552,19 @@ const applyAnimations = (animations, target, pseudoElement = null) => {
 				delay: timing.delay,
 				direction: timing.direction,
 				fill: timing.fill,
+				composite: anim.effect.composite,
 				pseudoElement,
 			});
 
-			newAnim.ready.then(() => {
+			if (anim.currentTime !== null) {
 				newAnim.currentTime = anim.currentTime;
+			}
+			newAnim.playbackRate = anim.playbackRate;
+
+			newAnim.ready.then(() => {
+				if (anim.currentTime !== null) {
+					newAnim.currentTime = anim.currentTime;
+				}
 				newAnim.playbackRate = anim.playbackRate;
 
 				if (anim.playState === "paused") {

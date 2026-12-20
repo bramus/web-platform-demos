@@ -200,6 +200,9 @@ let activeViewTransition = null;
 // @NOTE: We need this to work around https://crbug.com/480074843
 const isChromium = window.navigator.userAgentData?.brands?.find(b => b.brand === 'Chromium');
 
+// Geometric properties that animate on ::view-transition-group (and $fakeVTGroup) via accumulate
+const geometricProps = ['scale', 'translate', 'rotate', 'transform'];
+
 /************************************************
  * RETARGETABLE VIEW TRANSISIONS CORE LOGIC: FNS
  ************************************************/
@@ -271,6 +274,9 @@ const startRetargetableViewTransition = async (options) => {
 				isEntryAnimation: false,
 				isExitAnimation: false,
 
+				// Persistent styles to keep on ::view-transition-group (e.g. transformOrigin for an in-flight entry animation)
+				groupStyles: {},
+
 				// The fake pseudos
 				$fakeVTGroup,
 				$fakeVTContents,
@@ -285,7 +291,10 @@ const startRetargetableViewTransition = async (options) => {
 			// @TODO: Verify that the propsToMonitor have not changed (?)
 			
 			// Store last known VT-name
-			trackedElement.lastKnownViewTransitionName = trackedElement.styles.after.viewTransitionName;
+			trackedElement.lastKnownViewTransitionName =
+				trackedElement.styles.after?.viewTransitionName ??
+				trackedElement.lastKnownViewTransitionName ??
+				element.style.viewTransitionName;
 			
 			// Reset the recorded boxRect, styles, and propValues
 			trackedElement.boxRect = {
@@ -320,26 +329,32 @@ const startRetargetableViewTransition = async (options) => {
 		if (activeViewTransition) {
 			
 			// Make sure the mid-flight animations values are committed before reading the styles
-			trackedElement.$fakeVTContents.getAnimations().forEach(animation => {
+			const contentsAnimations = trackedElement.$fakeVTContents.getAnimations();
+			contentsAnimations.forEach(animation => {
 				animation.pause();
 				animation.commitStyles();
 			});
 			
-			// Make sure the “normal” values are set on $fakeVTContents
-			// @TODO: Why did I add this again? This doesn’t seem to do anything …
-			if (trackedElement.entryExitAnimations.normal) {
-				for (const [prop, val] of Object.entries(trackedElement.entryExitAnimations.normal)) {
-					trackedElement.$fakeVTContents.style[prop] = val;
-				}
-			}
-			
 			// Store the before box and styles
 			trackedElement.boxRect.before = element.getBoundingClientRect(); // Because of ACCUMULATE, we need the REAL element’s position
 			trackedElement.styles.before = getComputedStyle(trackedElement.$fakeVTContents);
-			
-			// Now copy those styles onto the real element, so that the next snapshot can be correct
+
+			// Store old values for non-geometric props BEFORE cancelling old animations
 			for (const prop of trackedElement.propsToMonitor) {
-				element.style[prop] = trackedElement.styles.before[prop];
+				if (!geometricProps.includes(prop)) {
+					trackedElement.propValues.before[prop] = trackedElement.styles.before[prop];
+				}
+			}
+
+			// Cancel old animations on $fakeVTContents so they don’t keep overriding inline styles
+			contentsAnimations.forEach(animation => animation.cancel());
+			
+			// Copy non-geometric styles (e.g. opacity, backgroundColor) onto the real element,
+			// so that the next old snapshot reflects the mid-flight appearance
+			for (const prop of trackedElement.propsToMonitor) {
+				if (!geometricProps.includes(prop)) {
+					element.style[prop] = trackedElement.propValues.before[prop];
+				}
 			}
 		}
 
@@ -347,12 +362,13 @@ const startRetargetableViewTransition = async (options) => {
 		else {
 			trackedElement.boxRect.before = element.getBoundingClientRect();
 			trackedElement.styles.before = getComputedStyle(element);
-		}
-		
-		// Store old values for all props
-		// @TODO: Do we need to get some from the boxRect?
-		for (const prop of trackedElement.propsToMonitor) {
-			trackedElement.propValues.before[prop] = trackedElement.styles.before[prop];
+
+			// Store old values for non-geometric props
+			for (const prop of trackedElement.propsToMonitor) {
+				if (!geometricProps.includes(prop)) {
+					trackedElement.propValues.before[prop] = trackedElement.styles.before[prop];
+				}
+			}
 		}
 		
 		// Make sure isEntryAnimation is up-to-date
@@ -374,21 +390,9 @@ const startRetargetableViewTransition = async (options) => {
 	await t.updateCallbackDone;
 	
 	// Reset the injected CSS
-	// @NOTE: We need this to apply CSS onto the pseudos, because we can’t set CSS directly onto a pseudo from with JavaScript
-	document.querySelector('#injectedcss').innerText = `
-		@keyframes clear-transform {
-			from, to {
-				transform: none;
-				translate: none;
-			}
-		}
-		@keyframes clear-width-and-height {
-			from {
-				width: revert;
-				height: revert;
-			}
-		}
-	`;
+	// @NOTE: We need this to apply CSS onto the pseudos, because we can’t set CSS directly onto a pseudo from within JavaScript
+	const $injectedCss = document.querySelector('#injectedcss');
+	$injectedCss.textContent = '';
 
 	// Store t as the activeViewTransition
 	// @NOTE: We do this _after_ `updateCallbackDone` because if we did it before that promise resolved,
@@ -407,14 +411,13 @@ const startRetargetableViewTransition = async (options) => {
 			continue;
 		}
 		
-		// Make sure the “normal” values are set on element so that the read values
-		// further down are correct
-		// @TODO: This clearly has an effect … by why again did I add this?
-		if (trackedElement.entryExitAnimations.normal) {
+		// Make sure the “normal” non-geometric values (e.g. opacity: 1) are set on element
+		// so that the new snapshot and read values further down are correct
+		if (trackedElement.entryExitAnimations?.normal) {
 			for (const [prop, val] of Object.entries(trackedElement.entryExitAnimations.normal)) {
-				element.style[prop] = val;
-				
-				// @TODO: Do we need some magic here to calc the diff between the current value and the normal value?
+				if (!geometricProps.includes(prop)) {
+					element.style[prop] = val;
+				}
 			}
 		}
 		
@@ -422,10 +425,11 @@ const startRetargetableViewTransition = async (options) => {
 		trackedElement.boxRect.after = element.getBoundingClientRect();
 		trackedElement.styles.after = getComputedStyle(element);
 		
-		// Store new values for all props
-		// @TODO: Do we need to get some from the boxRect?
+		// Store new values for non-geometric props
 		for (const prop of trackedElement.propsToMonitor) {
-			trackedElement.propValues.after[prop] = trackedElement.styles.after[prop];
+			if (!geometricProps.includes(prop)) {
+				trackedElement.propValues.after[prop] = trackedElement.styles.after[prop];
+			}
 		}
 		
 		// Make sure isExitAnimation is up-to-date
@@ -433,7 +437,15 @@ const startRetargetableViewTransition = async (options) => {
 	}
 	
 	// Wait for the snapshots to have been taken
-	await t.ready;
+	try {
+		await t.ready;
+	} catch {
+		// Transition was skipped before becoming ready
+		if (activeViewTransition === t) {
+			activeViewTransition = null;
+		}
+		return t;
+	}
 	
 	// Set up the animations on the faked elements
 	// and copy ’m over to the VT pseudos
@@ -461,9 +473,10 @@ const startRetargetableViewTransition = async (options) => {
 		// Store the vtName in a local var
 		// We fall back to the after styles name here because the lastKnownOne is not set when the first VT runs
 		const vtName = trackedElement.lastKnownViewTransitionName ?? trackedElement.styles.after.viewTransitionName;
+		const escapedVtName = CSS.escape(vtName);
 		
 		// Animate the fakeVTGroup
-		// @NOTE: We rely only the boxRects for this
+		// @NOTE: We rely on the boxRects for layout deltas, and on entry/exit geometric keyframes for entering/exiting elements
 		const oldX = trackedElement.boxRect.before.left;
 		const oldY = trackedElement.boxRect.before.top;
 		const newX = trackedElement.boxRect.after.left;
@@ -473,32 +486,107 @@ const startRetargetableViewTransition = async (options) => {
 		const newWidth = trackedElement.boxRect.after.width;
 		const oldHeight = trackedElement.boxRect.before.height;
 		const newHeight = trackedElement.boxRect.after.height;
-		
-		// @NOTE: It is safe to use px value in the translate, because we got the values through getBoundingClientRect
-		const relativeGroupKeyframes = [
-			{ composite: "accumulate", easing, translate: `${oldX - newX}px ${oldY - newY}px`, width: `${oldWidth - newWidth}px`, height: `${oldHeight- newHeight}px` },
-			{ composite: "accumulate", easing },
-		];
-		
-		console.log({
-			element,
-			boxRectBefore: trackedElement.boxRect.before,
-			boxRectAfter: trackedElement.boxRect.after,
-			relativeGroupKeyframes,
-		});
-		
-		// Set left and right on the pseudo
-		// but to make that work, also counteract the transform
-		document.querySelector('#injectedcss').innerText += `
-			::view-transition-group(${vtName}) {
-			  animation-name: -ua-view-transition-group-anim-${vtName}, clear-transform, clear-width-and-height;
+
+		// Build accumulating keyframes for ::view-transition-group (and $fakeVTGroup)
+		// @NOTE: Do not put `easing` on the keyframes as well as the timing options, or it will double-ease!
+		let relativeGroupKeyframes;
+		if (trackedElement.isEntryAnimation && trackedElement.entryExitAnimations?.entry) {
+			const fromKf = {};
+			const toKf = {};
+			if (trackedElement.entryExitAnimations.entry.from) {
+				for (const [prop, val] of Object.entries(trackedElement.entryExitAnimations.entry.from)) {
+					if (geometricProps.includes(prop)) {
+						fromKf[prop] = val;
+					}
+				}
+			}
+			if (trackedElement.entryExitAnimations.entry.to) {
+				for (const [prop, val] of Object.entries(trackedElement.entryExitAnimations.entry.to)) {
+					if (geometricProps.includes(prop)) {
+						toKf[prop] = val;
+					}
+				}
+			}
+			if (trackedElement.entryExitAnimations.entry.styles) {
+				Object.assign(trackedElement.groupStyles, trackedElement.entryExitAnimations.entry.styles);
+			}
+			relativeGroupKeyframes = [fromKf, toKf];
+		} else if (trackedElement.isExitAnimation && trackedElement.entryExitAnimations?.exit) {
+			const fromKf = {};
+			const toKf = {};
+			if (trackedElement.entryExitAnimations.exit.from) {
+				for (const [prop, val] of Object.entries(trackedElement.entryExitAnimations.exit.from)) {
+					if (geometricProps.includes(prop)) {
+						fromKf[prop] = val;
+					}
+				}
+			}
+			if (trackedElement.entryExitAnimations.exit.to) {
+				for (const [prop, val] of Object.entries(trackedElement.entryExitAnimations.exit.to)) {
+					if (geometricProps.includes(prop)) {
+						toKf[prop] = val;
+					}
+				}
+			}
+			if (trackedElement.entryExitAnimations.exit.styles) {
+				Object.assign(trackedElement.groupStyles, trackedElement.entryExitAnimations.exit.styles);
+			}
+			relativeGroupKeyframes = [fromKf, toKf];
+		} else {
+			// @NOTE: It is safe to use px value in the translate, because we got the values through getBoundingClientRect
+			relativeGroupKeyframes = [
+				{
+					translate: `${oldX - newX}px ${oldY - newY}px`,
+					width: `${oldWidth - newWidth}px`,
+					height: `${oldHeight - newHeight}px`,
+				},
+				{
+					translate: '0px 0px',
+					width: '0px',
+					height: '0px',
+				},
+			];
+		}
+
+		// Serialize persistent group styles (e.g. transform-origin for an in-flight entry animation)
+		const groupStylesCss = Object.entries(trackedElement.groupStyles)
+			.map(([prop, val]) => `${camelToKebab(prop)}: ${val};`)
+			.join('\n\t\t\t\t');
+
+		// Position the group pseudo at its final box and disable the UA group animation so our accumulating animations own it
+		$injectedCss.textContent += `
+			::view-transition-group(${escapedVtName}) {
+				animation-name: none;
 				animation-duration: ${duration}ms;
+				transform: none;
 				left: ${newX}px;
 				top: ${newY}px;
 				width: ${newWidth}px;
 				height: ${newHeight}px;
+				${groupStylesCss}
 			}
 		`;
+
+		// For entering/exiting elements, geometric transforms now run on ::view-transition-group via accumulate,
+		// so let ::view-transition-new/old(:only-child) handle only the opacity fade
+		if (trackedElement.isEntryAnimation) {
+			$injectedCss.textContent += `
+				html:root::view-transition-new(${escapedVtName}):only-child {
+					animation-name: -ua-view-transition-fade-in;
+					animation-timing-function: ${easing};
+					transform-origin: initial;
+				}
+			`;
+		}
+		if (trackedElement.isExitAnimation) {
+			$injectedCss.textContent += `
+				html:root::view-transition-old(${escapedVtName}):only-child {
+					animation-name: -ua-view-transition-fade-out;
+					animation-timing-function: ${easing};
+					transform-origin: initial;
+				}
+			`;
+		}
 		
 		// Start the animation on the fake VT Group when debug is enabled
 		// @NOTE: We also need this for Chromium, as there we have to copy the animations from
@@ -508,6 +596,9 @@ const startRetargetableViewTransition = async (options) => {
 			trackedElement.$fakeVTGroup.style.top = `${newY}px`;
 			trackedElement.$fakeVTGroup.style.width = `${newWidth}px`;
 			trackedElement.$fakeVTGroup.style.height = `${newHeight}px`;
+			for (const [prop, val] of Object.entries(trackedElement.groupStyles)) {
+				trackedElement.$fakeVTGroup.style[prop] = val;
+			}
 			
 			trackedElement.$fakeVTGroup.animate(relativeGroupKeyframes, {
 				duration,
@@ -538,9 +629,9 @@ const startRetargetableViewTransition = async (options) => {
 			
 			// Cancel all previous accumulated animations on the pseudo
 			document.getAnimations().filter(a => {
-				return a.effect.target === document.documentElement &&
-					a.effect.pseudoElement === `::view-transition-group(${vtName})` &&
-					a.effect.composite === 'accumulate'
+				return a.effect?.target === document.documentElement &&
+					a.effect?.pseudoElement === `::view-transition-group(${vtName})` &&
+					a.effect?.composite === 'accumulate';
 			}).forEach(a => {
 				a.cancel();
 			});
@@ -550,52 +641,53 @@ const startRetargetableViewTransition = async (options) => {
 			applyAnimations(animations, document.documentElement, `::view-transition-group(${vtName})`);
 		}
 
-		// Animate the fakeVTContents based on propsToMonitor
+		// Animate the fakeVTContents based on non-geometric propsToMonitor (e.g. opacity, backgroundColor)
 		const fakeVTContentsKeyframes = [
 			{ },
 			{ }
 		];
 		for (const prop of trackedElement.propsToMonitor) {
-			fakeVTContentsKeyframes[0][prop] = trackedElement.propValues.before[prop];
-			fakeVTContentsKeyframes[1][prop] = trackedElement.propValues.after[prop];
+			if (!geometricProps.includes(prop)) {
+				fakeVTContentsKeyframes[0][prop] = trackedElement.propValues.before[prop];
+				fakeVTContentsKeyframes[1][prop] = trackedElement.propValues.after[prop];
+			}
 		}
 		
-		// Also animate the props that are getting animated on the old/new pseudos
+		// Also animate non-geometric entry/exit props (e.g. opacity) on $fakeVTContents
 		if (trackedElement.isEntryAnimation && trackedElement.entryExitAnimations?.entry) {
 			if (trackedElement.entryExitAnimations.entry.from) {
 				for (const [prop, val] of Object.entries(trackedElement.entryExitAnimations.entry.from)) {
-					fakeVTContentsKeyframes[0][prop] = val;
+					if (!geometricProps.includes(prop)) {
+						fakeVTContentsKeyframes[0][prop] = val;
+					}
 				}
 			}
 			if (trackedElement.entryExitAnimations.entry.to) {
 				for (const [prop, val] of Object.entries(trackedElement.entryExitAnimations.entry.to)) {
-					fakeVTContentsKeyframes[1][prop] = val;
-				}
-			}
-			if (trackedElement.entryExitAnimations.entry.styles) {
-				for (const [prop, val] of Object.entries(trackedElement.entryExitAnimations.entry.styles)) {
-					trackedElement.$fakeVTContents.style[prop] = val;
+					if (!geometricProps.includes(prop)) {
+						fakeVTContentsKeyframes[1][prop] = val;
+					}
 				}
 			}
 		}
 		if (trackedElement.isExitAnimation && trackedElement.entryExitAnimations?.exit) {
 			if (trackedElement.entryExitAnimations.exit.from) {
 				for (const [prop, val] of Object.entries(trackedElement.entryExitAnimations.exit.from)) {
-					fakeVTContentsKeyframes[0][prop] = val;
+					if (!geometricProps.includes(prop)) {
+						fakeVTContentsKeyframes[0][prop] = val;
+					}
 				}
 			}
 			if (trackedElement.entryExitAnimations.exit.to) {
 				for (const [prop, val] of Object.entries(trackedElement.entryExitAnimations.exit.to)) {
-					fakeVTContentsKeyframes[1][prop] = val;
-				}
-			}
-			if (trackedElement.entryExitAnimations.exit.styles) {
-				for (const [prop, val] of Object.entries(trackedElement.entryExitAnimations.exit.styles)) {
-					trackedElement.$fakeVTContents.style[prop] = val;
+					if (!geometricProps.includes(prop)) {
+						fakeVTContentsKeyframes[1][prop] = val;
+					}
 				}
 			}
 		}
 		
+		trackedElement.$fakeVTContents.getAnimations().forEach(a => a.cancel());
 		trackedElement.$fakeVTContents.animate(fakeVTContentsKeyframes, {
 			duration,
 			easing,
@@ -625,17 +717,18 @@ const startRetargetableViewTransition = async (options) => {
 			if (!wasSkipped) {
 				for (const { element } of options.elements) {
 					const trackedElement = trackedElements.get(element);
+					if (!trackedElement) continue;
 					
 					// Clear the generated fake-vt-* elements
 					trackedElement.$fakeVTGroup.remove();
-					trackedElement.$fakeVTContents.remove()
+					trackedElement.$fakeVTContents.remove();
 					
 					// Clear the entry from the WeakMap
 					trackedElements.delete(element);
+				}
 
-					// Clear the custom CSS
-					document.querySelector('#injectedcss').innerText = '';
-				}				
+				// Clear the custom CSS
+				document.querySelector('#injectedcss').textContent = '';
 			}
 		
 			// The VT was skipped
@@ -644,8 +737,10 @@ const startRetargetableViewTransition = async (options) => {
 				// @TODO: Implement this (this will require keepin track of more things)
 			}
 		
-			// Clear the activeViewTransition
-			activeViewTransition = null;
+			// Clear the activeViewTransition only if it is still this transition
+			if (activeViewTransition === t) {
+				activeViewTransition = null;
+			}
 
 		})
 	;
@@ -656,6 +751,11 @@ const startRetargetableViewTransition = async (options) => {
 // Converts kebab-case to camelCase
 const kebabToCamel = (str) => {
   return str.replace(/-([a-z])/g, (match, letter) => letter.toUpperCase());
+};
+
+// Converts camelCase to kebab-case
+const camelToKebab = (str) => {
+  return str.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 };
 
 // Applies a set of animations to a specified target
@@ -673,11 +773,19 @@ const applyAnimations = (animations, target, pseudoElement = null) => {
 				delay: timing.delay,
 				direction: timing.direction,
 				fill: timing.fill,
+				composite: anim.effect.composite,
 				pseudoElement,
 			});
 
-			newAnim.ready.then(() => {
+			if (anim.currentTime !== null) {
 				newAnim.currentTime = anim.currentTime;
+			}
+			newAnim.playbackRate = anim.playbackRate;
+
+			newAnim.ready.then(() => {
+				if (anim.currentTime !== null) {
+					newAnim.currentTime = anim.currentTime;
+				}
 				newAnim.playbackRate = anim.playbackRate;
 
 				if (anim.playState === "paused") {

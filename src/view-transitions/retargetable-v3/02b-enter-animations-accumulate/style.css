@@ -70,9 +70,6 @@
 ::view-transition {
 	pointer-events: none;
 }
-::view-transition-group(*) {
-	animation-duration: 5s;
-}
 
 html, body {
 	margin: 0;
