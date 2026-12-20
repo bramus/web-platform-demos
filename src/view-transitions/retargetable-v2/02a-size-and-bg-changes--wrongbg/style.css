@@ -1,0 +1,36 @@
+.box, .fakebox, .clickedbox {
+	width: 2em;
+	height: auto;
+	aspect-ratio: 1;
+	background: blue;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	border-radius: 50%;
+}
+.box {
+	view-transition-name: box;
+}
+
+html, body {
+	margin: 0;
+	padding: 0;
+	height: 100%;
+}
+
+body {
+	display: grid;
+	place-content: center;
+}
+
+::view-transition-group(box) {
+	animation-duration: 2s;
+}
+
+.fakebox {
+	background: blue;
+}
+
+.clickedbox {
+	background: yellow;
+}

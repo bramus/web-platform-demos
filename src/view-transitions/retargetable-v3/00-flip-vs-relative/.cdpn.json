@@ -1,0 +1,47 @@
+{
+  "url": "https://codepen.io/editor/bramus/pen/019b92ea-7d3f-7a60-92c9-b429d2e07dc6/75a434c85ee0409356ecb321218624d7",
+  "pen_id": "019b92ea-7d3f-7a60-92c9-b429d2e07dc6",
+  "profile": "bramus",
+  "last_synced_version_id": "01a293df-84f8-78db-b13b-9d685749e604",
+  "last_synced_info_hash": "850824f4fd8cc1ab0c517c33614ce5825db6ce5ec783228a5c553eea4a607114",
+  "editor": "V2",
+  "info": {
+    "title": "FLIP versus Relative Animation (Forked from Kevin)",
+    "description": "",
+    "tags": [],
+    "access": "Private",
+    "template": false
+  },
+  "files": {
+    "/.codepen/classic.config.json": {
+      "id": "01a293df-851c-78e0-93e4-b3f22d598017",
+      "content_hash": "a0e5de3b7b4fc8ee90c3f5587419f0767b8b855fd99805f8389176e5e9e4a7a9",
+      "local_sha256": "a0e5de3b7b4fc8ee90c3f5587419f0767b8b855fd99805f8389176e5e9e4a7a9",
+      "is_binary": false
+    },
+    "/.codepen/pen.config.json": {
+      "id": "01a293df-851c-78db-bac4-498e4bdc56b6",
+      "content_hash": "ccde3c8321386ee0bd0a4595b088447a1dbb2ffe925f868ddbf4c23dd3cad18f",
+      "local_sha256": "ccde3c8321386ee0bd0a4595b088447a1dbb2ffe925f868ddbf4c23dd3cad18f",
+      "is_binary": false
+    },
+    "/index.pen.html": {
+      "id": "01a293df-851c-78dc-b65f-7daaf61951f9",
+      "content_hash": "2f99eeecc45f750446a7472c6dfe2119afa7a2c402f28fea19d73200fd1053b2",
+      "local_sha256": "2f99eeecc45f750446a7472c6dfe2119afa7a2c402f28fea19d73200fd1053b2",
+      "is_binary": false
+    },
+    "/script.js": {
+      "id": "01a293df-851c-78dd-bed5-2a9b029011be",
+      "content_hash": "d3d8084ebce11c2aa10f06c54dee338b9e2a78a68305618a0b8a9569faee6e5c",
+      "local_sha256": "d3d8084ebce11c2aa10f06c54dee338b9e2a78a68305618a0b8a9569faee6e5c",
+      "is_binary": false
+    },
+    "/style.css": {
+      "id": "01a293df-851c-78de-b82a-241378f40f13",
+      "content_hash": "6c8dc4cb397741bf46573ccd1077584fa0403d94d7d72a92dd9d179aa940ef8b",
+      "local_sha256": "6c8dc4cb397741bf46573ccd1077584fa0403d94d7d72a92dd9d179aa940ef8b",
+      "is_binary": false
+    }
+  }
+}

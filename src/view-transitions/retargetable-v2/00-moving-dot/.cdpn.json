@@ -1,0 +1,47 @@
+{
+  "url": "https://codepen.io/editor/bramus/pen/019bdd89-aebf-7c67-bcaa-ab76c3c6817b/ac5629579f2f1413a53000cbb2b405c1",
+  "pen_id": "019bdd89-aebf-7c67-bcaa-ab76c3c6817b",
+  "profile": "bramus",
+  "last_synced_version_id": "01a293d4-b557-72fb-a8a6-07d6ed58fbd3",
+  "last_synced_info_hash": "6b33a5a6a0d972563708cf3b649f1fd48892b4546a813b28075982694dfea409",
+  "editor": "V2",
+  "info": {
+    "title": "Retargetable View Transitions, Redux - v0",
+    "description": "",
+    "tags": [],
+    "access": "Private",
+    "template": false
+  },
+  "files": {
+    "/.codepen/classic.config.json": {
+      "id": "01a293d4-b575-7300-8035-56bd2e45750a",
+      "content_hash": "a0e5de3b7b4fc8ee90c3f5587419f0767b8b855fd99805f8389176e5e9e4a7a9",
+      "local_sha256": "a0e5de3b7b4fc8ee90c3f5587419f0767b8b855fd99805f8389176e5e9e4a7a9",
+      "is_binary": false
+    },
+    "/.codepen/pen.config.json": {
+      "id": "01a293d4-b575-72fb-9025-4644a04b58bf",
+      "content_hash": "3938ee6df5bcd0ee5b4515b7e2c1f3609ca444c6ed8b8f7d8095321648d3f40b",
+      "local_sha256": "3938ee6df5bcd0ee5b4515b7e2c1f3609ca444c6ed8b8f7d8095321648d3f40b",
+      "is_binary": false
+    },
+    "/index.pen.html": {
+      "id": "01a293d4-b575-72fc-8576-01486331cf9d",
+      "content_hash": "6ba6e85124ca8c123bcdd80ba055201ea9c86d0e23185f929687b0f27cdf2a51",
+      "local_sha256": "6ba6e85124ca8c123bcdd80ba055201ea9c86d0e23185f929687b0f27cdf2a51",
+      "is_binary": false
+    },
+    "/script.js": {
+      "id": "01a293d4-b575-72fd-8e72-76c87072b014",
+      "content_hash": "b13aa1c7da8e6fa49f00b272e9c80a1dc5b4b01137e43878745b1b2560c1da6e",
+      "local_sha256": "b13aa1c7da8e6fa49f00b272e9c80a1dc5b4b01137e43878745b1b2560c1da6e",
+      "is_binary": false
+    },
+    "/style.css": {
+      "id": "01a293d4-b575-72fe-ade3-93ba751d8053",
+      "content_hash": "3790ffb32cf49da511e517784f88d6a6c331712740beace401caa44426e8f07f",
+      "local_sha256": "3790ffb32cf49da511e517784f88d6a6c331712740beace401caa44426e8f07f",
+      "is_binary": false
+    }
+  }
+}

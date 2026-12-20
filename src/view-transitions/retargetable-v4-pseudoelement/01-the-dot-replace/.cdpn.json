@@ -1,0 +1,41 @@
+{
+  "url": "https://codepen.io/editor/bramus/pen/019fd253-a054-7eb8-a43a-28d58fbc8a90/39c363cdd3a799cec3606a10511ba829",
+  "pen_id": "019fd253-a054-7eb8-a43a-28d58fbc8a90",
+  "profile": "bramus",
+  "last_synced_version_id": "01a25505-58e6-7463-9de2-d5e7d8dd5099",
+  "last_synced_info_hash": "e1a10a60a8daf316e25d40119e84001ce94ec68e239c961472f90fd547d175b9",
+  "editor": "V2",
+  "info": {
+    "title": "Regargetabled View Transitions with CSSPseudoElement",
+    "description": "",
+    "tags": [],
+    "access": "Private",
+    "template": false
+  },
+  "files": {
+    "/.codepen/pen.config.json": {
+      "id": "019fd253-a055-7ebb-bd5f-be9fcb888eec",
+      "content_hash": "f35eebffe815c51b6387c8ab928b693f93932910f7820bacda109a54a3b1dda1",
+      "local_sha256": "f35eebffe815c51b6387c8ab928b693f93932910f7820bacda109a54a3b1dda1",
+      "is_binary": false
+    },
+    "/index.html": {
+      "id": "019fd253-a055-7eb8-b571-221046c60bcc",
+      "content_hash": "9ae6f69a2f47a393bd82f822e5ba2b284b33285a0bea3d26f2b92829ff03b12c",
+      "local_sha256": "9ae6f69a2f47a393bd82f822e5ba2b284b33285a0bea3d26f2b92829ff03b12c",
+      "is_binary": false
+    },
+    "/script.js": {
+      "id": "019fd253-a055-7eb9-8700-965d99af3cf4",
+      "content_hash": "cc83a63e3e0b9abd714b8f9a51682111cc84608eaacd5d86ff8765e7bef14da1",
+      "local_sha256": "cc83a63e3e0b9abd714b8f9a51682111cc84608eaacd5d86ff8765e7bef14da1",
+      "is_binary": false
+    },
+    "/style.css": {
+      "id": "019fd253-a055-7eba-b668-1f12c4037752",
+      "content_hash": "8fb765f8365beae4885d57e898afb7a3e5ff0143330d211c9fe805aed7f64b9a",
+      "local_sha256": "8fb765f8365beae4885d57e898afb7a3e5ff0143330d211c9fe805aed7f64b9a",
+      "is_binary": false
+    }
+  }
+}

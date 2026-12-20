@@ -1,0 +1,47 @@
+{
+  "url": "https://codepen.io/editor/bramus/pen/019bdf6c-3d3c-732c-9172-a3c4e80eb83b/c03c80f74ee9f67b653b73766408f76f",
+  "pen_id": "019bdf6c-3d3c-732c-9172-a3c4e80eb83b",
+  "profile": "bramus",
+  "last_synced_version_id": "01a293d5-2c91-7320-8218-696ac5d828aa",
+  "last_synced_info_hash": "a22faebe56b1e33639c7f710b3fe0a9b661846e415aca6ee520c0a76c4bd5935",
+  "editor": "V2",
+  "info": {
+    "title": "Retargetable View Transitions, Redux – v1 (with size changes)",
+    "description": "",
+    "tags": [],
+    "access": "Private",
+    "template": false
+  },
+  "files": {
+    "/.codepen/classic.config.json": {
+      "id": "01a293d5-2cae-7325-a61d-15c26735357d",
+      "content_hash": "a0e5de3b7b4fc8ee90c3f5587419f0767b8b855fd99805f8389176e5e9e4a7a9",
+      "local_sha256": "a0e5de3b7b4fc8ee90c3f5587419f0767b8b855fd99805f8389176e5e9e4a7a9",
+      "is_binary": false
+    },
+    "/.codepen/pen.config.json": {
+      "id": "01a293d5-2cae-7320-8b3b-a6c37bd272c7",
+      "content_hash": "da4deaabbf2e015fb511d5677fa3db2579829ee4d028fadc3aff790081598f52",
+      "local_sha256": "da4deaabbf2e015fb511d5677fa3db2579829ee4d028fadc3aff790081598f52",
+      "is_binary": false
+    },
+    "/index.pen.html": {
+      "id": "01a293d5-2cae-7321-a3ba-4cd3f74bdbf8",
+      "content_hash": "6ba6e85124ca8c123bcdd80ba055201ea9c86d0e23185f929687b0f27cdf2a51",
+      "local_sha256": "6ba6e85124ca8c123bcdd80ba055201ea9c86d0e23185f929687b0f27cdf2a51",
+      "is_binary": false
+    },
+    "/script.js": {
+      "id": "01a293d5-2cae-7322-ad1d-5e4c80ebeb70",
+      "content_hash": "55ada4d9aad94b8b452511b0bfc14c736726ddb99af3afb873e30c15371d8c74",
+      "local_sha256": "55ada4d9aad94b8b452511b0bfc14c736726ddb99af3afb873e30c15371d8c74",
+      "is_binary": false
+    },
+    "/style.css": {
+      "id": "01a293d5-2cae-7323-a2cb-7e8551143d46",
+      "content_hash": "fb7f19e98b06a384c862c2fc4289420090652f3fe4ed66c4f87351a3a5377631",
+      "local_sha256": "fb7f19e98b06a384c862c2fc4289420090652f3fe4ed66c4f87351a3a5377631",
+      "is_binary": false
+    }
+  }
+}

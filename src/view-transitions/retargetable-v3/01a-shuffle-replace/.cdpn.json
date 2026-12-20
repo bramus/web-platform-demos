@@ -1,0 +1,47 @@
+{
+  "url": "https://codepen.io/editor/bramus/pen/019be1b4-a8b4-7dc5-8d33-767dc8c41c1a/6a2dba892aed40c34b7f79129bf78bc8",
+  "pen_id": "019be1b4-a8b4-7dc5-8d33-767dc8c41c1a",
+  "profile": "bramus",
+  "last_synced_version_id": "01a293df-f93a-78eb-b06b-bfb29201f103",
+  "last_synced_info_hash": "8727fb99f806eb35bd8a376ff3a2da4cbe0986ac0fca2dd3e1c916ac3f081020",
+  "editor": "V2",
+  "info": {
+    "title": "Retargetable View Transitions: Shuffle Items (REPLACE)",
+    "description": "",
+    "tags": [],
+    "access": "Private",
+    "template": false
+  },
+  "files": {
+    "/.codepen/classic.config.json": {
+      "id": "01a293df-f95c-78ec-8c29-ab0e217ade3e",
+      "content_hash": "a0e5de3b7b4fc8ee90c3f5587419f0767b8b855fd99805f8389176e5e9e4a7a9",
+      "local_sha256": "a0e5de3b7b4fc8ee90c3f5587419f0767b8b855fd99805f8389176e5e9e4a7a9",
+      "is_binary": false
+    },
+    "/.codepen/pen.config.json": {
+      "id": "01a293df-f95c-78ed-be37-46cae1cca84b",
+      "content_hash": "33b3d883a60315ce4ce5e6a5d718d2dafdce23e14296066873c8a7b2e9b1d77e",
+      "local_sha256": "33b3d883a60315ce4ce5e6a5d718d2dafdce23e14296066873c8a7b2e9b1d77e",
+      "is_binary": false
+    },
+    "/index.pen.html": {
+      "id": "01a293df-f95c-78ee-97eb-d090b3d35a51",
+      "content_hash": "82390c61dd61426d2ec618d671891f82cdbf548e6e76f71e4018984016d9c3e7",
+      "local_sha256": "82390c61dd61426d2ec618d671891f82cdbf548e6e76f71e4018984016d9c3e7",
+      "is_binary": false
+    },
+    "/script.js": {
+      "id": "01a293df-f95c-78ef-a348-cfe428e491bf",
+      "content_hash": "91f6616991c5342f05d36f384a6dc718dee72ceff2065c9d00e6434970746e06",
+      "local_sha256": "91f6616991c5342f05d36f384a6dc718dee72ceff2065c9d00e6434970746e06",
+      "is_binary": false
+    },
+    "/style.css": {
+      "id": "01a293df-f95c-78f0-80d2-4d4fd4ce9259",
+      "content_hash": "9a101d78d73c9b6fe0fa7eb496c3dbd0837112382e84a8f1189fcab0a29d5f35",
+      "local_sha256": "9a101d78d73c9b6fe0fa7eb496c3dbd0837112382e84a8f1189fcab0a29d5f35",
+      "is_binary": false
+    }
+  }
+}

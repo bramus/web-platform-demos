@@ -1,0 +1,47 @@
+{
+  "url": "https://codepen.io/editor/bramus/pen/019c1f22-d91f-72a0-b82f-bd2724e32156/555bf9340734ff120782264ace12d24b",
+  "pen_id": "019c1f22-d91f-72a0-b82f-bd2724e32156",
+  "profile": "bramus",
+  "last_synced_version_id": "01a293e1-126f-7924-bca7-490cb52bfcdf",
+  "last_synced_info_hash": "b5d7e6b1e43db1a84c46a053aeb95fdab351a3788fdda26b5084800e538b54e1",
+  "editor": "V2",
+  "info": {
+    "title": "Retargetable View Transitions: Enter Layout Animations (ACCUMULATE, WIP)",
+    "description": "",
+    "tags": [],
+    "access": "Private",
+    "template": false
+  },
+  "files": {
+    "/.codepen/classic.config.json": {
+      "id": "01a293e1-1296-7924-a6dc-ac8743103a03",
+      "content_hash": "a0e5de3b7b4fc8ee90c3f5587419f0767b8b855fd99805f8389176e5e9e4a7a9",
+      "local_sha256": "a0e5de3b7b4fc8ee90c3f5587419f0767b8b855fd99805f8389176e5e9e4a7a9",
+      "is_binary": false
+    },
+    "/.codepen/pen.config.json": {
+      "id": "01a293e1-1296-7925-beb6-43e74b65c3e1",
+      "content_hash": "cd037e30fe75088dbbfa02b7c23ad299025b78b57f5641d7ece673fb4af4c5ee",
+      "local_sha256": "cd037e30fe75088dbbfa02b7c23ad299025b78b57f5641d7ece673fb4af4c5ee",
+      "is_binary": false
+    },
+    "/index.pen.html": {
+      "id": "01a293e1-1296-7926-b4f1-2e3bcbf8549f",
+      "content_hash": "17e8aac1b80a65fabd1e9dd7d11829be45992407b6da3d19f42f656250a0dcef",
+      "local_sha256": "17e8aac1b80a65fabd1e9dd7d11829be45992407b6da3d19f42f656250a0dcef",
+      "is_binary": false
+    },
+    "/script.js": {
+      "id": "01a293e1-1296-7927-a0df-186e347aa968",
+      "content_hash": "0a6fac485adb068b4b63c9f17f98ac8447fdbd2e2f3911eec08a1610038dfaf4",
+      "local_sha256": "0a6fac485adb068b4b63c9f17f98ac8447fdbd2e2f3911eec08a1610038dfaf4",
+      "is_binary": false
+    },
+    "/style.css": {
+      "id": "01a293e1-1296-7928-9a3e-2d62bbe31a15",
+      "content_hash": "742d3e2905944742e1f562fb63018f3d27d5bbb24d27e03bc9b1c069763cbe09",
+      "local_sha256": "742d3e2905944742e1f562fb63018f3d27d5bbb24d27e03bc9b1c069763cbe09",
+      "is_binary": false
+    }
+  }
+}

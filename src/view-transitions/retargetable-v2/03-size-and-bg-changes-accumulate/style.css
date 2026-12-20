@@ -1,0 +1,71 @@
+.box, .clickedbox, .fake-vt-contents {
+	width: 2em;
+	height: auto;
+	aspect-ratio: 1;
+	background: blue;
+	border-radius: 50%;
+}
+.box, .clickedbox {
+	top: 50%;
+	left: 50%;
+	position: fixed;
+	translate: -50% -50%;
+}
+.box {
+	view-transition-name: box;
+}
+
+html, body {
+	margin: 0;
+	padding: 0;
+	height: 100%;
+}
+:root {
+	view-transition-name: none;
+}
+
+body {
+	display: grid;
+	place-content: center;
+}
+
+:root {
+	--duration-in-ms: 2500;
+}
+
+@keyframes clear-transform {
+	from {
+		transform: none;
+		translate: none;
+	}
+	to {
+		transform: none;
+		translate: none;
+	}
+}
+::view-transition-group(box) {
+	animation-name: -ua-view-transition-group-anim-box, clear-transform;
+	animation-duration: calc(var(--duration-in-ms) * 1ms);
+	left: var(--left, 0px);
+	top: var(--top, 0px);
+}
+
+.clickedbox {
+	background: lightyellow;
+	outline: 1px dotted hotpink;
+	outline-offset: -1px;
+}
+
+.fake-vt-group {
+	position: fixed;
+	visibility: hidden;
+}
+
+.fake-vt-contents {
+	background: transparent;
+}
+
+p {
+	z-index: 1;
+	view-transition-name: p; /* To make sure the text remains above the dot while VTing*/
+}

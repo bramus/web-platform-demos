@@ -1,0 +1,44 @@
+.box, .clickedbox {
+	width: 2em;
+	height: auto;
+	aspect-ratio: 1;
+	background: blue;
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	border-radius: 50%;
+	translate: -50% -50%;
+}
+.box {
+	view-transition-name: box;
+}
+
+html, body {
+	margin: 0;
+	padding: 0;
+	height: 100%;
+}
+
+body {
+	display: grid;
+	place-content: center;
+}
+
+::view-transition-group(box) {
+	animation-duration: 2s;
+}
+
+.clickedbox {
+	background: lightyellow;
+	outline: 1px dotted hotpink;
+	outline-offset: -1px;
+}
+
+.fake-vt-group {
+	position: fixed;
+}
+
+p {
+	z-index: 1;
+	view-transition-name: p; /* To make sure the text remains above the dot while VTing*/
+}

@@ -1,0 +1,47 @@
+{
+  "url": "https://codepen.io/editor/bramus/pen/019bdfa0-6783-7b52-bf6e-a99e3513f6ac/2ffbbe5c6fade5e9e4f70349e1ed9636",
+  "pen_id": "019bdfa0-6783-7b52-bf6e-a99e3513f6ac",
+  "profile": "bramus",
+  "last_synced_version_id": "01a293d5-d95a-772b-8de8-3c766d29e8c8",
+  "last_synced_info_hash": "74bc266c95e06f6e3c08baec657e083b2ce7fff6c50fe84ff7d1ad96e164a537",
+  "editor": "V2",
+  "info": {
+    "title": "Retargetable View Transitions, Redux – v2a (with size + BG changes) -- BG-COLOR NOT CORRECT YET",
+    "description": "",
+    "tags": [],
+    "access": "Private",
+    "template": false
+  },
+  "files": {
+    "/.codepen/classic.config.json": {
+      "id": "01a293d5-d97f-7730-82e3-dc72f374e405",
+      "content_hash": "a0e5de3b7b4fc8ee90c3f5587419f0767b8b855fd99805f8389176e5e9e4a7a9",
+      "local_sha256": "a0e5de3b7b4fc8ee90c3f5587419f0767b8b855fd99805f8389176e5e9e4a7a9",
+      "is_binary": false
+    },
+    "/.codepen/pen.config.json": {
+      "id": "01a293d5-d97f-772b-90ed-28f6bc3658d3",
+      "content_hash": "72ecb3c7a2d7b31d1e90fc7c687c3e7def7da0d6aefca449fc1a3a07ebbc4faf",
+      "local_sha256": "72ecb3c7a2d7b31d1e90fc7c687c3e7def7da0d6aefca449fc1a3a07ebbc4faf",
+      "is_binary": false
+    },
+    "/index.pen.html": {
+      "id": "01a293d5-d97f-772c-b8de-35a5c9e9bbe5",
+      "content_hash": "6ba6e85124ca8c123bcdd80ba055201ea9c86d0e23185f929687b0f27cdf2a51",
+      "local_sha256": "6ba6e85124ca8c123bcdd80ba055201ea9c86d0e23185f929687b0f27cdf2a51",
+      "is_binary": false
+    },
+    "/script.js": {
+      "id": "01a293d5-d97f-772d-bc6f-b68724c802cd",
+      "content_hash": "e6bdcef14eae2ce454f537a1f1bb3401bee90273963a61abdc72b0f1d0c9cd84",
+      "local_sha256": "e6bdcef14eae2ce454f537a1f1bb3401bee90273963a61abdc72b0f1d0c9cd84",
+      "is_binary": false
+    },
+    "/style.css": {
+      "id": "01a293d5-d97f-772e-a17a-bec3cb937db9",
+      "content_hash": "d7f523fad12ad3a29e12e77ed8d42ed1a644d9b14dfe305e29304fa56387faf6",
+      "local_sha256": "d7f523fad12ad3a29e12e77ed8d42ed1a644d9b14dfe305e29304fa56387faf6",
+      "is_binary": false
+    }
+  }
+}
