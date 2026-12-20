@@ -22,8 +22,13 @@ const showUnsupportedNotice = () => {
 	}
 };
 
-// Feature-detect Element.prototype.pseudo upfront
-if (typeof document.documentElement.pseudo !== 'function') {
+// Feature-detect CSSPseudoElement.prototype.getBoxQuads upfront
+const supportsPseudoBoxQuads =
+	typeof Element.prototype.pseudo === 'function' &&
+	typeof CSSPseudoElement === 'function' &&
+	'getBoxQuads' in CSSPseudoElement.prototype;
+
+if (!supportsPseudoBoxQuads) {
 	showUnsupportedNotice();
 }
 
