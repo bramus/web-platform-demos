@@ -1,0 +1,341 @@
+{
+  "$schema": "https://democorder.app/schema/recording.schema.json",
+  "name": "retargetable-view-transitions",
+  "url": "https://codepen.io/editor/bramus/pen/01a294b1-41a8-7ec8-a472-409fc7c524eb",
+  "fps": 60,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "dpr": 1.5,
+  "cursor": {
+    "enabled": true,
+    "startX": 640,
+    "startY": 240,
+    "visible": true
+  },
+  "clickEffect": true,
+  "scrollbar": true,
+  "waitFor": ".demo-list",
+  "waitBeforeStart": 600,
+  "chromeFlags": [
+    "--enable-experimental-web-platform-features"
+  ],
+  "steps": [
+    {
+      "action": "wait",
+      "duration": 450
+    },
+    {
+      "action": "scroll",
+      "target": "rootScroller",
+      "selector": ".demo-list",
+      "block": "center",
+      "duration": 650,
+      "releaseDuration": 250
+    },
+    {
+      "action": "poster"
+    },
+    {
+      "action": "click",
+      "selector": "a.demo-card[href='./01-the-dot.html']",
+      "scrollIntoView": false,
+      "moveDuration": 450,
+      "waitForNavigation": true,
+      "duration": 500
+    },
+    {
+      "action": "click",
+      "x": 1130,
+      "y": 210,
+      "moveDuration": 360,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 120
+    },
+    {
+      "action": "click",
+      "x": 390,
+      "y": 510,
+      "moveDuration": 240,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 45
+    },
+    {
+      "action": "click",
+      "x": 1160,
+      "y": 510,
+      "moveDuration": 240,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 45
+    },
+    {
+      "action": "click",
+      "x": 450,
+      "y": 200,
+      "moveDuration": 240,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 45
+    },
+    {
+      "action": "click",
+      "x": 1030,
+      "y": 350,
+      "moveDuration": 240,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 650
+    },
+    {
+      "action": "click",
+      "selector": "#slow-time",
+      "scrollIntoView": false,
+      "moveDuration": 380,
+      "duration": 250
+    },
+    {
+      "action": "click",
+      "x": 410,
+      "y": 230,
+      "moveDuration": 340,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 420
+    },
+    {
+      "action": "click",
+      "x": 1140,
+      "y": 480,
+      "moveDuration": 360,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 420
+    },
+    {
+      "action": "click",
+      "x": 480,
+      "y": 510,
+      "moveDuration": 340,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 1300
+    },
+    {
+      "action": "click",
+      "selector": "#slow-time",
+      "scrollIntoView": false,
+      "moveDuration": 350,
+      "duration": 200
+    },
+    {
+      "action": "click",
+      "selector": ".site-nav a[href='./02-shuffle.html']",
+      "scrollIntoView": false,
+      "moveDuration": 400,
+      "waitForNavigation": true,
+      "duration": 450
+    },
+    {
+      "action": "click",
+      "selector": "#shuffle",
+      "scrollIntoView": false,
+      "moveDuration": 380,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 250
+    },
+    {
+      "action": "click",
+      "selector": "#shuffle",
+      "scrollIntoView": false,
+      "moveDuration": 0,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 245
+    },
+    {
+      "action": "click",
+      "selector": "#shuffle",
+      "scrollIntoView": false,
+      "moveDuration": 0,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 245
+    },
+    {
+      "action": "click",
+      "selector": "#shuffle",
+      "scrollIntoView": false,
+      "moveDuration": 0,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 750
+    },
+    {
+      "action": "click",
+      "selector": ".site-nav a[href='./03-entry-animations.html']",
+      "scrollIntoView": false,
+      "moveDuration": 400,
+      "waitForNavigation": true,
+      "duration": 450
+    },
+    {
+      "action": "click",
+      "selector": "#add",
+      "scrollIntoView": false,
+      "moveDuration": 380,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 120
+    },
+    {
+      "action": "click",
+      "selector": "#add",
+      "scrollIntoView": false,
+      "moveDuration": 0,
+      "holdBeforePress": 15,
+      "pressDuration": 40,
+      "duration": 115
+    },
+    {
+      "action": "click",
+      "selector": "#add",
+      "scrollIntoView": false,
+      "moveDuration": 0,
+      "holdBeforePress": 15,
+      "pressDuration": 40,
+      "duration": 115
+    },
+    {
+      "action": "click",
+      "selector": "#add",
+      "scrollIntoView": false,
+      "moveDuration": 0,
+      "holdBeforePress": 15,
+      "pressDuration": 40,
+      "duration": 115
+    },
+    {
+      "action": "click",
+      "selector": "#add",
+      "scrollIntoView": false,
+      "moveDuration": 0,
+      "holdBeforePress": 15,
+      "pressDuration": 40,
+      "duration": 600
+    },
+    {
+      "action": "click",
+      "selector": "#shuffle",
+      "scrollIntoView": false,
+      "moveDuration": 280,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 260
+    },
+    {
+      "action": "click",
+      "selector": "#shuffle",
+      "scrollIntoView": false,
+      "moveDuration": 0,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 700
+    },
+    {
+      "action": "click",
+      "selector": ".site-nav a[href='./04-exit-animations.html']",
+      "scrollIntoView": false,
+      "moveDuration": 400,
+      "waitForNavigation": true,
+      "duration": 450
+    },
+    {
+      "action": "click",
+      "selector": "#remove",
+      "scrollIntoView": false,
+      "moveDuration": 380,
+      "holdBeforePress": 20,
+      "pressDuration": 45,
+      "duration": 130
+    },
+    {
+      "action": "click",
+      "selector": "#remove",
+      "scrollIntoView": false,
+      "moveDuration": 0,
+      "holdBeforePress": 15,
+      "pressDuration": 40,
+      "duration": 125
+    },
+    {
+      "action": "click",
+      "selector": "#remove",
+      "scrollIntoView": false,
+      "moveDuration": 0,
+      "holdBeforePress": 15,
+      "pressDuration": 40,
+      "duration": 125
+    },
+    {
+      "action": "click",
+      "selector": "#remove",
+      "scrollIntoView": false,
+      "moveDuration": 0,
+      "holdBeforePress": 15,
+      "pressDuration": 40,
+      "duration": 650
+    },
+    {
+      "action": "click",
+      "selector": "#add",
+      "scrollIntoView": false,
+      "moveDuration": 280,
+      "holdBeforePress": 15,
+      "pressDuration": 40,
+      "duration": 120
+    },
+    {
+      "action": "click",
+      "selector": "#add",
+      "scrollIntoView": false,
+      "moveDuration": 0,
+      "holdBeforePress": 15,
+      "pressDuration": 40,
+      "duration": 115
+    },
+    {
+      "action": "click",
+      "selector": "#add",
+      "scrollIntoView": false,
+      "moveDuration": 0,
+      "holdBeforePress": 15,
+      "pressDuration": 40,
+      "duration": 750
+    },
+    {
+      "action": "click",
+      "selector": ".site-nav a[href='./index.html']",
+      "scrollIntoView": false,
+      "moveDuration": 420,
+      "waitForNavigation": true,
+      "duration": 450
+    },
+    {
+      "action": "scroll",
+      "target": "rootScroller",
+      "selector": ".code-callout",
+      "block": "center",
+      "duration": 1400,
+      "releaseDuration": 350
+    },
+    {
+      "action": "wait",
+      "duration": 1200
+    }
+  ]
+}
